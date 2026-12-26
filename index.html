@@ -35,6 +35,13 @@ nav{position:sticky;top:var(--st);z-index:5;background:var(--bg)}
 .tabs [aria-pressed=true]{color:#fff4e4;background:#b55437;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #0000001f,0 1px 3px #0009}.tabs [aria-pressed=true] svg{fill:currentColor}
 .days{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 12px}
 
+.dayrow{display:flex;gap:8px;align-items:flex-start}.dayrow .days{flex:1;min-width:0}
+.cb{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:22px;background:linear-gradient(#37373a,#29292b);box-shadow:inset 0 1px 0 #ffffff2e,inset 0 0 0 1px #ffffff0d;color:var(--ink);cursor:pointer}
+.dayrow .cb{margin-top:15px}.cb svg,.cal nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cal{padding:4px 0 10px}.ch1{display:flex;align-items:center;gap:2px;margin-bottom:4px}.ch1 b{font-size:16px;min-width:104px;text-align:center}.ch1 .mv{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}.ch1 .mv:disabled{opacity:.25}.ch1 .cb{margin-left:auto}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;font-family:-apple-system,system-ui,"Hiragino Sans",sans-serif;font-variant-numeric:tabular-nums}.cg i{font-style:normal;font-size:11px;color:var(--sub);padding-bottom:2px}
+.cg button{position:relative;height:42px;padding:0 0 4px;border:1px solid transparent;border-radius:8px;background:none;color:var(--ink);font:600 16px/1 inherit;font-family:inherit;cursor:pointer}.cg button:disabled{opacity:.28;font-weight:400;cursor:default}.cg .now1{border-color:#5c5a57}.cg [aria-pressed=true]{background:var(--seat);color:#fff}
+.cg .fv::after{content:"";position:absolute;left:50%;bottom:6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#d97a5b}
 .days button{flex:none;width:58px;min-height:58px;border:1px solid var(--line);border-radius:6px;background:none;line-height:1.25;cursor:pointer;font-size:14px}
 .days button{font-family:inherit;padding:0;white-space:nowrap}.days b{display:block;font-size:15px}.days .h{color:var(--acc)}
 .days [aria-pressed=true]{background:var(--seat);color:#fff;border-color:var(--seat)}
@@ -399,6 +406,15 @@ const oh={};
 const top=A=>[...new Set(A.map(x=>x.r).filter(i=>i>=0&&P[i].s))].sort((a,b)=>a-b).map(i=>P[i].s).join('、');
 const hours=L=>{const G={};for(const x of L)(G['h'+x.c.slice(0,2)]??=[]).push(x);
  return Object.entries(G).map(([k,A])=>{const id=st.day+k;return`<details class="pg hr" data-hr="${id}"${oh[id]?' open':''}><summary><h2>${+k.slice(1)}時</h2><span>上映数${A.length}${A.some(x=>chg(x))?'　変更あり':''}</span>${top(A)?`<em><mark>${top(A)}</mark></em>`:''}</summary><div class="in2">${A.map(x=>row(x,1)).join('')}</div></details>`}).join('')};
+// カレンダー表示。cm は表示中の月（YYYY-MM）
+let cm='';
+const cal=D=>{const M=[...new Set(D.map(d=>d.slice(0,7)))];if(!M.includes(cm))cm=st.day.slice(0,7);
+ const[y,m]=cm.split('-').map(Number),n=new Date(Date.UTC(y,m,0)).getUTCDate(),k=M.indexOf(cm),F=new Set(S.filter(x=>st.fav.includes(x.f)&&ok(x)).map(x=>x.d));
+ let g='';for(const w of'日月火水木金土')g+=`<i>${w}</i>`;
+ const t0=today(),i0=cm===t0.slice(0,7)?Math.max(1,+t0.slice(8)-wd(t0)):1;
+ for(let i=i0;i<=n;i++){const d=cm+'-'+String(i).padStart(2,0);
+  g+=`<button data-d="${d}"${i===i0?` style="grid-column:${wd(d)+1}"`:''} class="${d===today()?'now1 ':''}${F.has(d)?'fv':''}" aria-pressed="${d===st.day}" aria-label="${lab(d)}${F.has(d)?' 星をつけた作品あり':''}"${D.includes(d)?'':' disabled'}>${i}</button>`}
+ return`<div class="cal"><div class="ch1"><button class="mv" data-m="${M[k-1]||''}" aria-label="前の月"${k?'':' disabled'}>‹</button><b>${y}年${m}月</b><button class="mv" data-m="${M[k+1]||''}" aria-label="次の月"${k<M.length-1?'':' disabled'}>›</button><button class="cb" data-cal="" aria-label="横並びに戻す"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="5.5" height="10" rx="1.5"/><rect x="9.25" y="7" width="5.5" height="10" rx="1.5"/><rect x="16" y="7" width="5.5" height="10" rx="1.5"/></svg></button></div><div class="cg">${g}</div></div>`};
 const V={
 pick(){return P.map((p,r)=>{const all=S.filter(x=>x.r===r&&fut(x)),L=all.filter(ok);
  if(p.d?ky(dt(p.d))<jst().slice(0,10):!all.length)return'';
@@ -406,12 +422,12 @@ pick(){return P.map((p,r)=>{const all=S.filter(x=>x.r===r&&fut(x)),L=all.filter(
  return`<details class="pg pk"><summary><h2>${p.t}</h2><p class="at">${way(p.h)}　${L.length?lab(L[0].d)+' '+L[0].c:'条件に合う回なし'}</p></summary><div class="in2">${L.length?cut(L,4):''}</div></details>`}).join('')},
 day(){const D=[...new Set(S.filter(ok).map(x=>x.d))];if(!D.length)return none('上映予定がありません。');if(!D.includes(st.day))st.day=D[0];
  const L=S.filter(x=>x.d===st.day&&ok(x));
- return`<div class="days">${D.map(d=>`<button data-d="${d}" aria-pressed="${d===st.day}" class="${hol(d)?'h':''}"><b>${+d.slice(5,7)}/${+d.slice(8)}</b>${d===today()?'今日':'日月火水木金土'[wd(d)]}</button>`).join('')}</div>${bar(L)}${hours(L)}`},
+ return(st.cal?cal(D):`<div class="dayrow"><div class="days">${D.map(d=>`<button data-d="${d}" aria-pressed="${d===st.day}" class="${hol(d)?'h':''}"><b>${+d.slice(5,7)}/${+d.slice(8)}</b>${d===today()?'今日':'日月火水木金土'[wd(d)]}</button>`).join('')}</div><button class="cb" data-cal="1" aria-label="カレンダーで選ぶ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8V6.5M16 2.8V6.5"/></svg></button></div>`)+bar(L)+hours(L)},
 house(){return order().map(([k,h])=>{const L=S.filter(x=>x.h===k&&ok(x));return`<details class="pg"><summary data-h="${k}"><h2>${site(k)}</h2></summary><div class="in2"><p class="dl">${way(k,'経路を調べる')}</p>${L.length?`<h3>上映時刻</h3>${cut(L,4)}`:''}${plan(k,h)}</div></details>`}).join('')},
 fav(){const L=S.filter(x=>st.fav.includes(x.f)&&ok(x));return L.length?by(L,1):none(st.fav.length?'星をつけた作品に、これからの回はありません。':'作品の右にある星を押すと、ここに上映日時がまとまります。')}};
 const draw=()=>{for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.v===st.v);
  $('can').checked=st.can;
- const sc=document.querySelector('.days')?.scrollLeft;$('out').innerHTML=V[st.v]();const n=document.querySelector('.days');if(n&&sc)n.scrollLeft=sc;save()};
+ const sc=document.querySelector('.days')?.scrollLeft;$('out').innerHTML=V[st.v]();const n=document.querySelector('.days');if(n){if(sc!=null)n.scrollLeft=sc;else{const a=n.querySelector('[aria-pressed=true]');if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-2}}save()};
 $('out').addEventListener('toggle',e=>{const k=e.target.dataset?.hr;if(k)oh[k]=e.target.open},true);
 $('tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b){st.v=b.dataset.v;draw();const y=document.querySelector('main').offsetTop-document.querySelector('nav').offsetHeight-(parseFloat(getComputedStyle(document.body).paddingTop)||0);if(scrollY>y)scrollTo(0,y)}};
 $('can').onchange=e=>{st.can=e.target.checked;draw()};
@@ -444,7 +460,10 @@ ${T.map((x,i)=>`${i}. ${H[x.h].n} ${x.c} ${x.t}`).join('\n')}`,{webSearch:true,c
 $('out').onclick=e=>{const hh=e.target.closest('[data-h]');if(hh&&!(hh.tagName==='SUMMARY'&&hh.parentNode.open)){const k=hh.dataset.h;st.use[k]=(st.use[k]||0)+1;save()}
  if(e.target.closest('#chk'))return check();const d=e.target.closest('[data-d]'),f=e.target.closest('[data-f]');
  if(d){st.day=d.dataset.d;draw()}
- if(f){const k=f.dataset.f,on=!st.fav.includes(k);st.fav=on?[...st.fav,k]:st.fav.filter(z=>z!==k);st.pend[k]=on;save();flush();if(st.v==='fav')draw();else for(const b of document.querySelectorAll('.st'))if(b.dataset.f===k)b.setAttribute('aria-pressed',on)}};
+ const ca=e.target.closest('[data-cal]'),mv=e.target.closest('[data-m]');
+ if(ca){st.cal=!!ca.dataset.cal;cm=st.day.slice(0,7);draw()}
+ if(mv){cm=mv.dataset.m;draw()}
+ if(f){const k=f.dataset.f,on=!st.fav.includes(k);st.fav=on?[...st.fav,k]:st.fav.filter(z=>z!==k);st.pend[k]=on;save();flush();if(st.v==='fav'||(st.v==='day'&&st.cal))draw();else for(const b of document.querySelectorAll('.st'))if(b.dataset.f===k)b.setAttribute('aria-pressed',on)}};
 st.day=today();draw();
 let mn=jst().slice(0,16),dy=today();
 const tick=()=>{const m=jst().slice(0,16);if(m===mn)return;mn=m;if(dy!==today()){if(st.day===dy)st.day=today();dy=today();res=''}
