@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<title>Arts</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+<link rel="icon" href="apple-touch-icon.png?v=1">
+<meta name="apple-mobile-web-app-title" content="Arts">
+<style>:root{color-scheme:dark;--bg:#0d0d0e;--ink:#f1f0ec;--sub:#a8a6a2;--line:#2b2b2d;--acc:#ddd6c4;--seat:#5a5752}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "BIZ UDPGothic",-apple-system,"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}.in{max-width:960px;margin:auto;padding-inline:16px}
+button,input{font:inherit;color:inherit}a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding:0}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.hd{display:flex;align-items:center;justify-content:flex-end;gap:12px}.hd label{display:flex;align-items:center;gap:6px;min-height:34px;font-size:13px;color:var(--sub);cursor:pointer}.hd input{width:16px;height:16px;margin:0;accent-color:var(--acc)}h1{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;color:#a39d90;font-size:17px;font-weight:700;line-height:1.3}
+nav{position:sticky;top:var(--st);z-index:5;background:var(--bg)}
+.tabs{display:flex;gap:8px;padding-block:4px 10px}
+.tabs button{position:relative;height:36px;padding:0 15px;border:0;border-radius:18px;font-weight:600;font-size:14px;line-height:1;white-space:nowrap;color:var(--ink);cursor:pointer;background:linear-gradient(#37373a,#29292b);box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -1px 0 #ffffff14,inset 0 0 0 1px #ffffff0d,0 1px 3px #0009}
+.tabs button::after{content:"";position:absolute;inset:-5px -4px}.tabs button:active{filter:brightness(.88)}
+.tabs svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;display:block;margin:auto}
+#ci .tabs [aria-pressed=true]{color:#fff4e4;background:#b55437;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #0000001f,0 1px 3px #0009}#ci .tabs [aria-pressed=true] svg{fill:currentColor}
+.days{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 12px}
+.dayrow{display:flex;gap:8px;align-items:flex-start}.dayrow .days{flex:1;min-width:0}
+.cb{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:22px;background:linear-gradient(#37373a,#29292b);box-shadow:inset 0 1px 0 #ffffff2e,inset 0 0 0 1px #ffffff0d;color:var(--ink);cursor:pointer}
+.dayrow .cb{margin-top:15px}.cb svg,.cal nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cal{padding:4px 0 10px}.ch1{display:flex;align-items:center;gap:2px;margin-bottom:4px}.ch1 b{font-size:16px;min-width:104px;text-align:center}.ch1 .mv{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}.ch1 .mv:disabled{opacity:.25}.ch1 .cb{margin-left:auto}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;font-family:-apple-system,system-ui,"Hiragino Sans",sans-serif;font-variant-numeric:tabular-nums}.cg i{font-style:normal;font-size:11px;color:var(--sub);padding-bottom:2px}
+.cg button{position:relative;height:42px;padding:0 0 4px;border:1px solid transparent;border-radius:8px;background:none;color:var(--ink);font:600 16px/1 inherit;font-family:inherit;cursor:pointer}.cg button:disabled{opacity:.28;font-weight:400;cursor:default}.cg .now1{border-color:#5c5a57}.cg [aria-pressed=true]{background:var(--seat);color:#fff}
+#ci .cg .fv::after{content:"";position:absolute;left:50%;bottom:6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#d97a5b}
+.days button{flex:none;width:58px;min-height:58px;border:1px solid var(--line);border-radius:6px;background:none;line-height:1.25;cursor:pointer;font-size:14px}
+.days button{font-family:inherit;padding:0;white-space:nowrap}.days b{display:block;font-size:15px}.days .h{color:var(--acc)}
+.days [aria-pressed=true]{background:var(--seat);color:#fff;border-color:var(--seat)}
+main{padding-top:4px;padding-bottom:32px}
+.pg{border-bottom:1px solid var(--line)}
+.pg>summary{display:block;padding:9px 28px 9px 0;position:relative;list-style:none;cursor:pointer;color:inherit;font-weight:400}
+.pg>summary::-webkit-details-marker{display:none}
+.pg>summary::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pg[open]>summary::after{transform:rotate(225deg);margin-top:-2px}
+.days,.tm,h3,.now,.pl span,.at{font-family:-apple-system,system-ui,"Hiragino Sans",sans-serif;font-variant-numeric:tabular-nums}
+.out:has(.pg[open]) .pg:not([open]){opacity:.5}
+#ci .sh.hi{background:#ddd6c414;border-radius:6px;margin-inline:-8px;padding-inline:8px}
+.pk h2{font-size:14px;letter-spacing:.05em}.pk .at{font-size:13px;letter-spacing:.03em;margin-top:2px}
+#ci .flat{padding:9px 0}#ci .tabs button,#ci .g h2{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif}
+#ci .dr{font-size:12px;display:inline-block}
+#ci .g{display:grid;grid-template-columns:44px minmax(0,1fr);border-bottom:1px solid var(--line);padding:7px 0 3px;scroll-margin-top:calc(var(--st,0px) + 56px)}
+#ci .g>h2{font-size:14px;line-height:36px;color:var(--sub);white-space:nowrap}#ci .g .sh{grid-template-columns:48px minmax(0,1fr) 44px}
+#ci .g:not(.op) .sh.hi{background:none;margin:0;padding-inline:0}
+#ci .rest{display:flex;align-items:center;gap:8px;width:100%;height:38px;padding:0;border:0;background:none;color:var(--sub);font:13px/1 -apple-system,system-ui,"Hiragino Sans",sans-serif;text-align:left;cursor:pointer}
+#ci .rest::after{content:"";width:6px;height:6px;border:solid var(--sub);border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}#ci .op .rest::after{transform:translateY(2px) rotate(225deg)}
+#ci .sh{position:relative;touch-action:pan-y;transition:transform .28s cubic-bezier(.2,.8,.25,1)}#ci .sh a{-webkit-user-drag:none}#ci .sh.drag{transition:none;user-select:none;-webkit-user-select:none}
+#ci .cl{overflow:hidden;min-height:0!important;transition:height .3s cubic-bezier(.3,.1,.1,1),padding .3s cubic-bezier(.3,.1,.1,1),margin .3s cubic-bezier(.3,.1,.1,1),opacity .2s,transform .28s cubic-bezier(.2,.8,.25,1)}#ci .cl.sw{overflow:visible}#ci .cl0{height:0!important;padding-block:0!important;margin-block:0!important;opacity:0}#ci .cl0.sw{opacity:1}#ci .cl0.g{border-color:transparent}
+#ci .ts{transition:opacity .2s,transform .28s cubic-bezier(.2,.8,.25,1)}@starting-style{#ci .ts{opacity:0;transform:translateY(16px)}}
+#ci .sw::after{transition:background .15s;overflow:hidden;content:"除外";position:absolute;inset:0 -130vw 0 calc(100% + 8px);display:flex;align-items:center;padding-left:18px;border-radius:8px 0 0 8px;background:#3a3a3d;color:var(--ink);font-size:14px;font-weight:600}#ci .sw.rt::after{inset:0 calc(100% + 8px) 0 -130vw;justify-content:flex-end;padding:0 18px 0 0;border-radius:0 8px 8px 0}#ci .sw.go::after{background:#b55437;color:#fff4e4}
+#ci .ts{position:fixed;z-index:9;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);max-width:460px;margin:auto;display:flex;align-items:center;gap:8px;padding:2px 4px 2px 16px;border-radius:12px;background:#323235;box-shadow:0 4px 18px #000a;font-size:14px}#ci .ts span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ci .ts button,#ci .xl button{flex:none;min-height:44px;padding:0 12px;border:0;background:none;color:#e58a6b;font-weight:600;font-size:14px;cursor:pointer}
+#ci .xl{margin-top:14px}#ci .xl div{display:flex;align-items:center;font-size:14px;border-bottom:1px solid var(--line)}#ci .xl div span{flex:1}
+#ci .in2{padding-bottom:8px}
+h2{font-size:15px;line-height:1.3;font-weight:700}h3{font-size:14px;margin-top:6px;line-height:1.4}
+.at{color:var(--sub);font-size:14px;line-height:1.35}
+.sh{display:grid;grid-template-columns:58px minmax(0,1fr) 44px;align-items:center;gap:0 8px;min-height:36px;padding:2px 0}
+.sh time{font-size:15px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sh small{display:block;color:var(--sub);font-size:13px;line-height:1.3}.sh b{font-size:14px;font-weight:500;line-height:1.3;display:block}
+.st{width:44px;height:34px;border:0;background:none;cursor:pointer;padding:6px 11px}.st svg{width:22px;height:22px;fill:none;stroke:var(--sub);stroke-width:1.6;display:block}.st[aria-pressed=true] svg{fill:var(--acc);stroke:var(--acc)}
+.more>summary{min-height:36px;display:flex;align-items:center;color:var(--acc);font-size:15px;cursor:pointer}
+.now{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;font-size:14px;color:var(--sub);min-height:44px}
+.now button{min-height:44px;border:1px solid var(--line);border-radius:6px;background:none;padding:0 14px;color:var(--ink);cursor:pointer}.now button:disabled{color:var(--sub)}
+.sh small.ch{color:var(--acc);font-weight:700}.tm{line-height:1.35}.tm .soon{display:block;color:var(--sub);font-size:11px;white-space:nowrap}.res{font-size:14px;color:var(--sub);padding-bottom:8px}
+.way{color:inherit;text-decoration:underline;text-decoration-color:#5c5a57;text-underline-offset:3px;padding-block:6px}.dl .way{color:var(--acc);text-decoration-color:currentColor}
+.tk{color:inherit;text-decoration:none;padding-block:5px}.sh i{font-style:normal;font-size:11px;font-weight:400;color:var(--sub);margin-left:7px;white-space:nowrap}
+.pl{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.3}.pl li{display:grid;grid-template-columns:98px minmax(0,1fr);gap:8px;padding:1.5px 0}.pl span{color:var(--sub);font-size:14px}
+.none{padding:28px 0;color:var(--sub)}.dl{font-size:15px;margin-top:6px}
+footer{padding:8px 0 40px;font-size:14px;color:var(--sub)}footer summary{min-height:44px;display:flex;align-items:center;cursor:pointer}footer ul{padding-left:1.2em;margin:0}
+#mu .tabs [aria-pressed=true]{color:#fff4e4;background:#2f6152;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #0000001f,0 1px 3px #0009}#mu .tabs [aria-pressed=true] svg{fill:currentColor}
+#mu .cg .fv::after{content:"";position:absolute;left:50%;bottom:6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#6fb39d}
+#mu .sh.hi{background:#ddd6c414;border-radius:6px;margin-inline:-8px;padding-inline:8px}#mu .hr mark{background:#ddd6c41c;color:#cfc9ba;border-radius:4px;padding:2px 6px}
+#mu .flat{padding:9px 0}#mu .hr>summary{display:flex;align-items:baseline;gap:10px;padding-block:11px}#mu .tabs button,#mu .hr>summary,#mu .hr h2{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif}#mu .hr h2{font-size:14px;min-width:48px;white-space:nowrap}#mu .hr>summary span{color:var(--sub);font-size:13px}#mu .hr em{flex:1;font-style:normal;font-size:11px;color:var(--sub);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mu .hr>summary span{flex:none}#mu .hr .in2{padding-bottom:6px}#mu .dr{font-size:12px}
+#mu .in2{padding-bottom:8px}#mu .dt{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:start}#mu .dt .pl{margin-top:4px}#mu .gh{margin:18px 0 0;color:var(--sub);font-size:13px}#mu .hr h2{min-width:76px}#mu .pl li{grid-template-columns:68px minmax(0,1fr)!important}
+.app[hidden]{display:none}.app.in1{animation:fi .22s ease-out}@keyframes fi{from{opacity:0}}
+.tabs{gap:6px}.sx{margin-left:auto;display:flex;align-items:center;gap:4px;padding:0 11px 0 9px!important;background:none!important;box-shadow:inset 0 0 0 1.5px currentColor!important}
+.tabs .sx svg{width:15px;height:15px;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin:0}
+#ci .tabs .sx{color:#8cc9b4}#mu .tabs .sx{color:#ee9474}
+@media(max-width:374px){.tabs{gap:5px}.tabs button{padding-inline:10px;font-size:13px}.tabs .sx{padding:0 9px 0 7px!important}}
+:root{--st:env(safe-area-inset-top,0px)}
+body{padding-top:var(--st);padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:var(--st);background:var(--bg);z-index:6}
+</style></head><body>
+<section id="ci" class="app" hidden>
+<header><div class="in hd"><h1 class="vh">Arts Cinemas</h1><label><input type="checkbox" data-i="can">休日と夜の回だけ</label></div></header>
+<nav><div class="in tabs" data-i="tabs"><button data-v="pick">おすすめ</button><button data-v="day">日付</button><button data-v="house">映画館</button><button data-v="fav" aria-label="星をつけた作品"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg></button><button class="sx" data-to="mu" aria-label="美術に切り替え"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3.5 7.5 7 11M4 7.5h16M17 13l3.5 3.5L17 20M20 16.5H4"/></svg>美術</button></div></nav>
+<main class="in"><div class="out" data-i="out"></div></main>
+<div class="ts" data-i="ts" role="status" hidden></div>
+<footer><div class="in"><details><summary>掲載範囲と注意</summary><ul>
+<li>「休日と夜の回だけ」は、土日祝、12/28〜1/3、平日17:00以降の回に絞ります。</li>
+<li>「映画館」は、このアプリでよく使う館から順に並びます。館を開いた回数、経路とチケットを押した回数、星の数を合わせて数えます。</li>
+<li>作品名をタップすると、チケットの購入ページが開きます。「映画館」の館名は公式サイトへのリンクです。詳細は、館名の右側を押すと開きます。「窓口」とある回はネット販売がなく、当日に劇場で買います。</li>
+<li>作品を横にスワイプすると、その作品のすべての回を「おすすめ」「日付」「映画館」から外します。戻すときは、星のタブの下にある「除外した作品」から。</li>
+<li>「日付」の今日の欄は、いまの時刻に合わせて1分ごとに更新し、始まった回を消します。</li>
+<li>2026年12月24〜25日に確認した情報です。変更や満席があるので、出かける前に各館のサイトで確かめてください。</li>
+<li>シネマヴェーラ渋谷は12/31まで、目黒シネマは12/30まで、神保町シアターは1/15までの時刻を載せています。それ以降は未取得です。</li>
+<li>シネマリスとイメージフォーラムは1/1まで、Bunkamuraは1/7まで（1/2以降は『静かな友人』だけ）、ユーロスペースは12/31までの全作品と1/8までの映画批評月間とカウリスマキ特集を載せています。</li>
+<li>国立映画アーカイブは1/24までの全上映と、3/21までの小ホールを載せています。森﨑東特集の時刻は未掲載です。</li>
+<li>東京日仏学院は、公式サイトに次の上映が発表されていません。</li>
+<li>アップリンク吉祥寺は12/31まで、Morc阿佐ヶ谷は1/21まで（1/8以降は一部の作品だけ）を載せています。</li>
+<li>キネカ大森は番組と期間だけで、時刻は未取得です。</li>
+<li>ラピュタ阿佐ヶ谷は一部の回が抜けています（12/25・26の13:00と15:00、1/24以降の一部、レイトショー）。</li>
+</ul></details></div></footer>
+</section>
+<section id="mu" class="app" hidden>
+<header><div class="in hd"><h1 class="vh">Arts Museums</h1><label><input type="checkbox" data-i="can">2週間以内に終わるもの</label></div></header>
+<nav><div class="in tabs" data-i="tabs"><button data-v="pick">おすすめ</button><button data-v="day">日付</button><button data-v="house">館</button><button data-v="fav" aria-label="星をつけた展覧会"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg></button><button class="sx" data-to="ci" aria-label="映画に切り替え"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3.5 7.5 7 11M4 7.5h16M17 13l3.5 3.5L17 20M20 16.5H4"/></svg>映画</button></div></nav>
+<main class="in"><div class="out" data-i="out"></div></main>
+<div class="ts" data-i="ts" role="status" hidden></div>
+<footer><div class="in"><details><summary>掲載範囲と注意</summary><ul>
+<li>2026年12月27日に調べた情報です。会期や休館日は変わるので、出かける前に公式サイトで確かめてください。</li>
+<li>都内の主な展覧会を選んで載せています。すべてではありません。ギャラリーは一部です。</li>
+<li>「日付」は、その日が会期中で、休館日に当たらない展覧会です。展示替えや臨時休館は反映しきれていないことがあります。</li>
+<li>定休日の曜日は、各館のふだんの休みをもとにしています。年末年始の休みを確認できなかった館は「未確認」と出ます。開館時間は、確認できた館だけ載せています。</li>
+<li>「2週間以内に終わるもの」は、今日から14日以内に会期が終わる展覧会に絞ります。</li>
+<li>館名を押すとGoogleマップの経路、展覧会名を押すと公式サイトが開きます。「館」では、館名が公式サイトへのリンクです。</li>
+<li>「館」は種類ごとに、よく使う館から並びます。</li>
+<li>岩明均 原画展は、会期を1つの情報サイトでしか確認できていません。</li>
+</ul></details></div></footer>
+</section>
+<script>(()=>{const APP=document.getElementById('ci');
+{
+const H={
+imag:{n:'シアター・イメージフォーラム',a:'渋谷',u:'https://www.imageforum.co.jp/theatre/schedule/',per:[['1/2〜1/8','プリズン・サークル'],['1/16から','宵闇の火花／デルフィーヌとキャロル 黙らないミューズたち'],['1/23から','スリー・マスターピース・オブ・ベルイマン'],['1/30〜2/5','ジョディ・マック特集 エキセントリック・カレイドスコープ'],['2/6から','タル・ベーラ 知られざる傑作選 世界の淵で'],['2/27から','マゼラン（ラヴ・ディアス）']]},
+wase:{n:'早稲田松竹',a:'高田馬場',u:'https://wasedashochiku.co.jp/'},
+nfaj:{n:'国立映画アーカイブ',a:'京橋',u:'https://www.nfaj.go.jp/calendar/',per:[['2/2〜3/7','生誕100年 映画監督 森﨑東（37作品）']]},
+euro:{n:'ユーロスペース',a:'渋谷',u:'https://www.eurospace.co.jp/',per:[['1/9〜1/15','メモリィズ'],['1/23〜1/29','クィアロマコメセレクト 過去を抱きしめて'],['1/30から','GOJI 映画監督 長谷川和彦'],['2/13から','東陽一監督 追悼傑作選2027／欲望（アントニオーニ）'],['2/27から','アントニオ・レイス＆マルガリーダ・コルデイロ特集']]},
+vera:{n:'シネマヴェーラ渋谷',a:'渋谷',u:'http://www.cinemavera.com/'},
+lice:{n:'シネマリス',a:'神保町',u:'https://cinemalice.theater/schedules',per:[['1/2から','リム・カーワイ特集'],['1/15から','ブルーベルベット 4K／ストレイト・ストーリー 4K／美しく、黙りなさい'],['1/22から','ハートに火をつけて／海角七号'],['2/13から','欲望（アントニオーニ）']]},
+morc:{n:'Morc阿佐ヶ谷',a:'阿佐ヶ谷',u:'https://www.morc-asagaya.com/',per:[['1/8〜1/21','日曜のあと'],['1/15〜2/4','地球を守れ！ 4K']]},
+upli:{n:'アップリンク吉祥寺',a:'吉祥寺',u:'https://joji.uplink.co.jp/',per:[['1/2から','蜘蛛女のキス／コロニー 群体'],['1/2〜1/7','猟奇的な彼女 4K'],['1/8から','カフカ／VOTE 住民会議／高校生家族'],['1/22から','ノルドコレアの恋／あなたを信じてる'],['1/29から','タイタニック・オーシャン'],['2/13から','欲望（アントニオーニ）']]},
+jimb:{n:'神保町シアター',a:'神保町',u:'https://www.shogakukan.co.jp/jinbocho-theater/'},
+shim:{n:'下高井戸シネマ',a:'下高井戸',u:'https://www.shimotakaidocinema.com/schedule/schedule.html'},
+kine:{n:'キネカ大森',a:'大森',u:'https://ttcg.jp/cineka_omori/',per:[['12/25〜12/31','ナースコール／ボイリング・ポイント 沸騰'],['1/2〜1/7','パンダコパンダ＆雨ふりサーカスの巻／劇場版 名探偵ホームズ'],['1/8〜1/14','赤い風船・白い馬／素晴らしい風船旅行 4K'],['1/15〜1/21','ワーキングマン／ビーキーパー'],['1/29〜2/4','マテリアリスト 結婚の条件／ドラマなふたり']]},
+shin:{n:'新文芸坐',a:'池袋',u:'https://www.shin-bungeiza.com/schedule'},
+megu:{n:'目黒シネマ',a:'目黒',u:'http://www.okura-movie.co.jp/meguro_cinema/'},
+bunk:{n:'Bunkamura ル・シネマ 渋谷宮下',a:'渋谷',u:'https://www.bunkamura.co.jp/cinema_miyashita/',per:[['1/2から','急に具合が悪くなる'],['1/8から','メイメイ'],['2/5から','クロノロジー・オブ・ウォーター'],['3/5から','セリーヌとジュリーは舟でゆく']]},
+ifjt:{n:'東京日仏学院 エスパス・イマージュ',a:'飯田橋',u:'https://culture.institutfrancais.jp/event?host=tokyo&taxonomy=cinema',z:'次の上映は未発表'},
+lapu:{n:'ラピュタ阿佐ヶ谷',a:'阿佐ヶ谷',u:'http://www.laputa-jp.com/'}};
+const P=[
+{h:'shin',t:'タルコフスキー オールナイト',s:'タルコフスキー',m:/タルコフスキー/},
+{h:'imag',t:'タル・ベーラ 凝視せよ、抵抗せよ',s:'タル・ベーラ',e:'12/19から',m:/^(サタンタンゴ|倫敦|ヴェルク|ダムネーション|アウトサイダー|ファミリー)/},
+{h:'wase',t:'ロベール・ブレッソン特集',s:'ブレッソン',m:/^(スリ|ラルジャン|少女ムシェット|バルタザール|白夜)/},
+{h:'megu',t:'21世紀のゴダール',s:'ゴダール',m:/^(映画史|愛の世紀|アワーミュージック|ゴダール・ソシアリスム|新ドイツ零年)/},
+{h:'euro',t:'ハッピー・ニュー・イヤー！ カウリスマキ2027',s:'カウリスマキ',e:'1/2〜1/22',m:/^(枯れ葉|ル・アーヴル|希望のかなた|過去のない男|コントラクト|レニングラード|ラヴィ・ド|愛しのタチアナ|街のあかり)/},
+{h:'nfaj',t:'サイレントシネマ・デイズ 無声映画祭',s:'無声映画祭',m:/^(?!仁義|祇園|日本の夜|四谷|マタンゴ|蜘蛛巣|座頭市|岸辺|したくて|男はつらい|釣りバカ|君も|ああ爆弾|野良犬|白昼|姿三四郎|人生案内|喜劇|馬鹿|瀬戸|日本の悲劇|おふくろ|米|荷車|中村麟子|時枝)/},
+{h:'lice',t:'ビクトル・エリセ 2本',s:'エリセ',m:/^(ミツバチ|エル・スール)/},
+{h:'imag',t:'ジョディ・マック特集',e:'1/30〜2/5',d:'0205'},
+{h:'euro',t:'アントニオ・レイス＆マルガリーダ・コルデイロ特集',e:'2/27から',d:'0331'},
+{h:'vera',t:'偉大なるフリッツ・ラング',s:'フリッツ・ラング',e:'12/26〜2/5',m:/^(?!虹の谷|ママの|殺された|殿様|暖流)/},
+{h:'morc',t:'ルネ・ラルー 時の支配者／ガンダーラ',s:'ルネ・ラルー',m:/^(時の支配者|ガンダーラ)/},
+{h:'jimb',t:'銀河鉄道の夜',s:'銀河鉄道の夜',m:/^銀河鉄道/},
+{h:'shim',t:'ミケランジェロ・アントニオーニ特集',s:'アントニオーニ',m:/^(女ともだち|赤い砂漠|愛と殺意|敗北者たち|情事)/},
+{h:'euro',t:'マルグリット・デュラス監督作',m:/^(インディア|破壊しに|陰画|セザレ|オーレリア)/},
+{h:'upli',t:'日本前衛派の開拓者',m:/^日本前衛派/},
+{h:'morc',t:'レオス・カラックス 4作',m:/^(汚れた血|ポンヌフ|ポーラX|ボーイ・ミーツ)/},
+{h:'kine',t:'アルベール・ラモリス 2本立て',e:'1/8〜1/14',d:'0114'},
+{h:'shim',t:'濱口竜介監督特集',m:/^(ハッピーアワー|なみの|何食わぬ|親密さ|寝ても|偶然と|悪は存在|ドライブ|中編プログラム)/},
+{h:'imag',t:'芹沢洋一郎大回顧展',m:/^芹沢/},
+{h:'lice',t:'チュルヒャー兄弟 動物三部作',e:'1/1から',m:/^(ストレンジ|ガール・アンド|煙突)/},
+{h:'nfaj',t:'黒沢清が選ぶ日本映画',m:/^(仁義|祇園|日本の夜|四谷|マタンゴ|蜘蛛巣|座頭市)/},
+{h:'shin',t:'ゴダール初期とリンクレイター新作',k:1,m:/^(ヌーヴェルヴァーグ|勝手に|気狂い)/},
+{h:'wase',t:'変容するメロドラマ',m:/^(愛染|朧夜|東京の女|鶴八|残菊|西陣|噂の女|女は二度|秋津|乱れ雲|かぶりつき)/},
+{h:'shim',t:'小津安二郎監督特集',m:/^(小津ダイアリー|東京物語|生れては|非常線|父ありき|長屋|風の中|晩春|麥秋|彼岸花|お早よう|秋刀魚)/},
+{h:'jimb',t:'小津の無声映画 活弁とピアノ生演奏',m:/^学生ロマンス/},
+{h:'bunk',t:'相米慎二 4Kレストア',m:/^(魚影|東京上空|あ、春)/},
+{h:'lice',t:'イ・チャンドン特集',m:/^(オアシス|シークレット・サン|ポエトリー|バーニング|ペパーミント|グリーンフィッシュ|もしもの愛|イ・チャンドン)/},
+{h:'shin',t:'今村昌平 生誕100年 4K',m:/人類学入門|にっぽん昆虫記/},
+{h:'kine',t:'宮崎駿の初期アニメ 2本立て',e:'1/2〜1/7',d:'0107'},
+{h:'shin',t:'クロード・シャブロル',m:/^(嘘の心|若鶏|刑事ラ)/},
+{h:'lapu',t:'初春 オールスタア映画の宴',e:'1/2〜2/6',m:/^(小早川|娘・妻|雪之丞)/}];
+const S=[];
+// 日付は月日4桁。範囲は「-」、列挙は「,」
+const seq=s=>s.split(',').flatMap(r=>{let[a,b]=r.split('-');if(!b)return[a];const o=[];let d=dt(a);while(ky(d)<=ky(dt(b))){o.push(md(d));d=new Date(+d+864e5)}return o});
+const dt=k=>new Date(Date.UTC(k[0]==='1'?2026:2027,+k.slice(0,2)-1,+k.slice(2)));
+const md=d=>String(d.getUTCMonth()+1).padStart(2,0)+String(d.getUTCDate()).padStart(2,0);
+const ky=d=>d.toISOString().slice(0,10);
+// データの製作年は画面に出さない
+const noyr=t=>t.replace(/(?:19|20)\d\d(?:〜\d+)?(?!\d|円)/g,'').replace(/ ／ ?(?= |$|\S+つき)/g,' ').replace(/ ／/g,'／').replace(/^／| +(?= )/g,'').trim();
+const add=(h,d,l)=>{for(const k of seq(d))for(const x of l.split(';')){const m=x.trim().match(/^(\d+):(\d+) ([^@]+)(?:@(.*))?$/);S.push({h,k,d:ky(dt(k)),c:m[1].padStart(2,0)+':'+m[2],t:m[3].trim(),x:noyr(m[4]||'')})}};
+const TW='トワイライト・ウォリアーズ 決戦！ 九龍城砦@ソイ・チェン 2024',AM='アマデウス 4K@ミロス・フォアマン 1984 1,900円',MI='ミッション 4K@ローランド・ジョフィ 1986 1,900円',TE='天国と地獄@黒澤明 1963',TA='タンポポ 4K@伊丹十三 1985',HI='必殺仕置人 第1・11・26話@貞永方久ほか 1973',RI='利休@勅使河原宏 1989',NO='ノロイ@白石晃士 2005',MS='ミスト 4K@フランク・ダラボン 2007 1,700円',CH='サンキュー、チャック@マイク・フラナガン 2024',AK='悪魔のいけにえ 4K@トビー・フーパー 1974',TG='東京ゴッドファーザーズ@今敏 2003',SM='ストップ・メイキング・センス 4K@ジョナサン・デミ 1984',HA='済州島四・三事件 ハラン@ハ・ミョンミ 2025',SI='シラート@オリベル・ラシェ 2025',KU='黒い十人の女@市川崑 1961',TM='悪魔の手毬唄@市川崑 1977',FI='55 FIFTY FIVE／番号で呼ばれた少年@S・P・マディラージュー 2025',JI='「エロ事師たち」より 人類学入門 4K@今村昌平 1966',KO='にっぽん昆虫記 4K@今村昌平 1963',NV='ヌーヴェルヴァーグ@リチャード・リンクレイター 2025',BR='勝手にしやがれ 4K@ジャン＝リュック・ゴダール 1960',PI='気狂いピエロ 2K@ジャン＝リュック・ゴダール 1965',JU='ジュディ・シル 贖罪のシンガーソングライター@2022 1,900円',MA='マルキ@アンリ・グズヌー 1989',FE='ミート・ザ・フィーブルズ@ピーター・ジャクソン 1989';
+const a=(d,l)=>add('shin',d,l);
+a('1225','9:40 乱 4K@黒澤明 1985;12:55 影武者 4K@黒澤明 1980;16:25 スモーク@ウェイン・ワン 1995 35mm;19:30 嘘の心@クロード・シャブロル 1999 講義つき 2,200円');
+a('1226',`10:10 ${CH};12:40 未来の想い出 Last Christmas@森田芳光 1992 トークつき 2,200円;16:30 それから@森田芳光 1985 トークつき 2,200円;21:00 オールナイト タルコフスキー特集@惑星ソラリス 21:00／ストーカー 0:10／ノスタルジア 4K 3:15`);
+a('1227','19:40 ストリートダンサー@レモ・デソウザ 2020 2,500円');
+a('1228',`10:00 ${TG};12:05 ${SM};14:05 アメリカン・ユートピア@スパイク・リー 2020;16:30 フリクリ 全6話@鶴巻和哉 2000〜01 2,500円;19:40 ${TW}`);
+a('1229',`9:50 ${AK};11:45 ${TG};13:55 フリクリ 全6話@トークつき 3,000円;18:15 ${TW};20:50 ${AK}`);
+a('1230',`10:10 ${CH};12:35 ${TW};15:15 ${AK};17:20 ${SM} 強制スタンディング 1,900円;19:45 アメリカン・ユートピア@スパイク・リー 2020 強制スタンディング 2,500円`);
+a('1231',`10:00 ${CH};12:25 ${SM};14:30 ${TG};16:40 ${AK};18:40 ${TW}`);
+a('0101',`12:00 ${TW} 1,200円;14:40 ${TE};17:40 ${AM}`);
+a('0102',`10:00 ${AM};13:15 ${TE};16:15 ${TA};18:45 ${TW}`);
+a('0103',`10:00 ${AM};13:15 ${TE} トークつき 1,800円;17:20 ${MI};20:00 ${TW}`);
+a('0104',`10:30 ${TA};12:55 ${TE} 1,800円;15:50 ${MI};18:25 ${AM}`);
+a('0105',`10:30 ${TE};13:25 ${HI};16:10 ${AM};19:20 ${MI}`);
+a('0106',`10:30 ${AM};13:40 ${MI};16:15 ${TE};19:10 ${TA}`);
+a('0107',`10:30 ${MI};13:05 ${AM};16:15 ${HI};19:00 ${TE}`);
+a('0108',`9:40 ${RI};12:20 ${JU};14:15 ${MI};16:50 ${MS};19:25 ${NO} トークつき 1,800円`);
+a('0109',`9:45 刑務所の中@崔洋一 2002;11:50 ${MI};14:25 ${MS} トークつき;17:50 ${NO};20:30 風暴全史 オールナイト@デヴィッド・ラム 5作 翌5:50まで 6,500円`);
+a('0110',`10:20 ${HI};13:10 刑務所の中@崔洋一 2002 トークつき 1,800円;16:30 ${MS};19:10 ${NO}`);
+a('0111',`10:30 ${RI};13:20 初笑い！クレヨンしんちゃん 2本@雲黒斎の野望／戦国大合戦 トークつき 3,000円;18:50 ${MS}`);
+a('0112',`10:00 ${TA};12:25 ${RI};15:10 ${NO};17:30 ${MS};20:05 クレヨンしんちゃん 雲黒斎の野望@本郷みつる 1995`);
+a('0113',`11:00 ${RI};13:45 ${TA};16:10 ${NO};18:55 ${JU} トークつき`);
+a('0114',`10:30 ${HI};13:15 ${RI};16:00 ソロモンの偽証 前篇＋後篇@成島出 2015 トークつき 2,000円;18:20 ソロモンの偽証 後篇のみ@成島出 2015 トークつき 1,500円`);
+a('0115',`10:30 ${HI};15:20 ${FE};17:25 ${MA};19:15 ${FI} トークつき 1,800円`);
+a('0116',`10:00 マスター 先生が来る！@ローケーシュ・カナガラージ 2021 1,900円;17:55 ${KU};20:15 ${SI}`);
+a('0117',`10:00 ${HA};12:35 ${TM};19:40 若鶏のヴィネガー煮込み@クロード・シャブロル 1985 2,200円`);
+a('0118',`10:00 ${TM};12:55 ${HA};15:25 ${SI};17:50 ${MA};19:40 ${FE}`);
+a('0119',`9:30 ${KU};11:40 ${TM};14:30 ${HA};16:55 ${SI};19:15 ${FI} トークつき 1,800円`);
+a('0120',`10:00 ${HA};12:30 ${FI};14:40 ${SI};17:05 ${KU};19:20 ${TM}`);
+a('0121',`10:00 ${HA};12:30 ${KU};14:45 ${TM};17:40 ${FI};19:50 ${SI}`);
+a('0122',`17:25 ${JU};19:40 ${KU}`);
+a('0123',`10:30 ${JI};13:15 ${KO} トークつき 1,800円;19:15 クライム・オブ・パッション@ケン・ラッセル 1984 1,900円`);
+a('0124',`12:35 ${NV};14:55 ${BR};17:00 ${PI};19:25 刑事ラヴァルダン@クロード・シャブロル 1986 2,200円`);
+const FU=n=>`${n}風暴@デヴィッド・ラム 1,400円`;
+a('0125',`9:45 ${JI};12:25 ${KO};17:30 ${NV};19:45 ${FU('Z')}`);
+a('0126',`19:45 ${FU('S')}`);
+a('0127',`12:30 ${JI};15:10 ${KO};17:45 ${BR};19:45 ${FU('L')}`);
+a('0128',`9:40 ${JI};12:15 ${KO};17:20 ${PI};19:40 ${FU('P')} トークつき`);
+a('0129',`9:45 ${NV};14:30 ${JI};17:10 ${KO};19:45 ${FU('G')}`);
+a('0130',`10:40 ${PI};13:05 ${FU('Z')};15:15 ${FU('S')};17:25 ${NV};19:45 ${BR}`);
+a('0131',`9:50 ${BR};11:50 ${FU('L')};14:05 ${FU('P')};16:10 ${FU('G')};18:15 ${JU};20:15 嘘の心@クロード・シャブロル 1999 2,200円`);
+const w=(d,l)=>add('wase',d,l),OA='オークストリートの異変@D・R・ミッチェル 2026',DD='ディスクロージャー・デイ@スティーヴン・スピルバーグ 2026',OB='朧夜の女@五所平之助 1936 35mm',TO='東京の女＋恋も忘れて@小津安二郎 1933／清水宏 1937',TU='鶴八鶴次郎@成瀬巳喜男 1938 35mm',ZA='残菊物語 デジタル修復版@溝口健二 1939',NI='西陣の姉妹@吉村公三郎 1952 35mm',UW='噂の女@溝口健二 1954',AT='秋津温泉@吉田喜重 1962 35mm',MD='乱れ雲 4K@成瀬巳喜男 1967',KB='かぶりつき人生@神代辰巳 1968 35mm',SU='スリ 2K@ロベール・ブレッソン 1959',LA='ラルジャン 2K@ロベール・ブレッソン 1983',MU='少女ムシェット 4K@ロベール・ブレッソン 1967',BA='バルタザールどこへ行く 4K@ロベール・ブレッソン 1966',DC='ドラッグストア・カウボーイ@ガス・ヴァン・サント 1989',ID='マイ・プライベート・アイダホ@ガス・ヴァン・サント 1991',BU='BULLY ブリー 4K@ラリー・クラーク 2001 R18+',KI='KIDS／キッズ@ラリー・クラーク 1995 R18+';
+w('1225',`10:10 ${OA};12:10 ${DD};14:55 ${OA};16:55 ${DD};19:40 E.T.@スティーヴン・スピルバーグ 1982`);
+w('1226-0101','10:40 愛染かつら 総集編@野村浩将 1938 35mm');
+w('1226-1228',`12:25 ${OB};14:35 ${TO};17:00 ${OB};19:10 ${TO}`);
+w('1229-0101',`12:25 ${TU};14:15 ${ZA};16:55 ${TU}`);w('1229,1230,0101',`18:45 ${ZA}`);
+w('0102-0104',`10:20 ${MD};12:25 ${NI};14:30 ${UW};16:10 ${NI};18:15 ${UW};19:55 ${KB}`);
+w('0105-0108',`11:00 ${KB};12:55 ${AT};15:10 女は二度生まれる@川島雄三 1961;17:15 ${AT};19:30 ${MD}`);
+w('0109,0111,0113,0115',`10:20 ${SU};11:55 ${LA};13:35 ${SU};15:10 ${LA};16:50 ${SU};18:25 ${LA}`);
+w('0110,0112,0114',`10:40 ${BA};12:40 ${MU};14:25 ${BA};16:25 ${MU};18:10 ${BA}`);
+w('0109-0115','20:05 白夜 4K@ロベール・ブレッソン 1971');
+w('0116,0118,0120,0122',`10:20 ${DC};12:20 ${ID};14:20 ${DC};16:20 ${ID};18:20 ${DC};20:20 ${ID}`);
+w('0117,0119,0121',`10:20 ${BU};12:30 ${KI};14:15 ${BU};16:25 ${KI};18:10 ${BU};20:20 ${KI}`);
+const g=(d,l)=>add('megu',d,l),SV='センチメンタル・バリュー@ヨアキム・トリアー',KJ='鯨が消えた入り江',CA='キャロル@トッド・ヘインズ',GS='A GHOST STORY@デヴィッド・ロウリー',G='@ジャン＝リュック・ゴダール',LE='ラストエンペラー@ベルナルド・ベルトルッチ',SS='シェルタリング・スカイ@ベルナルド・ベルトルッチ';
+g('1225',`8:30 ${SV};11:00 ${KJ};12:50 ヌーヴェルヴァーグ@リチャード・リンクレイター;14:45 勝手にしやがれ 4K${G};16:25 気狂いピエロ 2K${G};18:25 新ドイツ零年${G};19:30 ${CA};21:40 ${GS}`);
+g('1226',`8:30 はなればなれに${G};10:15 パリところどころ@オムニバス;12:00 女と男のいる舗道${G};13:35 女は女である${G};15:10 ${SV};17:40 ${LE};20:40 ${SS}`);
+g('1227',`8:30 新ドイツ零年${G};9:40 ヌーヴェルヴァーグ@リチャード・リンクレイター;11:35 勝手にしやがれ 4K${G};13:15 気狂いピエロ 2K${G};15:15 ${CA};17:25 ${GS};19:05 ${SV};21:30 ${KJ}`);
+g('1228',`9:30 パリところどころ@オムニバス;11:20 新ドイツ零年${G};12:30 ${CA};14:40 ${GS};16:20 アワーミュージック${G};17:50 ゴダール・ソシアリスム${G};19:45 愛の世紀${G};21:35 映画史特別編 選ばれた瞬間${G}`);
+g('1229',`9:00 ${CA};11:10 ${GS};12:50 ${SV};15:20 ${KJ};17:45 ${LE};20:40 ${SS}`);
+g('1230',`9:30 ゴダール・ソシアリスム${G};11:20 アワーミュージック${G};12:50 映画史特別編 選ばれた瞬間${G};14:25 愛の世紀${G};16:15 はなればなれに${G};18:00 パリところどころ@オムニバス;19:50 女は女である${G};21:25 女と男のいる舗道${G}`);
+const v=(d,l)=>add('vera',d,l);
+v('1225','11:00 虹の谷;12:45 ママの新婚旅行;14:35 殺されたスチュワーデス 白か黒か;16:55 殿様ホテル;18:50 暖流 最長版@1939');
+v('1226','11:00 フィレンツェのペスト;13:00 仕組まれた罠;14:50 死刑執行人もまた死す;17:25 緋色の街 スカーレット・ストリート;19:25 メトロポリス@1927');
+v('1227','11:00 インドの霊廟@ラング脚本 240分 1,700円;15:30 暗黒街の弾痕@1937;17:15 ハウス・バイ・ザ・リバー;19:00 復讐は俺に任せろ@1953;20:50 ハラキリ');
+v('1228','11:00 彼女をめぐる4人;12:40 黒い吸血鬼;14:30 無頼の谷;16:15 熱い夜の疼き;18:20 恐怖省;20:05 M@1931');
+v('1229','11:00 外套と短剣@1946;13:05 マンハント@1941;15:05 死滅の谷@1921;17:00 真人間;18:50 さまよえる絵;20:15 扉の陰の秘密');
+v('1230','11:00 リリオム@1934;13:15 月世界の女;16:25 飾窓の女;18:25 激怒@1936;20:15 アメリカン・ゲリラ・イン・フィリピン');
+v('1231','11:00 地獄への逆襲;12:50 スピオーネ@1928;15:40 怪人マブゼ博士@1932');
+const j=(d,l)=>add('jimb',d,l),GI='銀河鉄道の夜@杉井ギサブロー 1985',MK='紫式部 源氏物語@杉井ギサブロー 1987',J=['','ニッポン無責任時代@古澤憲吾 1962','喜劇 駅前女将@佐伯幸三 1964 35mm','喜劇 冠婚葬祭入門@前田陽一 1970 35mm','男はつらいよ 寅次郎忘れな草@山田洋次 1973 35mm','クレージーの怪盗ジバコ@坪島孝 1967 35mm','喜劇 大誘拐@前田陽一 1976 35mm','瀬戸はよいとこ 花嫁観光船@瀬川昌治 1976 35mm','男はつらいよ 口笛を吹く寅次郎@山田洋次 1983 35mm'];
+j('1225','12:00 エンジェル 僕の歌は君の歌;14:15 REX 恐竜物語;16:30 新 居酒屋ゆうれい;19:15 ショムニ');
+j('1226',`11:00 ${GI};13:15 ${MK};15:30 ${GI};17:45 ${MK}`);j('1227',`11:00 ${MK};13:15 ${GI};15:30 ${MK};17:45 ${GI}`);j('1228',`12:00 ${GI};14:15 ${MK};16:30 ${GI};18:45 ${MK}`);
+const wk=(d,...n)=>j(d,['12:00','14:15','16:30','19:15'].map((c,i)=>c+' '+J[n[i]]).join(';'));
+wk('0104',4,1,2,3);wk('0105',1,2,3,4);wk('0106',2,3,4,1);wk('0107',3,4,1,2);wk('0108',4,1,2,3);wk('0112',7,8,5,6);wk('0113',8,5,6,7);wk('0114',6,7,8,5);wk('0115',5,6,7,8);
+j('0109',`11:00 ${J[7]};13:30 学生ロマンス 若き日＋和製喧嘩友達@小津安二郎 1929 活弁とピアノ 2,800円;16:30 ${J[5]};18:45 ${J[6]}`);
+j('0110',`11:00 ${J[8]};13:15 学生ロマンス 若き日@小津安二郎 1929 ピアノ生演奏 2,000円;15:30 ${J[6]};17:45 ${J[5]}`);
+j('0111',`11:00 ${J[5]};13:30 学生ロマンス 若き日＋和製喧嘩友達@小津安二郎 1929 活弁とピアノ 2,800円;16:30 ${J[8]};18:45 ${J[7]}`);
+const s=(d,l)=>add('shim',d,l),R='@濱口竜介',O='@小津安二郎',N='@ミケランジェロ・アントニオーニ';
+s('1225',`9:30 ヒンド・ラジャブの声@カウテール・ベン・ハニア 2025;11:20 ぐるりのこと。@橋口亮輔 2008;13:55 きれっぱしの愛@フリーヌル・パルマソン 2025;16:00 ハッピーアワー${R} 2015 終21:49 3,000円`);
+s('1226-1230','15:45 私の血に流れる血@マルコ・ベロッキオ 2015');
+s('1226',`9:15 なみのおと@酒井耕・濱口竜介 2011;11:50 なみのこえ 新地町@酒井耕・濱口竜介 2013;13:45 なみのこえ 気仙沼@酒井耕・濱口竜介 2013;17:50 That'sカンニング！@菅原浩志 1996 35mm;19:40 友子の場合@本広克行 1996 35mm`);
+s('1227',`9:30 中編プログラム 『天国はまだ遠い』ほか${R} 2,000円;12:25 ドライブ・マイ・カー${R} 2021;17:50 ラストソング@杉田成道 1994 35mm;20:10 バックダンサーズ！@永山耕三 2006 35mm`);
+s('1228',`9:15 何食わぬ顔 long version${R} 2002;11:05 親密さ${R} 2012 2,000円;17:50 バックダンサーズ！@永山耕三 2006 35mm;20:05 マドンナのスーザンを探して@スーザン・シーデルマン 1985`);
+s('1229',`9:15 悪は存在しない${R} 2023;11:15 寝ても覚めても${R} 2018;13:30 偶然と想像${R} 2021;17:50 友子の場合@本広克行 1996 35mm;19:15 That'sカンニング！@菅原浩志 1996 35mm`);
+s('1230',`9:45 ハッピーアワー${R} 2015 終15:34 3,000円;17:50 マドンナのスーザンを探して@スーザン・シーデルマン 1985;19:55 ラストソング@杉田成道 1994 35mm`);
+s('0102-0108','12:05 さとこはいつも@沖田修一 2026;14:45 オデュッセイア@クリストファー・ノーラン 2026');
+s('0109-0115','11:30 オデュッセイア@クリストファー・ノーラン 2026;14:40 ナギダイアリー@深田晃司 2026;16:50 もしもの愛@イ・チャンドン 2026;19:50 愛し合ってるかい？ 忌野清志郎が教えてくれた@相原裕美 2026 2,200円');
+s('0102,0105,0108','9:30 小津ダイアリー@ダニエル・レイム 2025');s('0116,0120','17:50 小津ダイアリー@ダニエル・レイム 2025');s('0122','19:40 小津ダイアリー@ダニエル・レイム 2025');
+s('0102','20:10 女ともだち'+N+' 1955');s('0105','20:35 女ともだち'+N+' 1955');s('0108','17:55 女ともだち'+N+' 1955;19:55 赤い砂漠'+N+' 1964');
+s('0102,0106','17:55 赤い砂漠'+N+' 1964');s('0104','17:55 敗北者たち'+N+' 1953;20:05 赤い砂漠'+N+' 1964');s('0106','20:10 敗北者たち'+N+' 1953');
+s('0103,0105','17:55 情事'+N+' 1960');s('0103','20:35 愛と殺意'+N+' 1950');s('0107','17:55 愛と殺意'+N+' 1950;19:55 情事'+N+' 1960');
+for(const[t,...q]of[['生れてはみたけれど','0109 9:30','0120 20:25'],['非常線の女','0112 9:30','0118 17:50'],['父ありき','0110 9:30','0122 17:50'],['長屋紳士録','0111 9:50','0117 20:25'],['風の中の牝雞','0113 9:50','0116 20:25'],['晩春','0114 9:30','0119 20:00'],['麥秋','0106 9:30','0121 19:40'],['東京物語','0103 9:30','0117 17:50'],['彼岸花','0107 9:50','0118 19:50'],['お早よう','0115 9:30','0121 17:50'],['秋刀魚の味','0104 9:50','0119 17:50']])for(const z of q){const[d,c]=z.split(' ');s(d,c+' '+t+O)}
+const l=(d,x)=>add('lapu',d,x);
+l('1225-1230','10:30 忍びの者@山本薩夫 1962');l('1225-1226','17:00 東京ド真ン中@野村芳太郎;19:00 事件@野村芳太郎');l('1227-1230','15:00 東京ド真ン中@野村芳太郎;17:00 事件@野村芳太郎');
+const SK='千客万来@中村登 1962',DG='雲の上団五郎一座@青柳信雄 1962',MT='娘・妻・母@成瀬巳喜男 1960',NT='日本誕生@稲垣浩 1959',CS='忠臣蔵 櫻花の巻 菊花の巻@松田定次 1959',AR='嵐の勇者たち@舛田利雄 1969',KH='小早川家の秋@小津安二郎 1961',KS='怪獣総進撃@本多猪四郎 1968',HM='春を待つ人々@中村登 1959',AN='暗黒街最後の日@井上梅次 1962',HU='光る海@中平康 1963';
+l('0102-0105',`13:00 初春狸御殿@木村恵吾 1959;15:00 ${SK};17:00 ${DG};19:00 初春狸御殿@木村恵吾 1959`);
+l('0106-0109',`12:40 ${SK};14:30 ${DG};16:30 ${MT};19:00 ${NT}`);
+l('0110-0112',`13:00 男性対女性@島津保次郎 1936;15:50 ${MT};18:30 ${CS}`);
+l('0113-0116',`12:50 ${NT};15:20 ${CS};19:00 ${AR}`);
+l('0117-0119',`12:40 東京の休日@山本嘉次郎 1958;14:40 ${AR};16:50 ${KH};19:00 ${KS}`);
+l('0120-0123',`12:30 ${KH};14:40 ${KS};16:40 ${HM};18:50 ${AN}`);
+l('0124-0126',`16:10 ${AN};18:30 ${HU}`);l('0127-0130',`13:30 ${HM};15:30 ${HU};18:00 雪之丞変化@市川崑 1963`);
+const q=(d,x)=>add('imag',d,x),B='@タル・ベーラ',LO='倫敦から来た男'+B+' 2007',WH='ヴェルクマイスター・ハーモニー 4K'+B+' 2000',DM='ダムネーション／天罰 4K'+B+' 1988',OU='アウトサイダー 4K'+B+' 1981',FN='ファミリー・ネスト 4K'+B+' 1977',ST='サタンタンゴ 4K'+B+' 1994 438分 3,900円',Z=n=>'21:00 芹沢洋一郎大回顧展 プログラム'+n,CR='コール＆レスポンス@坂上香 2026';
+q('1225-1231',`10:00 走馬灯;12:25 ${CR};16:45 走馬灯`);q('1225-1230',`18:55 ${CR}`);q('0101',`12:25 ${CR};16:45 走馬灯;18:55 ${CR}`);
+q('1225',`10:40 ${DM};13:05 ${WH};15:50 ${OU};18:20 ${LO};21:00 CINEMA BAND WAGON vol.2`);
+q('1226',`10:40 ${LO};13:35 ${DM};15:55 ${OU};18:20 ${WH};${Z('A')}`);
+q('1227',`10:40 ${FN};13:10 ${WH};15:50 ${DM};18:20 ${LO};${Z('B')}`);
+q('1228',`10:40 ${WH};13:25 ${FN};15:30 ${LO};18:35 ${OU};${Z('C')}`);
+q('1229',`10:35 ${ST};18:45 ${DM};${Z('A')}`);
+q('1230',`10:40 ${LO};13:20 ${WH};16:15 ${FN};18:45 ${DM};${Z('B')}`);
+q('1231',`10:35 ${ST}`);q('0101',`13:00 ${LO};15:35 ${WH};18:20 ${LO};${Z('C')}`);
+const e=(d,x)=>add('euro',d,x),D='@マルグリット・デュラス',IS='インディア・ソング'+D+' 1975',DE='破壊しに、と彼女は言う'+D+' 1969',NA='陰画の手＋ナタリー・グランジェ'+D+' 1978／1972',CE='セザレ＋子どもたち'+D+' 1978／1984',AU='オーレリア・シュタイネル'+D+' 1979',MB='マーク・ブラウンとの七つの散歩@ピエール・クルトン、ヴァンサン・バレ 2025',LV='風のままに、ローラン@アントン・バレクジョンほか 2025',SE='シークレット・エージェント@クレーベル・メンドンサ・フィーリョ',NN='キセキの第九@臼井賢一郎',AK2='アニカの伝言@イバン・フンド',RU='さよなら、私のロシア@ジャンナ・アガラコワ';
+e('1225',`10:00 ${NN};10:25 ${SE};12:20 魂のきせき@小林茂;13:30 ${SE};14:20 京都ALS患者嘱託殺人事件@二村真弘;16:20 ${SE};16:35 ${AK2};18:30 ${IS};19:25 ${SE};20:50 ${RU}`);
+e('1226-1230',`10:00 ${SE};10:30 ${NN};12:50 ${SE};15:55 ${SE};19:00 ${AK2}`);
+e('1226-1227,1229',`17:50 ${RU};19:45 ${SE}`);e('1228,1230',`17:10 ${RU};19:10 ${SE}`);
+e('1226',`13:00 ${AU};14:50 ${NA} アフタートークつき`);e('1227',`13:00 ${DE};14:55 ${IS}`);e('1228',`13:00 ${LV};15:15 ${AU}`);e('1229',`13:00 ${DE};15:00 ${MB}`);e('1230',`13:00 ${NA};15:10 ${CE}`);
+e('1231',`10:20 ${RU};11:00 ${NN};12:15 ${SE};13:20 ${AK2};15:20 ${IS};15:30 ${SE}`);
+e('0102',`13:00 ${NA};15:10 ${MB}`);e('0103',`13:00 ${CE};15:10 ${AU}`);e('0104',`18:30 ${DE}`);e('0105',`18:30 ${IS}`);e('0106',`18:30 ${CE}`);e('0107',`18:30 ${LV}`);e('0108',`18:30 ${MB}`);
+const KA='@アキ・カウリスマキ ',K1='枯れ葉'+KA+'2023',K2='ル・アーヴルの靴みがき'+KA+'2011',K3='希望のかなた'+KA+'2017',K4='過去のない男'+KA+'2002',K5='街のあかり'+KA+'2005';
+e('0102',`15:55 ${K2};18:00 ${K3}`);e('0103',`15:55 ${K4};18:00 ${K5}`);
+e('0104',`14:55 コントラクト・キラー${KA}1990;17:00 ${K4};20:25 レニングラード・カウボーイズ、モーゼに会う${KA}1993`);
+e('0105',`14:55 ${K1};17:00 ${K2};20:45 レニングラード・カウボーイズ・ゴー・アメリカ${KA}1989`);
+e('0106',`14:55 ${K4};17:00 ${K3};20:45 ラヴィ・ド・ボエーム${KA}1991`);
+e('0107',`14:55 ${K3};17:00 ${K1};20:45 愛しのタチアナ${KA}1993`);
+e('0108',`14:55 ${K1};17:00 ${K5};20:45 ${K2}`);
+const b=(d,x)=>add('bunk',d,x),JU2='ジュインはリンゴが嫌い',QF='静かな友人@イルディコー・エニェディ',ED='@相米慎二 ';
+b('1225-1231',`10:20 ${QF};10:50 ${JU2};13:15 ${QF};14:00 ${JU2};16:40 ${JU2}`);b('1225-1230',`16:10 落下の王国 4K@ターセム・シン 2006;19:10 ${JU2}`);
+b('1226,1228,1230',`18:40 あ、春 4K${ED}1998`);b('1225,1229',`18:40 東京上空いらっしゃいませ 4K${ED}1990`);b('1227',`18:40 魚影の群れ 4K${ED}1983`);b('1231',`16:10 魚影の群れ 4K${ED}1983`);b('0102-0107',`10:20 ${QF};13:30 ${QF}`);
+const c=(d,x)=>add('lice',d,x),Y='@イ・チャンドン ',EL='エル・スール@ビクトル・エリセ 1982',MI2='ミツバチのささやき@ビクトル・エリセ 1973',OS='オアシス 4K'+Y+'2002',SN='シークレット・サンシャイン 4K'+Y+'2007',PO='ポエトリー アグネスの詩 4K'+Y+'2010',BG='バーニング 劇場版 4K'+Y+'2018',PC='ペパーミント・キャンディー 4K'+Y+'1999',MO='もしもの愛'+Y+'2026',KE='済州島 声たち@チ・へウォン',GA='ギャング 4K@ジャン＝ピエール・メルヴィル 1966',WT='わたしたち@ユン・ガウン',LL=' 最終上映';
+c('1225',`9:10 ${EL};9:20 ${OS};11:00 ${MI2};11:50 ${SN};12:55 ${HA};14:30 ${MO};15:10 ${KE};16:55 ${EL};17:30 ${GA};18:45 ${MI2};20:15 ${DD};20:40 ${WT}`);
+c('1226-1227',`9:10 ${EL};11:00 ${MI2};12:55 ${HA};15:10 ${KE};16:55 ${WT};18:45 ${EL};20:35 ${MI2}`);
+c('1226',`9:20 ${PO};11:55 ${BG};14:40 ${DD};17:20 ${GA};20:05 ${MO}`);c('1227',`9:20 ${BG};12:05 ${PC};14:30 ${MO};17:30 ${DD};20:10 ${GA}`);
+c('1228-1229',`9:20 ${EL};11:10 ${MI2};13:05 ${HA};15:20 ${KE};17:05 ${EL};18:55 ${MI2};20:50 ${WT}`);
+c('1228',`9:30 ${SN+LL};12:10 ${OS};14:40 ${MO};17:40 ${DD};20:20 ${GA}`);c('1229',`9:40 ${PO+LL};12:15 グリーンフィッシュ 4K${Y}1997${LL};14:20 ${MO};17:20 ${GA};20:05 ${DD}`);
+c('1230',`9:20 ${EL};9:30 ${BG+LL};11:10 ${MI2};12:15 ${OS+LL};13:05 ${EL};14:45 ${MO};14:55 ${HA};17:10 ${KE};17:45 ${GA};18:55 ${WT};20:30 ${DD};20:45 ${MI2}`);
+c('1231',`9:20 ${EL+LL};9:30 イ・チャンドン アイロニーの芸術@アラン・マザール 2022${LL};11:10 ${MI2+LL};11:25 ${PC+LL};13:05 ${DD+LL};13:50 ${MO+LL};15:45 ${GA+LL};16:50 ${WT+LL};18:45 KING@シッダールト・アーナンド 日本語字幕なし;19:00 KING@シッダールト・アーナンド 日本語字幕なし`);
+c('0101',`12:30 ストレンジ・リトル・キャット@ラモン・チュルヒャー 2013;12:50 ニュー・シネマ・パラダイス@ジュゼッペ・トルナトーレ;14:00 ガール・アンド・スパイダー@ラモン＆シルヴァン・チュルヒャー 2021;15:10 鑑定士と顔のない依頼人@ジュゼッペ・トルナトーレ;15:55 煙突の中の雀@ラモン・チュルヒャー 2024;17:35 セブン 4K@デヴィッド・フィンチャー;18:10 ${HA};20:00 レズビアン・スペース・プリンセス@リーラ・ヴァーギース;20:25 ${KE}`);
+const n=(d,x)=>add('nfaj',d,x),JG='仁義なき戦い 代理戦争@深作欣二 1973',GN='愚なる妻 ほか',SB='空中のブラウン／最大のはったり',GA2='善良なる悪人／火の森',NH='悩める花／毒流',JR='上流に向かって@ジョン・フォード 1927 伴奏 柳下美恵',AD='仇敵めがけて@ノエル・M・スミス 1925',BU2='ギュンター・A・ブーフヴァルト',HO='スティーブン・ホーン';
+n('1225',`13:00 ${JG};16:00 祇園の姉妹@溝口健二 1936;19:00 日本の夜と霧@大島渚 1960`);
+n('1226','13:00 四谷怪談 お岩の亡霊@森一生 1969 トークつき;16:30 マタンゴ@本多猪四郎 1963;19:00 蜘蛛巣城@黒澤明 1957');
+n('1227',`12:00 岸辺の旅@黒沢清 2015 小ホール;13:00 座頭市牢破り@山本薩夫 1967;14:50 したくて、したくて、たまらない、女。@沖島勲 1995 小ホール;16:00 ${JG}`);
+n('0112',`15:00 ${JR};19:00 群衆@キング・ヴィダー 1928 伴奏 石橋英子`);
+n('0113','15:00 牧師の未亡人@カール・テオドア・ドライヤー 1920;19:00 ダグラスの海賊@アルバート・パーカー 1926 解説つき');
+n('0114',`14:00 瀧の白糸 デジタル復元版@溝口健二 1933 弁士・伴奏つき;19:30 狂った一頁 デジタル復元・染色版@衣笠貞之助 1926 伴奏 ${HO}`);
+n('0115',`13:00 蛟龍を描く人 ほか@伴奏つき 計89分;16:00 街の蝶@リヒャルト・アイヒベルク 1929 伴奏つき;19:00 黄金の世界へ@クラレンス・ブラウン 1928 伴奏 ${BU2}`);
+n('0116',`11:30 ${NH}@伴奏 ${HO} 講演つき;15:30 男になったら／世界はどのようになりそう？@伴奏つき 計67分;18:00 ${SB}@伴奏つき 計150分 講演つき`);
+n('0117',`11:30 ${GN}@伴奏 ${BU2} 計150分;12:30 男はつらいよ 寅次郎相合い傘@山田洋次 1975 小ホール;15:00 釣りバカ日誌@栗山富夫 1988 小ホール;16:00 ${GA2}@伴奏つき 計122分 トークつき`);
+n('0119',`12:00 ローレル＆ハーディ作品集@伴奏つき 計60分;14:30 ${SB}@伴奏つき 計150分 講演つき;19:00 会計係クレムケ@マリー・ハルダー 1930 伴奏 ${HO}`);
+n('0120',`12:00 チャップリン作品集@計99分;15:30 ${GN}@計150分;19:00 日和見主義者@ムィコラ・シピコフシキー 1929 解説つき`);
+n('0121',`13:00 ${NH}@計132分;16:30 野球成金@ルイス・マイルストン 1926;19:00 フライング・エース@リチャード・ノーマン 1926`);
+n('0122',`13:00 ${AD};15:00 ${GA2}@計122分;19:00 知られぬ人@トッド・ブラウニング 1927 伴奏 神﨑えり`);
+n('0123',`12:30 ${JR};16:00 サロメ@チャールズ・ブライアント 1922 伴奏 Phew;19:00 魔女@ベンヤミン・クリステンセン 1922`);
+n('0124',`12:00 君も出世ができる@須川榮三 1964 小ホール;13:00 ${AD} 伴奏 神﨑えり;15:00 ああ爆弾@岡本喜八 1964 小ホール;16:00 キートンの西部成金 ほか@伴奏 柳下美恵 計82分`);
+n('0207','12:00 野良犬@黒澤明 1949 小ホール;15:00 白昼堂々@野村芳太郎 1968 小ホール');n('0214','12:00 姿三四郎@黒澤明 1943 小ホール;15:00 人生案内@ニコライ・エック 1931 小ホール');n('0221','12:00 喜劇 出たとこ勝負@堀内真直 1962 小ホール;15:00 馬鹿まるだし@山田洋次 1964 小ホール');n('0228','12:00 瀬戸はよいとこ 花嫁観光船@瀬川昌治 1976 小ホール;15:00 喜劇 家族同盟@前田陽一 1983 小ホール');
+n('0307','12:00 日本の悲劇@木下惠介 1953 小ホール;15:00 おふくろ@久松静児 1955 小ホール');n('0314','12:00 米@今井正 1957 小ホール;15:00 荷車の歌@山本薩夫 1959 小ホール');n('0321','12:00 中村麟子選集@小ホール;15:00 時枝俊江選集@小ホール');
+const m=(d,x)=>add('morc',d,x),CX='@レオス・カラックス ',RL='@ルネ・ラルー ',YB='汚れた血'+CX+'1986',PN='ポンヌフの恋人'+CX+'1991',PX='ポーラX'+CX+'1999',BG2='ボーイ・ミーツ・ガール'+CX+'1983',FP='ファンタスティック・プラネット'+RL+'1973',LL2='Love Letter 4K@岩井俊二 1995',ST2='さとこはいつも@沖田修一 2026',ME='メモリィズ@坂西未郁 2026',KC='恋する地球人@上田慎一郎 2026',HR='ヒンド・ラジャブの声@カウテール・ベン・ハニア 2025',ZO='ZOO@ピーター・グリーナウェイ 1985',KD='カンダハール@モフセン・マフマルバフ 2001',GM='ギャング 4K@ジャン＝ピエール・メルヴィル 1966',WW='ワンダーワールド・フィルムフェス2026';
+m('1225-1227',`10:30 ${ME};11:00 わたしの知らない子どもたち;12:30 ${YB};14:00 ${HR};15:00 ${PN};16:00 ${KC};17:25 ${LL2};18:00 ${FP};19:40 ${ST2};20:00 ${ZO}`);
+m('1228-1230',`10:30 ${HR};12:20 ${ME};14:40 ${PX};15:10 ${ST2};17:20 ${BG2};18:00 ${KC};19:30 ${LL2};20:00 ${ZO}`);
+m('1228-1229',`11:00 時の支配者 4K${RL}1982;12:50 ${WW}`);m('1230',`11:00 ガンダーラ 4K${RL}1987;12:50 ${FP}`);
+m('1231',`12:30 ${LL2};12:50 ${ST2};14:50 ${YB};15:30 ${FP};17:20 ${PN};17:40 ${ZO}`);
+m('0102-0107',`11:00 ${KD};12:20 ${KC};19:20 ツィゴイネルワイゼン@鈴木清順 1980`);
+m('0102-0104',`12:50 ${LL2};14:20 ${ST2};15:10 ${PN};17:00 落下の王国 4K@ターセム・シン 2006;17:40 ${YB};20:00 ${ME}`);
+m('0105-0107',`12:50 ${ME};14:20 落下の王国 4K@ターセム・シン 2006;14:50 ${LL2};16:40 ${ST2};17:10 ${PX};19:50 ${BG2}`);
+m('0108',`10:30 ${KD};11:00 ${GM};17:10 ${ST2}`);m('0109-0111',`15:20 ${ST2}`);m('0109-0113',`13:30 ${KD}`);m('0114-0121',`10:30 ${KD}`);
+m('0109-0110',`13:00 ${GM}`);m('0111',`19:00 ${GM}`);m('0112-0113,0115-0121',`11:00 ${GM}`);m('0114',`16:30 ${GM}`);
+// アップリンク吉祥寺：作品ごとに「日:時刻,時刻」
+for(const[t,q]of[
+['BYE BYE LOVE 探偵はBARにいる','25:9:15,11:40,16:10,20:35 26:9:15,11:35,15:00,20:40 27:9:15,11:35,17:45,20:05 28:9:15,11:40,16:10,20:25 29:9:15,11:40,16:10,20:25 30:9:15,11:40,16:10,20:20 31:9:15,11:40,16:10'],
+['インサイド・ガザ 封鎖の内側から','25:9:20 26:9:20 27:9:20 28:9:20 29:9:20 30:9:20 31:9:20'],
+['OMAHA オマハ','25:9:25,14:55 26:9:25,17:25 27:9:25,14:55 28:9:25,13:10 29:9:25,14:55 30:9:25,17:30 31:9:25,14:55'],
+['アマデウス 4K@ミロス・フォアマン 1984','25:9:30 26:9:30 27:10:50 28:9:35 29:9:30 30:9:30 31:9:30'],
+['グラッツィア 大統領 最後の散歩@パオロ・ソレンティーノ','25:9:35,13:15,18:05 26:9:35,12:45,20:20 27:9:35,13:50,20:15 28:9:30,15:30,20:20 29:9:35,13:05,20:35 30:9:35,13:05,20:30 31:9:35,12:50'],
+['このごにおよんで愛など','25:10:50 26:15:15 27:15:45 28:17:40 30:15:35 31:17:40'],
+['妖怪、化物をひろう','25:11:05,16:35 26:11:05,19:05 27:11:05,18:25 28:11:05,16:40 29:11:05,16:35 30:11:05,19:10 31:11:05,16:35'],
+['静かな友人@イルディコー・エニェディ','25:12:05 26:15:05 27:15:00 28:14:55 29:15:00 30:15:00 31:15:00'],
+['KIZUNA','25:12:25 26:10:45 27:11:50 28:14:35 29:14:30 30:14:30 31:14:30'],
+['Y2K','25:13:10,18:40 26:13:10,21:10 27:13:10,16:35 28:14:50,18:45 29:13:10,18:40 30:15:45,21:15 31:13:10,18:40'],
+['ファーザー マザー シスター ブラザー@ジム・ジャームッシュ','25:14:05 26:16:55 27:15:55 28:14:05 29:14:05 30:14:05 31:14:05'],
+['トンネル 暗闇の中の太陽','25:14:25 26:17:50 27:9:30 28:18:00 29:10:45 30:10:45 31:15:20'],
+['シークレット・エージェント@クレーベル・メンドンサ・フィーリョ','25:14:50,19:45 26:12:05,20:10 27:12:05,19:40 28:12:00,20:05 29:12:05,19:50 30:12:05,19:40 31:12:05'],
+['ママがもうこの世界にいなくても','25:15:45 26:14:30 27:16:20 28:16:35 29:18:30 30:18:30 31:16:30'],
+['日本前衛派の開拓者@アメリー・ラヴァレック 2025','25:16:45 26:16:50 27:13:45 28:19:00 29:16:30 30:16:30 31:10:50'],
+['キミノオト','25:17:45 26:18:50 27:18:40 28:13:05 29:17:45 30:17:45 31:17:45'],
+['アット・ザ・ベンチ','25:18:35 26:19:00 27:18:00 28:18:35 29:18:35 30:18:35 31:18:35'],
+['ラスト・ソング・フォー・ユー 邂逅の浜辺','25:18:45 26:12:25 27:18:10 28:12:30 29:12:25 30:12:25 31:12:25'],
+['キャロル@トッド・ヘインズ','25:20:15'],['ラブ・アクチュアリー 4K@リチャード・カーティス','25:20:30'],
+['フェイスレス 4K','25:20:50 26:20:45 27:21:00 28:21:00 29:20:50 30:20:50'],
+['ワンダンス','26:14:00 29:20:30'],['Feel／Unfeel','26:17:40 29:18:00'],
+['サラヴァ 4K@ピエール・バルー','27:14:00'],['薔薇の鎖','27:20:30 31:18:50'],['ムクドリと人生とレモンパスタ','28:10:45'],['男ともだち','28:20:35'],['南極料理人 4K@沖田修一','29:15:35'],['雷電','30:13:10'],['ちっぽけな僕の、おおきな世界','30:18:00']])
+ for(const z of q.split(' ')){const i=z.indexOf(':');for(const c of z.slice(i+1).split(','))add('upli','12'+z.slice(0,i),c+' '+t)}
+S.sort((x,y)=>(x.d+x.c).localeCompare(y.d+y.c));
+for(const x of S){x.r=P.findIndex(p=>p.h===x.h&&p.m&&p.m.test(x.t));x.f=x.h+'|'+x.t}
+
+const $=i=>APP.querySelector('[data-i='+i+']'),KEY='meigaza1';
+let st={v:'pick',day:'',can:false,ny:true,fav:[],ex:[],use:{},pend:{},synced:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const jst=()=>new Date(Date.now()+324e5).toISOString();
+const wd=d=>new Date(d+'T00:00Z').getUTCDay();
+const hol=d=>[0,6].includes(wd(d))||d==='2027-01-11'||(d>='2026-12-28'&&d<='2027-01-03');
+const lab=d=>`${+d.slice(5,7)}/${+d.slice(8)}（${'日月火水木金土'[wd(d)]}）`;
+const fut=x=>{const n=jst();return x.d+'T'+x.c>n.slice(0,16)};
+const ok=x=>fut(x)&&(!st.can||hol(x.d)||x.c>='17:00');
+const vis=x=>ok(x)&&!st.ex.includes(x.t); // 除外は作品名単位
+const star=x=>`<button class="st" data-f="${x.f}" aria-pressed="${st.fav.includes(x.f)}" aria-label="${x.t}に星をつける"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg></button>`;
+const today=()=>jst().slice(0,10);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const left=x=>{if(x.d!==today())return'';const n=jst(),m=(+x.c.slice(0,2)*60+ +x.c.slice(3))-(+n.slice(11,13)*60+ +n.slice(14,16));return m<=0||m>120?'':`<span class="soon">あと${m}分</span>`};
+const chg=x=>x.n&&x.n.d===today()?`<small class="ch">${esc(x.n.t)}${/^https:\/\//.test(x.n.u)?` <a href="${esc(x.n.u)}" target="_blank" rel="noopener">確認元</a>`:''}</small>`:'';
+let ask=null,busy=false,res='';
+const bar=L=>st.day!==today()?'':`<div class="now"><span>現在 ${jst().slice(11,16)}　今日はあと${L.length}回</span>${ask?`<button id="chk"${busy?' disabled':''}>${busy?'調べています…':'今日の変更を調べる'}</button>`:''}</div>${res?`<div class="res">${res}</div>`:''}`;
+const SLUG={メモリィズ:'memorizu',わたしの:'watashino-sk',汚れた血:'mauvais-sang',ヒンド:'hindrajab',ポンヌフ:'pontneuf',恋する:'koisuru-chikyujin','Love Letter':'love-letter',ファンタ:'la-planete',さとこ:'satokowa',ZOO:'zoo-2',時の:'les-maitres',ガンダーラ:'gandhara',ワンダー:'wwff',ポーラ:'polax',ボーイ:'boy-meets-girl',ツィゴ:'zigeunerweisen',カンダ:'kandahar',落下:'thefall-2027',ギャング:'gang4k'};
+const TK={upli:'https://joji.uplink.co.jp/schedule',shin:'https://www.shin-bungeiza.com/',imag:'https://imageforum.sboticket.net/',nfaj:'https://www.nfaj.go.jp/calendar/',megu:'https://eigaland.com/cinema/143',euro:'https://eurospace.cineticket.jp/theater/shibuya/schedule',bunk:'https://ticket.bunkamura.co.jp/ticket/ProgramDetailCinema/index'};
+// 回ごとの購入ページ（発売済みの回だけ）。ない回は、その日の一覧か館の予約ページへ
+const BUY={imag:'122710:00 7731 122716:45 7733 122710:40 7739 122712:25 7732 122718:55 7734 122713:10 7738 122715:50 7736 122718:20 7735 122721:00 7785 122810:00 7740 122816:45 7742 122810:40 7747 122812:25 7741 122818:55 7743 122813:25 7758 122815:30 7744 122818:35 7746 122821:00 7786 122910:00 7749 122916:45 7751 122910:35 7768 122912:25 7750 122918:55 7752 122918:45 7754 122921:00 7787',shin:'122621:00 6aed3a776a72ce3465d03f4c 122719:40 6aed3ad6ac5ba070a66d3d3f 122810:00 6aed3aefac5ba070a66d3d40 122812:05 6aed3b506a72ce3465d03f4d 122814:05 6aed3b686a72ce3465d03f4e 122816:30 6afe840ec73de16b01490092 122819:40 6aed3b7f6a72ce3465d03f4f 122909:50 6aed3b944c9826329b86a83e 122920:50 6aed3bda6a72ce3465d03f52 122911:45 6aed3bac6a72ce3465d03f50 122913:55 6afe842e38e49b746133ed9a 122918:15 6aed3bc46a72ce3465d03f51 123010:10 6aed3bf24c9826329b86a83f 123012:35 6aed3c096a72ce3465d03f53 123015:15 6aed3c206a72ce3465d03f55 123017:20 6aed3c5204a896771dc388a3 123019:45 6aed3c6bac5ba070a66d3d48 123110:00 6aed3c83ac5ba070a66d3d49 123112:25 6aed3c9bac5ba070a66d3d4b 123114:30 6aed3cb16a72ce3465d03f58 123116:40 6aed3ccb6a72ce3465d03f59 123118:40 6aed3ce26a72ce3465d03f5a 010112:00 6b10c017f397de080560c233 010114:40 6b247cf92e554b6b6cd76dba 010117:40 6b10c075f397de080560c235 010210:00 6b10c08c31a52422e254c6ff 010213:15 6b247d0cf8f6704d3901f4f0 010216:15 6b10c0bbf4b898122428c73e 010218:45 6b10c0d0f4b898122428c73f',nfaj:'122713:00 3379765 122716:00 2007519 122712:00 5379168 122714:50 7129176'};
+for(const h in BUY)BUY[h]=Object.fromEntries(BUY[h].match(/\S+ \S+/g).map(z=>z.split(' ')));
+const SEAT={imag:'https://imageforum.sboticket.net/reserve?schedule=',shin:'https://app.eigaland.com/booking?&scheduleId=',nfaj:'https://www.etix.com/kketix/online/performanceReserve.jsp?cobrand=nfaj&country=JP&language=ja&performance_id='};
+// 窓口販売だけの館は空文字を返す
+const tix=x=>{const b=BUY[x.h]?.[x.k+x.c],[y,m,d]=x.d.split('-');if(b)return SEAT[x.h]+b;
+ if(x.h==='lice')return'https://cinemalice.theater/schedules?date='+x.d;
+ if(x.h==='euro')return TK.euro+'#'+y+m+d;
+ if(x.h==='megu')return TK.megu+'?date='+y+'/'+m+'/'+d;
+ if(x.h==='upli')return TK.upli+'/?yyyy='+y+'&mm='+ +m+'&dd='+ +d;
+ if(x.h==='jimb'){const b='https://www.shogakukan.co.jp/jinbocho-theater/features/';if(/^学生/.test(x.t))return b+'2027-01-04_shinshun_kigeki.html';
+  return/^(銀河|紫式部)/.test(x.t)&&!['122611:00','122711:00','122812:00'].includes(x.k+x.c)?b+'2026-12-26_ginga-genji.html':''}
+ if(x.h==='morc'){const k=Object.keys(SLUG).find(k=>x.t.startsWith(k));return'https://www.morc-asagaya.com/'+(k?'film/'+SLUG[k]+'/':'schedule/')}
+ return TK[x.h]||''};
+const ttl=x=>{const u=tix(x);return u?`<a class="tk" data-h="${x.h}" href="${u}" target="_blank" rel="noopener" aria-label="${x.t}のチケットを買う">${x.t}</a>`:`${x.t}<i>窓口</i>`};
+// おすすめでは、特集名に出ている監督名を各回から省く（共同監督と、監督が2人いる特集は残す）
+const info=x=>{if(st.v!=='pick'||x.r<0||P[x.r].k)return x.x;
+ const[d,...o]=x.x.split(' '),n=d.split(/[・＝]/).pop(),kj=/^[一-龠]/.test(d);
+ return d&&!/^\d/.test(d)&&!/[一-龠]・/.test(d)&&P[x.r].t.includes(kj?d.slice(0,2):n)?o.join(' '):x.x};
+const sub=(x,h)=>{const i=info(x),a=[h?way(x.h):'',i&&h?`<span class="dr">${i}</span>`:i].filter(Boolean).join('　');return a?`<small>${a}</small>`:''};
+const row=(x,h)=>`<div data-t="${esc(x.t)}" class="sh${st.v==='day'&&x.r>=0&&P[x.r].s?' hi':''}"><div class="tm"><time>${x.c}</time>${left(x)}</div><div><b>${ttl(x)}</b>${sub(x,h)}${chg(x)}</div>${star(x)}</div>`;
+const by=(L,h)=>{let d='';return L.map(x=>(x.d!==d?`<h3>${lab(d=x.d)}</h3>`:'')+row(x,h)).join('')};
+const cut=(L,n)=>L.length<=n+2?by(L):by(L.slice(0,n))+`<details class="more"><summary>残り${L.length-n}回を表示</summary>${by(L.slice(n))}</details>`;
+const none=t=>`<p class="none">${t}</p>`;
+const MAP={shin:'新文芸坐 東京都豊島区東池袋',imag:'シアター・イメージフォーラム 東京都渋谷区渋谷',wase:'早稲田松竹 東京都新宿区高田馬場1-5-16',nfaj:'国立映画アーカイブ 東京都中央区京橋3-7-6',megu:'目黒シネマ 東京都品川区上大崎2-24-15',euro:'ユーロスペース 東京都渋谷区円山町1-5',vera:'シネマヴェーラ渋谷 東京都渋谷区円山町1-5',lice:'シネマリス 東京都千代田区神田神保町',morc:'Morc阿佐ヶ谷 東京都杉並区阿佐谷北2-12-19',upli:'アップリンク吉祥寺 東京都武蔵野市吉祥寺本町 吉祥寺パルコ',jimb:'神保町シアター 東京都千代田区神田神保町1-23',shim:'下高井戸シネマ 東京都世田谷区松原',kine:'キネカ大森 東京都品川区南大井',bunk:'Bunkamuraル・シネマ 渋谷宮下 東京都渋谷区渋谷1-24-12',ifjt:'東京日仏学院 東京都新宿区市谷船河原町15',lapu:'ラピュタ阿佐ヶ谷 東京都杉並区阿佐谷北2-12-21'};
+const way=(h,t)=>`<a class="way" data-h="${h}" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(MAP[h])}&travelmode=transit" target="_blank" rel="noopener" aria-label="${H[h].n}までの経路をGoogleマップで開く">${t||H[h].n}</a>`;
+// 利用の多さ：館を開く、経路やチケットを押す、星をつけた作品の数
+const used=h=>h==='shin'||h==='megu'?0:(st.use[h]||0)+st.fav.filter(z=>z.startsWith(h+'|')).length;
+// 日仏学院は下高井戸のすぐ下、Bunkamuraは3番目（その2館の間に入るときだけ4番目）
+const order=()=>{const E=Object.entries(H).filter(e=>e[0]!=='bunk'&&e[0]!=='ifjt').sort((a,b)=>used(b[0])-used(a[0]));
+ E.splice(E.findIndex(e=>e[0]==='shim')+1,0,['ifjt',H.ifjt]);E.splice(E[2][0]==='ifjt'?3:2,0,['bunk',H.bunk]);return E};
+const site=h=>`<a class="way" data-h="${h}" href="${H[h].u}" target="_blank" rel="noopener" aria-label="${H[h].n}のサイトを開く">${H[h].n}</a>`;
+const md2=d=>+d.slice(5,7)+'/'+ +d.slice(8);
+const plan=(k,h)=>{const R=P.flatMap((p,r)=>{if(p.h!==k||p.d)return[];const D=S.filter(x=>x.r===r&&fut(x)).map(x=>x.d);if(!D.length)return[];const a=md2(D[0]),z=md2(D[D.length-1]);return[[p.e||(a===z?a:a+'〜'+z),p.t,D[0]]]});
+ for(const[w,t]of h.per||[]){const[a,z]=w.split('〜').map(q=>{const m=q.match(/(\d+)\/(\d+)/);return m?(m[1]==='12'?'2026-':'2027-')+m[1].padStart(2,0)+'-'+m[2].padStart(2,0):''});if(z&&z<today())continue;R.push([w,t,a||'2027-02-01'])}
+ R.sort((a,b)=>a[2].localeCompare(b[2]));
+ return R.length?`<h3>予定</h3><ul class="pl">${R.map(q=>`<li><span>${q[0]}</span><div>${q[1].split('／').map(t=>`<div>${t}</div>`).join('')}</div></li>`).join('')}</ul>`:h.z?`<p class="at">${h.z}</p>`:''};
+// 1時間ごとに折りたたむ。最初はすべて閉じておく
+const oh={};
+// 注目（短い名前sがある特集）は最初から出し、残りは「ほかN本」に畳む。開くと時刻順に全部並ぶ
+const hot=x=>x.r>=0&&!!P[x.r].s;
+const hours=L=>{const G={};for(const x of L)(G['h'+x.c.slice(0,2)]??=[]).push(x);
+ return Object.entries(G).map(([k,A])=>{const id=st.day+k,T=A.filter(hot),R=A.filter(x=>!hot(x)),o=oh[id]&&R.length;
+ return`<div class="g${o?' op':''}"><h2>${+k.slice(1)}時</h2><div>${(o?A:T).map(x=>row(x,1)).join('')}${R.length?`<button class="rest" data-o="${id}" aria-expanded="${!!o}">${o?'閉じる':(T.length?'ほか':'')+R.length+'本'+(R.some(x=>chg(x))?'　変更あり':'')}</button>`:''}</div></div>`}).join('')};
+// カレンダー表示。cm は表示中の月（YYYY-MM）
+let cm='';
+const cal=D=>{const M=[...new Set(D.map(d=>d.slice(0,7)))];if(!M.includes(cm))cm=st.day.slice(0,7);
+ const[y,m]=cm.split('-').map(Number),n=new Date(Date.UTC(y,m,0)).getUTCDate(),k=M.indexOf(cm),F=new Set(S.filter(x=>st.fav.includes(x.f)&&ok(x)).map(x=>x.d));
+ let g='';for(const w of'日月火水木金土')g+=`<i>${w}</i>`;
+ const t0=today(),i0=cm===t0.slice(0,7)?Math.max(1,+t0.slice(8)-wd(t0)):1;
+ for(let i=i0;i<=n;i++){const d=cm+'-'+String(i).padStart(2,0);
+  g+=`<button data-d="${d}"${i===i0?` style="grid-column:${wd(d)+1}"`:''} class="${d===today()?'now1 ':''}${F.has(d)?'fv':''}" aria-pressed="${d===st.day}" aria-label="${lab(d)}${F.has(d)?' 星をつけた作品あり':''}"${D.includes(d)?'':' disabled'}>${i}</button>`}
+ return`<div class="cal"><div class="ch1"><button class="mv" data-m="${M[k-1]||''}" aria-label="前の月"${k?'':' disabled'}>‹</button><b>${y}年${m}月</b><button class="mv" data-m="${M[k+1]||''}" aria-label="次の月"${k<M.length-1?'':' disabled'}>›</button><button class="cb" data-cal="" aria-label="横並びに戻す"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="5.5" height="10" rx="1.5"/><rect x="9.25" y="7" width="5.5" height="10" rx="1.5"/><rect x="16" y="7" width="5.5" height="10" rx="1.5"/></svg></button></div><div class="cg">${g}</div></div>`};
+const V={
+pick(){return P.map((p,r)=>{const all=S.filter(x=>x.r===r&&fut(x)&&!st.ex.includes(x.t)),L=all.filter(ok);
+ if(p.d?ky(dt(p.d))<jst().slice(0,10):!all.length)return'';
+ if(p.d)return`<div class="pg pk flat"><h2>${p.t}</h2><p class="at">${way(p.h)}　${p.e}</p></div>`;
+ return`<details class="pg pk"><summary><h2>${p.t}</h2><p class="at">${way(p.h)}　${L.length?lab(L[0].d)+' '+L[0].c:'条件に合う回なし'}</p></summary><div class="in2">${L.length?cut(L,4):''}</div></details>`}).join('')},
+day(){const D=[...new Set(S.filter(ok).map(x=>x.d))];if(!D.length)return none('上映予定がありません。');if(!D.includes(st.day))st.day=D[0];
+ const L=S.filter(x=>x.d===st.day&&vis(x));
+ return(st.cal?cal(D):`<div class="dayrow"><div class="days">${D.map(d=>`<button data-d="${d}" aria-pressed="${d===st.day}" class="${hol(d)?'h':''}"><b>${+d.slice(5,7)}/${+d.slice(8)}</b>${d===today()?'今日':'日月火水木金土'[wd(d)]}</button>`).join('')}</div><button class="cb" data-cal="1" aria-label="カレンダーで選ぶ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8V6.5M16 2.8V6.5"/></svg></button></div>`)+bar(L)+(L.length?hours(L):none('この日の作品はすべて除外しています。'))},
+house(){return order().map(([k,h])=>{const L=S.filter(x=>x.h===k&&vis(x));return`<details class="pg"><summary data-h="${k}"><h2>${site(k)}</h2></summary><div class="in2"><p class="dl">${way(k,'経路を調べる')}</p>${L.length?`<h3>上映時刻</h3>${cut(L,4)}`:''}${plan(k,h)}</div></details>`}).join('')},
+fav(){const L=S.filter(x=>st.fav.includes(x.f)&&ok(x)),X=st.ex.filter(t=>S.some(x=>x.t===t&&fut(x)));return(L.length?by(L,1):none(st.fav.length?'星をつけた作品に、これからの回はありません。':'作品の右にある星を押すと、ここに上映日時がまとまります。'))+(X.length?`<details class="more xl"><summary>除外した作品 ${X.length}</summary>${X.map(t=>`<div><span>${esc(t)}</span><button data-b="${esc(t)}">戻す</button></div>`).join('')}</details>`:'')}};
+const draw=()=>{for(const b of APP.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',b.dataset.v===st.v);
+ $('can').checked=st.can;
+ const sc=APP.querySelector('.days')?.scrollLeft;$('out').innerHTML=V[st.v]();const n=APP.querySelector('.days');if(n){if(sc!=null)n.scrollLeft=sc;else{const a=n.querySelector('[aria-pressed=true]');if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-2}}save()};
+// 開いている欄を保ったまま描き直す
+const dk=d=>(d.closest('.pg')?.querySelector('h2')?.textContent||'')+(d.matches('.more')?'+':'');
+const redraw=()=>{const o=[...APP.querySelectorAll('.out details[open]')].map(dk);draw();for(const d of APP.querySelectorAll('.out details'))if(o.includes(dk(d)))d.open=true};
+let tm=0,an=0;
+const fold=n=>{n.style.height=n.offsetHeight+'px';n.classList.add('cl');n.offsetHeight;n.classList.add('cl0')};
+const back=t=>{st.ex=st.ex.filter(z=>z!==t);$('ts').hidden=true;redraw();if(st.v==='fav')return;
+ const N=[...APP.querySelectorAll('.out .sh')].filter(n=>n.dataset.t===t),hs=N.map(n=>n.offsetHeight);
+ N.forEach(n=>n.classList.add('cl','cl0'));$('out').offsetHeight;N.forEach((n,i)=>{n.style.height=hs[i]+'px';n.classList.remove('cl0')});
+ setTimeout(()=>N.forEach(n=>{n.classList.remove('cl');n.style.height=''}),340)};
+// 同じ作品の行をまとめて畳み、畳み終えてから中身を整える
+const drop=t=>{if(!st.ex.includes(t))st.ex.push(t);save();an++;
+ const N=[...APP.querySelectorAll('.out .sh')].filter(n=>n.dataset.t===t),out=new Set(N);
+ for(const n of N){const g=n.closest('.g');if(g&&!g.querySelector('.rest')&&[...g.querySelectorAll('.sh')].every(q=>out.has(q)))out.add(g);
+  let h=n;while(h&&h.tagName!=='H3')h=h.previousElementSibling;if(h){let q=h.nextElementSibling,all=true;while(q&&q.classList.contains('sh')){all&&=out.has(q);q=q.nextElementSibling}if(all&&!q?.matches('.more'))out.add(h)}}
+ out.forEach(fold);
+ $('ts').innerHTML=`<span>除外：${esc(t)}</span><button data-b="${esc(t)}">元に戻す</button>`;$('ts').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('ts').hidden=true,6000);
+ const fin=()=>{if(sw)return setTimeout(fin,80);an--;if(!st.ex.includes(t))return;if(an)return;if(st.v==='day')return redraw();
+  APP.querySelectorAll('.out .cl0').forEach(n=>n.remove());const w=document.createElement('div');w.innerHTML=V[st.v]();
+  const W=new Map([...w.querySelectorAll('.pg')].map(p=>[dk(p),p]));
+  for(const p of APP.querySelectorAll('.out .pg')){const q=W.get(dk(p));if(!q||(p.querySelector('.in2')&&!p.querySelector('.sh')&&q.querySelector('.sh')))return redraw();
+   const a=p.querySelector('.at'),b=q.querySelector('.at');if(a&&b)a.innerHTML=b.innerHTML;
+   const m=p.querySelector('.more');if(m){const c=m.querySelectorAll('.sh').length;if(c)m.querySelector('summary').textContent=`残り${c}回を表示`;else m.remove()}}};
+ setTimeout(fin,340)};
+$('ts').onclick=e=>{const b=e.target.closest('[data-b]');if(b)back(b.dataset.b)};
+// 横スワイプで除外（左右どちらでも。星の一覧では使わない）。iPhoneでは縦スクロールに取られないよう、指はtouch、マウスはpointerで受ける
+let sw=null,ate=0;const ou=$('out');
+const s0=(t,x,y)=>{const r=t.closest?.('.sh');sw=r&&st.v!=='fav'?{r,x,y,on:false,dx:0,t:Date.now()}:null};
+const s1=(x,y)=>{if(!sw)return false;const dx=x-sw.x,dy=y-sw.y;
+ if(!sw.on){if(Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)){sw=null;return false}if(Math.abs(dx)<7||Math.abs(dx)<=Math.abs(dy))return false;sw.on=true;sw.r.classList.add('drag','sw')}
+ sw.dx=dx;sw.r.style.transform=`translateX(${dx}px)`;sw.r.classList.toggle('rt',dx>0);sw.r.classList.toggle('go',Math.abs(dx)>48);return true};
+const s2=done=>{if(!sw)return;const{r,on,dx,t}=sw;sw=null;if(!on)return;ate=Date.now();r.classList.remove('drag');const a=Math.abs(dx);
+ if(done&&(a>48||a>24&&a/(Date.now()-t+1)>.15)){r.classList.add('go');r.style.transform=`translateX(${dx<0?-110:110}vw)`;setTimeout(()=>drop(r.dataset.t),130)}
+ else{r.style.transform='';setTimeout(()=>r.classList.remove('sw','go','rt'),280)}};
+ou.addEventListener('touchstart',e=>{if(e.touches.length>1)return s2(false);const p=e.touches[0];s0(e.target,p.clientX,p.clientY)},{passive:true});
+ou.addEventListener('touchmove',e=>{const p=e.touches[0];if(s1(p.clientX,p.clientY)&&e.cancelable)e.preventDefault()},{passive:false});
+ou.addEventListener('touchend',()=>s2(true));ou.addEventListener('touchcancel',()=>s2(false));
+ou.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.button)s0(e.target,e.clientX,e.clientY)});
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')s1(e.clientX,e.clientY)});
+addEventListener('pointerup',e=>{if(e.pointerType==='mouse')s2(true)});
+ou.addEventListener('click',e=>{if(Date.now()-ate<350){e.preventDefault();e.stopPropagation()}},true);
+ou.addEventListener('dragstart',e=>{if(e.target.closest('.sh'))e.preventDefault()});
+$('tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b){st.v=b.dataset.v;draw();const y=APP.querySelector('main').offsetTop-APP.querySelector('nav').offsetHeight-(parseFloat(getComputedStyle(document.body).paddingTop)||0);if(scrollY>y)scrollTo(0,y)}};
+$('can').onchange=e=>{st.can=e.target.checked;draw()};
+// 星はブラウザの控えに加えて、本人だけが読める保存先にも置く
+let col=null,going=false;
+const did=k=>{let a=5381,b=52711;for(const c of k){const n=c.codePointAt(0);a=(a*33^n)>>>0;b=(b*31^n)>>>0}return's'+a.toString(36)+b.toString(36)};
+const flush=async()=>{if(!col||going)return;going=true;
+ try{for(let k;(k=Object.keys(st.pend)[0])!==undefined;){const on=st.pend[k],d=col.doc(did(k));await(on?d.set({f:k}):d.delete());if(st.pend[k]===on)delete st.pend[k];save()}}catch(e){}
+ going=false};
+const sync=async()=>{try{const[db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);if(!db||!user)return;
+ const id=await user.id();if(!id)return;const c=db.collection('data/users/'+id),q=await c.get();if(q.metadata?.fromCache)return;
+ if(!st.synced)for(const k of st.fav)st.pend[k]??=true;
+ const F=new Set(q.docs.map(d=>d.data().f).filter(k=>typeof k==='string'&&!k.startsWith('m:')));
+ for(const[k,on]of Object.entries(st.pend))on?F.add(k):F.delete(k);
+ st.fav=[...F];st.synced=true;col=c;save();
+ for(const b of APP.querySelectorAll('.st'))b.setAttribute('aria-pressed',F.has(b.dataset.f));if(st.v==='fav')draw();flush()}catch(e){}};
+const check=async()=>{if(busy||!ask)return;const day=today(),T=S.filter(x=>x.d===day&&fut(x));if(!T.length)return;busy=true;res='';draw();
+ try{const v=await ask.json(`今日は${day}（日本時間 ${jst().slice(11,16)}）。東京の映画館の今日これからの上映一覧を渡します。各館の公式サイトや公式SNSをウェブ検索で確かめ、今日の分に限り、休映、時刻変更、満席、上映作品の差し替えなど、一覧と違う点だけを報告してください。
+確認できたことだけを書き、推測しないこと。日付が今日だと確かめられない情報は使わないこと。検索で今日の情報を確認できた館だけをcheckedに入れること。
+次の形のJSONだけを返す: {"checked":["館名"],"changes":[{"i":一覧の番号,"text":"20字以内の日本語","url":"確認したページのhttpsのURL"}]}
+一覧:
+${T.map((x,i)=>`${i}. ${H[x.h].n} ${x.c} ${x.t}`).join('\n')}`,{webSearch:true,cache:false});
+  const N=Object.values(H).map(h=>h.n),ok2=(Array.isArray(v?.checked)?v.checked:[]).filter(n=>N.includes(n));let c=0;
+  for(const x of T)delete x.n;
+  for(const q of Array.isArray(v?.changes)?v.changes:[]){const x=T[q?.i];if(x&&q.text&&/^https:\/\//.test(q.url)){x.n={d:day,t:q.text,u:q.url};c++}}
+  const un=[...new Set(T.map(x=>H[x.h].n))].filter(n=>!ok2.includes(n));
+  res=`${jst().slice(11,16)}に確認。${c?`変更が${c}件あり、該当の回に表示しました。`:ok2.length?'確認できた館に変更は見つかりませんでした。':'今日の情報を確認できた館はありませんでした。'}${ok2.length?`<br>確認できた館：${ok2.map(esc).join('、')}`:''}${ok2.length&&un.length?`（ほか${un.length}館は未確認）`:''}`;
+ }catch(e){res=e?.code==='not_granted'?'許可がないため調べられませんでした。':e?.code==='rate_limited'?'利用上限に達しています。時間をおいて試してください。':'調べられませんでした。時間をおいて試してください。'}
+ busy=false;draw()};
+$('out').onclick=e=>{const hh=e.target.closest('[data-h]');if(hh&&!(hh.tagName==='SUMMARY'&&hh.parentNode.open)){const k=hh.dataset.h;st.use[k]=(st.use[k]||0)+1;save()}
+ if(e.target.closest('#chk'))return check();const d=e.target.closest('[data-d]'),f=e.target.closest('[data-f]');
+ if(d){st.day=d.dataset.d;draw()}
+ const o=e.target.closest('[data-o]'),bk=e.target.closest('[data-b]');
+ if(o){const k=o.dataset.o;oh[k]=!oh[k];draw();const n=APP.querySelector(`[data-o="${k}"]`);n?.focus({preventScroll:true});if(!oh[k]&&n?.closest('.g').getBoundingClientRect().top<60)n.closest('.g').scrollIntoView()}
+ if(bk)return back(bk.dataset.b);
+ const ca=e.target.closest('[data-cal]'),mv=e.target.closest('[data-m]');
+ if(ca){st.cal=!!ca.dataset.cal;cm=st.day.slice(0,7);draw()}
+ if(mv){cm=mv.dataset.m;draw()}
+ if(f){const k=f.dataset.f,on=!st.fav.includes(k);st.fav=on?[...st.fav,k]:st.fav.filter(z=>z!==k);st.pend[k]=on;save();flush();if(st.v==='fav'||(st.v==='day'&&st.cal))draw();else for(const b of APP.querySelectorAll('.st'))if(b.dataset.f===k)b.setAttribute('aria-pressed',on)}};
+st.day=today();draw();
+let mn=jst().slice(0,16),dy=today();
+const tick=()=>{const m=jst().slice(0,16);if(m===mn||sw?.on||an)return;mn=m;if(dy!==today()){if(st.day===dy)st.day=today();dy=today();res=''}
+ if(st.v==='day'||!APP.querySelector('.out details[open]'))draw()};
+setInterval(tick,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+sync();
+(async()=>{try{const a=await window.claude?.use?.('sample');if(a&&(await a.limits()).webSearch){ask=a;if(st.v==='day')draw()}}catch(e){}})();
+
+// 切り替え用の窓口：見ているタブと日付を渡し合う
+(window.ARTS??={}).ci={get:()=>({v:st.v,day:st.day}),show(q){if(q){st.v=q.v;if(q.v==='day'&&S.some(x=>x.d===q.day&&ok(x))){st.day=q.day;cm=st.day.slice(0,7)}}draw();const n=APP.querySelector('.days'),a=n?.querySelector('[aria-pressed=true]');if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-2}};
+}
+})();</script>
+<script>(()=>{const APP=document.getElementById('mu');
+{
+// t: 1美術館 2博物館 3民藝館 4ギャラリー / w: 定休の曜日（0=日） / hr: 祝日の扱い（''=祝日は開館し翌平日休み, 'x'=祝日も休み, '-'=気にしない）
+// c: 休館期間 / o: 定休日でも開く日 / q:1 年末年始の開館を確認できていない / hh: 確認できた開館時間 / m: 地図の検索語 / z: 補足
+const H={
+icc:{n:'NTT ICC',t:1,w:[1],q:1,u:'https://www.ntticc.or.jp/',m:'NTTインターコミュニケーション・センター 新宿区西新宿3-20-2'},
+teien:{n:'東京都庭園美術館',t:1,w:[1],c:['1227-0104'],hh:'10:00〜18:00',u:'https://www.teien-art-museum.ne.jp/',m:'東京都庭園美術館 港区白金台5-21-9'},
+nact:{n:'国立新美術館',t:1,w:[2],c:['1228-0105'],u:'https://www.nact.jp/',m:'国立新美術館 港区六本木7-22-2'},
+seta:{n:'世田谷美術館',t:1,w:[1],c:['1228-0104'],u:'https://www.setagayaartmuseum.or.jp/',m:'世田谷美術館 世田谷区砧公園1-2'},
+stat:{n:'東京ステーションギャラリー',t:1,w:[1],c:['1228-0102'],u:'https://www.ejrcf.or.jp/gallery/',m:'東京ステーションギャラリー 千代田区丸の内1-9-1'},
+topm:{n:'東京都写真美術館',t:1,w:[1],c:['1228-0101'],u:'https://topmuseum.jp/',m:'東京都写真美術館 目黒区三田1-13-3'},
+seik:{n:'静嘉堂＠丸の内',t:1,w:[1],q:1,qe:'0101',u:'https://www.seikado.or.jp/',m:'静嘉堂文庫美術館 千代田区丸の内2-1-1 明治生命館'},
+mot:{n:'東京都現代美術館',t:1,w:[1],c:['1228-0101','0107-0120'],u:'https://www.mot-art-museum.jp/',m:'東京都現代美術館 江東区三好4-1-1'},
+wata:{n:'ワタリウム美術館',t:1,w:[1],c:['1231-0104'],u:'http://www.watarium.co.jp/',m:'ワタリウム美術館 渋谷区神宮前3-7-6'},
+d21:{n:'21_21 DESIGN SIGHT',t:1,w:[2],c:['1227-0103'],u:'https://www.2121designsight.jp/',m:'21_21 DESIGN SIGHT 港区赤坂9-7-6'},
+itab:{n:'板橋区立美術館',t:1,w:[1],q:1,u:'https://www.city.itabashi.tokyo.jp/artmuseum/',m:'板橋区立美術館 板橋区赤塚5-34-27'},
+shot:{n:'渋谷区立松濤美術館',t:1,w:[1],c:['1228-0104'],u:'https://shoto-museum.jp/',m:'渋谷区立松濤美術館 渋谷区松濤2-14-14'},
+oper:{n:'東京オペラシティ アートギャラリー',t:1,w:[1],c:['0214'],hh:'11:00〜19:00',u:'https://www.operacity.jp/ag/',m:'東京オペラシティ アートギャラリー 新宿区西新宿3-20-2'},
+mori:{n:'森美術館',t:1,w:[],hh:'10:00〜22:00（火曜は17:00まで）',u:'https://www.mori.art.museum/jp/',m:'森美術館 港区六本木6-10-1'},
+arti:{n:'アーティゾン美術館',t:1,w:[1],c:['1228-0104'],u:'https://www.artizon.museum/',m:'アーティゾン美術館 中央区京橋1-7-2'},
+sunt:{n:'サントリー美術館',t:1,w:[2],c:['1229-0101'],u:'https://www.suntory.co.jp/sma/',m:'サントリー美術館 港区赤坂9-7-4'},
+hach:{n:'八王子市夢美術館',t:1,w:[1],q:1,u:'https://www.yumebi.com/',m:'八王子市夢美術館 八王子市八日町8-1'},
+fuch:{n:'府中市美術館',t:1,w:[1],q:1,u:'https://www.city.fuchu.tokyo.jp/art/',m:'府中市美術館 府中市浅間町1-3'},
+play:{n:'PLAY! MUSEUM',t:1,w:[],q:1,u:'https://play2020.jp/',m:'PLAY! MUSEUM 立川市緑町3-1'},
+okam:{n:'岡本太郎記念館',t:1,w:[2],q:1,u:'https://taro-okamoto.or.jp/',m:'岡本太郎記念館 港区南青山6-1-19'},
+kusa:{n:'草間彌生美術館',t:1,w:[1,2,3],q:1,u:'https://yayoikusamamuseum.jp/',m:'草間彌生美術館 新宿区弁天町107',z:'日時指定の予約制'},
+nmwa:{n:'国立西洋美術館',t:1,w:[1],c:['1228-0101'],u:'https://www.nmwa.go.jp/',m:'国立西洋美術館 台東区上野公園7-7',z:'常設展は1/12〜3/19休室の予定'},
+tobi:{n:'東京都美術館',t:1,w:[1],c:['1221-0104'],u:'https://www.tobikan.jp/',m:'東京都美術館 台東区上野公園8-36',z:'1/4の開館は情報が分かれるため、休館として扱っています'},
+moma:{n:'東京国立近代美術館',t:1,w:[1],c:['1228-0101','0112-0208'],u:'https://www.momat.go.jp/',m:'東京国立近代美術館 千代田区北の丸公園3-1'},
+nezu:{n:'根津美術館',t:1,w:[1],c:['1226-0104'],u:'https://www.nezu-muse.or.jp/',m:'根津美術館 港区南青山6-5-1'},
+ueno:{n:'上野の森美術館',t:1,w:[],u:'https://www.ueno-mori.org/',m:'上野の森美術館 台東区上野公園1-2'},
+mimt:{n:'三菱一号館美術館',t:1,w:[1],c:['1231-0101'],u:'https://mimt.jp/',m:'三菱一号館美術館 千代田区丸の内2-6-2'},
+mits:{n:'三井記念美術館',t:1,w:[1],c:['1228-0103'],o:['0104'],u:'https://www.mitsui-museum.jp/',m:'三井記念美術館 中央区日本橋室町2-1-1'},
+ota:{n:'太田記念美術館',t:1,w:[1],c:['1224-0105','0118-0125','0224-0226'],hh:'10:30〜17:30',u:'https://www.ukiyoe-ota-muse.jp/',m:'太田記念美術館 渋谷区神宮前1-10-10'},
+yama:{n:'山種美術館',t:1,w:[1],c:['1228-0102'],u:'https://www.yamatane-museum.jp/',m:'山種美術館 渋谷区広尾3-12-36'},
+somp:{n:'SOMPO美術館',t:1,w:[1],hh:'10:00〜18:00（金曜は20:00まで）',u:'https://www.sompo-museum.org/',m:'SOMPO美術館 新宿区西新宿1-26-1'},
+pana:{n:'パナソニック汐留美術館',t:1,w:[3],hr:'-',u:'https://panasonic.co.jp/ew/museum/',m:'パナソニック汐留美術館 港区東新橋1-5-1'},
+seno:{n:'泉屋博古館東京',t:1,w:[1],hh:'11:00〜18:00',u:'https://sen-oku.or.jp/tokyo/',m:'泉屋博古館東京 港区六本木1-5-1'},
+togu:{n:'戸栗美術館',t:1,w:[1,2],u:'https://www.toguri-museum.or.jp/',m:'戸栗美術館 渋谷区松濤1-11-3'},
+goto:{n:'五島美術館',t:1,w:[1],q:1,u:'https://www.gotoh-museum.or.jp/',m:'五島美術館 世田谷区上野毛3-9-25'},
+hata:{n:'荏原 畠山美術館',t:1,w:[1],u:'https://www.hatakeyama-museum.org/',m:'荏原 畠山美術館 港区白金台2-20-12'},
+mats:{n:'松岡美術館',t:1,w:[1],q:1,u:'https://www.matsuoka-museum.jp/',m:'松岡美術館 港区白金台5-12-6'},
+mach:{n:'町田市立国際版画美術館',t:1,w:[1],q:1,u:'https://hanga-museum.jp/',m:'町田市立国際版画美術館 町田市原町田4-28-1'},
+hoku:{n:'すみだ北斎美術館',t:1,w:[1],c:['1227-0101'],u:'https://hokusai-museum.jp/',m:'すみだ北斎美術館 墨田区亀沢2-7-2'},
+chih:{n:'ちひろ美術館・東京',t:1,w:[1],q:1,hh:'10:00〜17:00',u:'https://chihiro.jp/tokyo/',m:'ちひろ美術館・東京 練馬区下石神井4-7-2'},
+bunk:{n:'文化学園服飾博物館',t:2,w:[0],hr:'x',hh:'平日10:00〜16:30、土曜10:00〜15:00',u:'https://museum.bunka.ac.jp/',m:'文化学園服飾博物館 渋谷区代々木3-22-7'},
+taba:{n:'たばこと塩の博物館',t:2,w:[1],c:['1228-0104'],u:'https://www.tabashio.jp/',m:'たばこと塩の博物館 墨田区横川1-16-3'},
+kaha:{n:'国立科学博物館',t:2,w:[1],c:['1228-0101'],u:'https://www.kahaku.go.jp/',m:'国立科学博物館 台東区上野公園7-20'},
+prin:{n:'印刷博物館',t:2,w:[1],q:1,hh:'10:00〜18:00',u:'https://www.printing-museum.org/',m:'印刷博物館 文京区水道1-3-3'},
+bung:{n:'世田谷文学館',t:2,w:[1],q:1,u:'https://www.setabun.or.jp/',m:'世田谷文学館 世田谷区南烏山1-10-10'},
+tnm:{n:'東京国立博物館',t:2,w:[1],c:['1226-1231'],hh:'9:30〜17:00（金・土曜は20:00まで）',u:'https://www.tnm.jp/',m:'東京国立博物館 台東区上野公園13-9',z:'元日は12:00〜20:00'},
+edo:{n:'江戸東京博物館',t:2,w:[1],c:['1225-0101'],o:['0104'],u:'https://www.edo-tokyo-museum.or.jp/',m:'江戸東京博物館 墨田区横網1-4-1'},
+sann:{n:'皇居三の丸尚蔵館',t:2,w:[1],c:['1228-0103'],u:'https://shozokan.nich.go.jp/',m:'皇居三の丸尚蔵館 千代田区千代田1-8',z:'事前予約制'},
+eise:{n:'永青文庫',t:2,w:[1],hh:'10:00〜16:30',u:'https://www.eiseibunko.com/',m:'永青文庫 文京区目白台1-1-1'},
+post:{n:'郵政博物館',t:2,w:[1],q:1,u:'https://www.postalmuseum.jp/',m:'郵政博物館 墨田区押上1-1-2'},
+hanz:{n:'半蔵門ミュージアム',t:2,w:[1,2],u:'https://www.hanzomonmuseum.jp/',m:'半蔵門ミュージアム 千代田区一番町25'},
+ming:{n:'日本民藝館',t:3,w:[1],c:['1218-0105'],hh:'10:00〜17:00（入館は16:30まで）',u:'https://mingeikan.or.jp/',m:'日本民藝館 目黒区駒場4-3-33'},
+hika:{n:'ヒカリエホール',t:4,w:[],c:['0101'],hh:'平日11:00〜20:00、土日祝10:00〜19:00（12/29〜1/3は土日祝と同じ、12/31は18:00まで）',u:'https://www.hikarie.jp/event/',m:'渋谷ヒカリエ 渋谷区渋谷2-21-1',z:'『おしゃれするのは誰のため？展』は入場無料。集英社ID（無料）の登録が必要'},
+d47m:{n:'d47 MUSEUM（ヒカリエ8F）',t:4,w:[],c:['0101-0102'],hh:'12:00〜20:00（入館は19:30まで、12/31は18:00まで）',u:'https://www.hikarie8.com/',m:'渋谷ヒカリエ 渋谷区渋谷2-21-1'},
+cube:{n:'8/CUBE（ヒカリエ8F）',t:4,w:[],q:1,nr:1,u:'https://www.hikarie8.com/',m:'渋谷ヒカリエ 渋谷区渋谷2-21-1'},
+bgal:{n:'Bunkamura Gallery 8/（ヒカリエ8F）',t:4,w:[],q:1,nr:1,u:'https://www.bunkamura.co.jp/gallery8/',m:'渋谷ヒカリエ 渋谷区渋谷2-21-1'},
+ggg:{n:'ギンザ・グラフィック・ギャラリー',t:4,w:[0],hr:'x',c:['1226-0105'],hh:'11:00〜19:00',u:'https://www.dnpfcp.jp/gallery/ggg/',m:'ギンザ・グラフィック・ギャラリー 中央区銀座7-7-2'},
+parc:{n:'PARCO MUSEUM TOKYO',t:4,w:[],q:1,u:'https://art.parco.jp/',m:'PARCO MUSEUM TOKYO 渋谷区宇田川町15-1 渋谷PARCO'},
+gall:{n:'Space Galleria 池袋',t:4,w:[],u:'https://www.animate.co.jp/shop/ikebukuro/',m:'アニメイト池袋本店 豊島区東池袋1-20-7'},
+shug:{n:'シュウゴアーツ',t:4,w:[0,1],hr:'x',u:'https://shugoarts.com/',m:'シュウゴアーツ 港区六本木6-5-24'},
+mizu:{n:'ミヅマアートギャラリー',t:4,w:[0,1],hr:'x',c:['1227-0107'],u:'https://mizuma-art.co.jp/',m:'ミヅマアートギャラリー 新宿区市谷田町3-13'},
+koya:{n:'ギャラリー小柳',t:4,w:[0,1],hr:'x',q:1,u:'https://www.gallerykoyanagi.com/',m:'ギャラリー小柳 中央区銀座1-7-5'},
+herm:{n:'銀座メゾンエルメス ル・フォーラム',t:4,w:[],k:1,c:['1230-0102'],u:'https://www.hermes.com/jp/ja/content/maison-ginza/',m:'銀座メゾンエルメス 中央区銀座5-4-1'},
+toka:{n:'トーキョーアーツアンドスペース本郷',t:4,w:[1],q:1,k:1,u:'https://www.tokyoartsandspace.jp/',m:'トーキョーアーツアンドスペース本郷 文京区本郷2-4-16'},
+taro:{n:'TARO NASU',t:4,w:[0,1],hr:'x',q:1,u:'https://www.taronasugallery.com/',m:'TARO NASU 港区六本木6-6-9'},
+tomk:{n:'小山登美夫ギャラリー京橋',t:4,w:[0,1],hr:'x',q:1,u:'https://www.tomiokoyamagallery.com/',m:'小山登美夫ギャラリー京橋 中央区京橋1-7-1'},
+tomr:{n:'小山登美夫ギャラリー六本木',t:4,w:[0,1],hr:'x',u:'https://www.tomiokoyamagallery.com/',m:'小山登美夫ギャラリー六本木 港区六本木6-5-24'},
+otaf:{n:'オオタファインアーツ',t:4,w:[0,1],hr:'x',u:'https://www.otafinearts.com/ja/',m:'オオタファインアーツ 港区六本木6-6-9'},
+scai:{n:'SCAI PIRAMIDE',t:4,w:[0,1],hr:'x',u:'https://www.scaithebathhouse.com/ja/',m:'SCAI PIRAMIDE 港区六本木6-6-9'},
+node:{n:'TOKYO NODE',t:4,w:[],q:1,k:1,u:'https://www.tokyonode.jp/',m:'TOKYO NODE 港区虎ノ門2-6-2'},
+city:{n:'東京シティビュー',t:4,w:[],q:1,u:'https://tcv.roppongihills.com/jp/',m:'東京シティビュー 港区六本木6-10-1'},
+cmt:{n:'CREATIVE MUSEUM TOKYO',t:4,w:[],u:'https://creative-museum.tokyo/',m:'CREATIVE MUSEUM TOKYO 中央区京橋1-7-1'},
+muji:{n:'ATELIER MUJI GINZA',t:4,w:[],k:1,u:'https://atelier.muji.com/jp/',m:'ATELIER MUJI GINZA 中央区銀座3-3-5'}
+};
+// 並びがおすすめ順。[館, 展覧会名, 開始, 終了, 日付タブの見出しに出す短い名前]
+const R=[
+['icc','わたしの身体はだれのもの？','1205','0307','わたしの身体'],
+['hika','おしゃれするのは誰のため？展 ファッション雑誌とジェンダー','1211','0111','おしゃれするのは'],
+['teien','愛を紡ぎ、祈りを刻む リトアニアの手仕事','0116','0328','リトアニア'],
+['nact','少女漫画・インフィニティ 萩尾望都×山岸凉子×大和和紀','1028','0208','萩尾望都'],
+['gall','岩明均 原画展','0122','0222','岩明均'],
+['ming','柳宗悦・蒐集物語','0106','0310','柳宗悦'],
+['ggg','フランチェスカ・ゲルマンディとジャンルイジ・トッカフォンド','1209','0325','トッカフォンド'],
+['parc','Queer Art Lessons クィアな生とアートの星座','1225','0201','Queer Art'],
+['shug','クララ・スピリアールト I’m Home','0108','0213','スピリアールト'],
+['seta','銅版画家・駒井哲郎 掌上にひろがる星座のように','1128','0131','駒井哲郎'],
+['stat','ニコライ・アストルップ 創造する庭','1121','0131','アストルップ'],
+['topm','恵比寿映像祭2027 あそびのルール','0205','0221','恵比寿映像祭'],
+['mizu','米谷健＋ジュリア 電気羊の夢','0113','0213','電気羊の夢'],
+['seik','THE MASKS 仮面に魅せられた人々','1121','0117','THE MASKS'],
+['mot','TOKYO ART BOOK FAIR #16','0121','0131','ART BOOK FAIR',1],
+['wata','ワン・シュウ＋ルー・ウェンユー 建築すなわち庭','1204','0328','ワン・シュウ'],
+['itab','コッライーニの本づくり','1121','0111','コッライーニ'],
+['d21','方丈記に学ぶ 生きるを編み直す小さな建築','0828','0111','方丈記'],
+['koya','須田悦弘 展','1104','0116','須田悦弘'],
+['shot','舟越直木 見えないものに形をあたえる','1205','0207','舟越直木'],
+['mot','ハンス・ハーケ インフォメーション・フロー','0206','0516','ハーケ'],
+['mot','スペクトロシンセシスⅤ ならば、発明せよ','0206','0516'],
+['bunk','その服は、モノクローム','0108','0303','モノクローム'],
+['d47m','47 FASHION 2027 47都道府県の装い展','1204','0228','47 FASHION'],
+['taba','アマゾン先住民 生活の知恵 ブリコラージュと神話の世界','0130','0404','アマゾン先住民'],
+['oper','カイ・フランク展 時代を超えるフィンランド・デザイン','0116','0322','カイ・フランク'],
+['mori','森万里子：燦燦','1031','0328','森万里子'],
+['d21','時間展','0205','0523','時間展'],
+['stat','生誕140年 染織家 山鹿清華','0220','0411','山鹿清華'],
+['mot','MOTアニュアル2027 身を通す','0220','0530','身を通す'],
+['arti','ジャム・セッション 石橋財団コレクション×藤井光','1024','0131','藤井光'],
+['herm','アン・ヴェロニカ・ヤンセン 東京、銀座5丁目4-1','0911','0111','ヤンセン'],
+['hach','ムットーニワールド からくりシアターⅥ','1114','0111','ムットーニ'],
+['topm','デュエット アジアン・コンテンポラリー','0930','0117'],
+['topm','岡田敦 幻の馬 Yururi Island','1201','0117'],
+['kaha','特別展 生きものたちの性','1031','0221'],
+['ming','麗しの文房具 朝鮮工芸を中心に','0320','0530'],
+['hanz','版画の彩 笹島喜平と師 棟方志功','0130','0516'],
+['prin','現代日本のパッケージ2026','1017','0117']];
+// おすすめには出さず、日付と館にだけ出す
+const M=[
+['topm','ふたたびくみたてる 日本の新進作家 vol.23','0930','0117'],['topm','APAアワード2027展','0227','0314'],['topm','北野謙 展','0306','0606'],
+['arti','エトランゼたち 洋画家たちのヨーロッパ体験','1024','0131'],['sunt','法華経の美術 つくるとは、願うこと','1212','0207'],['sunt','切子 KIRIKO','0310','0516'],
+['hach','畦地梅太郎展 山のまなざし、生きている版','0122','0322'],['fuch','郵便と／の美術','1212','0221'],['play','「こぐまちゃんとしろくまちゃん」展','1223','0223'],
+['okam','謎のいきもの','1128','0328'],['kusa','パァーッと光が出て、キラキラッていろんなものが見えてくる。','1008','0131'],
+['nmwa','テート美術館 ターナー展','1024','0221'],['nmwa','マティス 黒と白の詩学','0320','0719'],
+['tobi','オルセー美術館所蔵 いまを生きる歓び','1114','0328'],['tobi','あなたが世界を読むために','1119','0111'],['tobi','はじまりをひらく 東京都美術館の100年','1119','0111'],
+['moma','竹久夢二 時代を創る表現者','1023','0111'],['moma','所蔵作品展 MOMATコレクション','0929','0111'],['moma','あみ・ど・ぱり 巴里の日本人芸術家たち','0929','0111'],['moma','所蔵作品展 MOMATコレクション（2月から）','0209','0509'],['moma','斬新！ 速水御舟','0319','0509'],
+['nezu','彫る漆','1205','0117'],['nezu','根津美術館の仏像コレクション','0130','0328'],['ueno','シンシナティ美術館展','1010','0110'],
+['mimt','フォンタネージ イタリアの光・心の風景','1017','0124'],['mimt','パリ・モンマルトル 芸術家の交差点','0220','0523'],['mits','国宝 雪松図と四季','1212','0130'],
+['ota','あなたの知らない浮世絵師たち','1212','0117'],['ota','遊廓の美術史','0126','0328'],['yama','ザ・ベスト・オブ・山種コレクションⅡ','1212','0307'],['yama','速水御舟 炎舞から名樹散椿へ','0320','0516'],
+['somp','生誕130年 東郷青児展','0109','0221'],['pana','スウェーデンのうつわ グスタフスベリのある暮らし','0116','0322'],['seno','住友洋画 Collection Dig！','0130','0321'],
+['togu','逆引き！吉祥展 古伊万里の文様どんな意味？','0107','0322'],['goto','館蔵 茶道具取合せ展','1219','0207'],['hata','遠藤彰子 ときの幾重','0116','0322'],['mats','粧い眠る 秋と冬の日本画名品選','1027','0207'],
+['mach','新収蔵作品展 Present for You','1205','0223'],['hoku','北斎クロスオーバー','1216','0228'],['chih','没後70年 茂田井武とパリの画家たち','1030','0131'],['chih','ちひろ 旅のたのしみ','1030','0131'],
+['seik','おひなさまと浮世絵の源氏絵','0130','0328'],['seta','生命の惑星 セタビの森のわたしたち','0213','0331'],['mot','MOTコレクション いつかの光を今みている','0919','0106'],['mot','MOTコレクション（2月から）','0220','0530'],
+['nact','ディーヴァ展 私を動かす、その歌声','0324','0719'],['d21','珠洲のこと 中世・奥能登のやきもの','1219','0111'],['d21','Absent yet Present','0116','0214'],
+['kaha','感染症への挑戦：過去・現在・未来','1027','0228'],['prin','Polaris 時代を超えたアイコンと絵師','0919','0111'],
+['bung','ヤマザキマリの世界 今この瞬間を生きる','1003','0207'],['bung','没後30年 宇野千代展','0926','0328'],
+['tnm','博物館に初もうで','0101','0131'],['tnm','宋時代へのあこがれ','0101','0322'],['tnm','ファイナルファンタジー40周年記念展','0108','0404'],['tnm','源氏物語 王朝のかがやき','0119','0314'],['tnm','日本紙幣の作り手 印刷局のあゆみ','0119','0314'],
+['edo','円山応挙 リアルの先へ 空間革命','1128','0124'],['edo','婚礼道具','1110','0111'],['edo','徳川将軍家の幕末・明治','0102','0214'],['edo','江戸オシャレ','0213','0404'],
+['sann','皇室の至宝 美いづるところ','1103','0124'],['sann','国宝「動植綵絵」いろどりの世界','0204','0314'],['sann','日本の書の美1300年','0325','0516'],
+['eise','細川家四代展','0116','0411'],['post','Xmas＆未年 年賀状展','1205','0117'],
+['toka','OPEN SITE 11','1121','0207'],['taro','田島美加 展','1205','0123'],['tomk','シュ・ニン 千年先の人たちへ','1219','0130'],['tomr','落合多武 クレプスキュラー','0116','0220'],['otaf','Guo-Liang Tan Time Is The Weather','0116','0220'],['scai','ボスコ・ソディ 緑青','0128','0424'],
+['node','ヨシロットン展 彼方との交信','1030','0111'],['city','星の王子さま 大切なものを探しに空の旅へ','1113','0214'],['cmt','高橋和希原画展 YU-GI-OH! ART WORKS','1212','0221'],['cube','mofgmona no zakka 沖縄の器','1217','1229'],['cube','数学美術館 SPIRA SUURA 個展','0103','0111'],['cube','現代美術作家小品展 New Year Collection 2027','0115','0117'],['cube','UN MAKE WAR','0121','0131'],['bgal','住吉明子 花束とスターライト','1226','0111'],['bgal','微熱と、静寂。7人のリアリズム','0116','0131'],['muji','『small MUJI』展 日用品のたのしみ方','0118','0509']];
+const T=['','美術館','博物館','民藝館','ギャラリー'];
+const dt=m=>(+m.slice(0,2)>=8?'2026-':'2027-')+m.slice(0,2)+'-'+m.slice(2);
+const S=[...R,...M].map((e,i)=>({h:e[0],t:e[1],a:dt(e[2]),z:dt(e[3]),s:e[4]||'',k:e[5]||0,r:i<R.length?i:-1,f:e[0]+'|'+e[1]}));
+const $=i=>APP.querySelector('[data-i='+i+']'),KEY='museums1';
+let st={v:'pick',day:'',can:false,cal:false,fav:[],use:{},pend:{},synced:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const jst=()=>new Date(Date.now()+324e5).toISOString(),today=()=>jst().slice(0,10);
+const wd=d=>new Date(d+'T00:00Z').getUTCDay(),add=(d,n)=>new Date(Date.parse(d+'T00:00Z')+n*864e5).toISOString().slice(0,10);
+const gap=(a,b)=>Math.round((Date.parse(b+'T00:00Z')-Date.parse(a+'T00:00Z'))/864e5);
+const HOL=new Set(['2027-01-01','2027-01-11','2027-02-11','2027-02-23','2027-03-21','2027-03-22','2027-04-29','2027-05-03','2027-05-04','2027-05-05']);
+const off=d=>[0,6].includes(wd(d))||HOL.has(d);
+const md=d=>+d.slice(5,7)+'/'+ +d.slice(8),lab=d=>`${md(d)}（${'日月火水木金土'[wd(d)]}）`;
+const inR=(d,c)=>{const[a,z]=c.split('-');return d>=dt(a)&&d<=dt(z||a)};
+// 0=休館 1=開館 2=年末年始のため未確認
+const open=(k,d)=>{const h=H[k];if((h.c||[]).some(c=>inR(d,c)))return 0;if((h.o||[]).some(c=>dt(c)===d))return 1;
+ const w=h.w,hr=h.hr||'';
+ if(hr==='x'){if(HOL.has(d)||w.includes(wd(d)))return 0}
+ else if(hr==='-'){if(w.includes(wd(d)))return 0}
+ else if(w.includes(wd(d))){if(!HOL.has(d))return 0}
+ else{let p=add(d,-1);while(HOL.has(p)&&!w.includes(wd(p)))p=add(p,-1);if(w.includes(wd(p))&&HOL.has(p)&&!off(d))return 0}
+ return h.q&&d>='2026-12-28'&&d<=dt(h.qe||'0104')?2:1};
+const live=x=>x.z>=today(),soon=x=>gap(today(),x.z)<=14&&x.a<=add(today(),14);
+const ok=x=>live(x)&&(!st.can||soon(x));
+const on=(x,d)=>d>=x.a&&d<=x.z&&open(x.h,d)>0;
+const WD='日月火水木金土',rest=h=>{const a=h.w.map(i=>WD[i]).join('・');
+ return h.nr?'未確認':h.k&&!h.w.length?'公式サイトで確認':!a?'会期中無休':h.hr==='x'?a+'曜、祝日':h.hr==='-'?a+'曜':a+'曜（祝日は開館、翌平日休み）'};
+const cl=h=>(h.c||[]).filter(c=>dt(c.split('-').pop())>=today()).map(c=>c.split('-').map(q=>md(dt(q))).join('〜')).join('、');
+const star=x=>`<button class="st" data-f="${x.f}" aria-pressed="${st.fav.includes(x.f)}" aria-label="${x.t}に星をつける"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg></button>`;
+const way=(k,t)=>`<a class="way" data-h="${k}" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(H[k].m+' 東京都')}&travelmode=transit" target="_blank" rel="noopener" aria-label="${H[k].n}までの経路をGoogleマップで開く">${t||H[k].n}</a>`;
+const site=k=>`<a class="way" data-h="${k}" href="${H[k].u}" target="_blank" rel="noopener" aria-label="${H[k].n}のサイトを開く">${H[k].n}</a>`;
+const ttl=x=>`<a class="tk" data-h="${x.h}" href="${H[x.h].u}" target="_blank" rel="noopener" aria-label="${x.t}、公式サイトを開く">${x.t}</a>`;
+const when=x=>{const t=today(),n=gap(t,x.z);return x.a>t?`${lab(x.a)}から`:`${lab(x.z)}まで`+(n<=14?`　あと${n}日`:'')};
+const tm=x=>{const t=today(),n=gap(t,x.z);return x.a>t?`<time>${md(x.a)}〜</time><span class="soon">${md(x.z)}まで</span>`:`<time>〜${md(x.z)}</time>${n<=14?`<span class="soon">${n?`あと${n}日`:'最終日'}</span>`:''}`};
+const row=(x,h,d)=>{const g=[];if(d){if(d===x.z)g.push('最終日');else if(d===x.a)g.push('初日');if(open(x.h,d)===2)g.push('年末年始の開館は未確認');if(x.k||H[x.h].k)g.push('開催日は公式で確認')}
+ return`<div class="sh${d&&x.s?' hi':''}"><div class="tm">${tm(x)}</div><div><b>${ttl(x)}</b>${h||g.length?`<small>${h?way(x.h):''}${g.length?`<span class="dr">${h?'　':''}${g.join('・')}</span>`:''}</small>`:''}</div>${star(x)}</div>`};
+const none=t=>`<p class="none">${t}</p>`;
+const facts=k=>{const h=H[k],c=cl(h);return`<ul class="pl">${h.hh?`<li><span>開館</span><div>${h.hh}</div></li>`:''}<li><span>休み</span><div>${rest(h)}</div></li>${c?`<li><span>休館期間</span><div>${c}</div></li>`:''}${h.q&&today()<='2027-01-04'?'<li><span>年末年始</span><div>未確認</div></li>':''}${h.z?`<li><span>補足</span><div>${h.z}</div></li>`:''}</ul>`};
+const used=k=>(st.use[k]||0)+st.fav.filter(z=>z.startsWith(k+'|')).length;
+const best=k=>{const i=R.findIndex(e=>e[0]===k);return i<0?999:i};
+const oh={};
+const grp=(id,name,n,mark,body)=>`<details class="pg hr" data-hr="${id}"${oh[id]?' open':''}><summary><h2>${name}</h2><span>${n}</span>${mark?`<em><mark>${mark}</mark></em>`:''}</summary><div class="in2">${body}</div></details>`;
+let cm='';
+const LAST='2027-03-31';
+const cal=()=>{const t=today(),z=LAST>add(t,60)?LAST:add(t,60);if(!cm)cm=st.day.slice(0,7);
+ const[y,m]=cm.split('-').map(Number),n=new Date(Date.UTC(y,m,0)).getUTCDate(),pv=add(cm+'-01',-1).slice(0,7),nx=add(cm+'-'+n,1).slice(0,7);
+ const F=new Map();for(const x of S)if(st.fav.includes(x.f)&&ok(x)){if(x.a>=t)F.set(x.a,'初日');F.set(x.z,'最終日')}
+ let g='';for(const w of WD)g+=`<i>${w}</i>`;
+ const i0=cm===t.slice(0,7)?Math.max(1,+t.slice(8)-wd(t)):1;
+ for(let i=i0;i<=n;i++){const d=cm+'-'+String(i).padStart(2,0);
+  g+=`<button data-d="${d}"${i===i0?` style="grid-column:${wd(d)+1}"`:''} class="${d===t?'now1 ':''}${F.has(d)?'fv':''}" aria-pressed="${d===st.day}" aria-label="${lab(d)}${F.has(d)?' 星をつけた展覧会の'+F.get(d):''}"${d<t||d>z?' disabled':''}>${i}</button>`}
+ return`<div class="cal"><div class="ch1"><button class="mv" data-m="${pv}" aria-label="前の月"${pv<t.slice(0,7)?' disabled':''}>‹</button><b>${y}年${m}月</b><button class="mv" data-m="${nx}" aria-label="次の月"${nx>z.slice(0,7)?' disabled':''}>›</button><button class="cb" data-cal="" aria-label="横並びに戻す"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="5.5" height="10" rx="1.5"/><rect x="9.25" y="7" width="5.5" height="10" rx="1.5"/><rect x="16" y="7" width="5.5" height="10" rx="1.5"/></svg></button></div><div class="cg">${g}</div></div>`};
+const V={
+pick(){const L=S.filter(x=>x.r>=0&&ok(x));return L.length?L.map(x=>`<details class="pg pk" data-hr="p${x.r}"${oh['p'+x.r]?' open':''}><summary><h2>${x.t}</h2><p class="at">${way(x.h)}　${when(x)}</p></summary><div class="in2"><div class="dt"><div><p class="at">${lab(x.a)}〜${lab(x.z)}</p>${facts(x.h)}<p class="dl"><a class="way" data-h="${x.h}" href="${H[x.h].u}" target="_blank" rel="noopener">公式サイト</a></p></div>${star(x)}</div></div></details>`).join(''):none('条件に合う展覧会はありません。')},
+day(){const t=today();if(!st.day||st.day<t)st.day=t;const D=[];for(let i=0;i<60;i++)D.push(add(t,i));if(!D.includes(st.day))D.push(st.day);
+ const L=S.filter(x=>ok(x)&&on(x,st.day)).sort((a,b)=>(a.r<0?999:a.r)-(b.r<0?999:b.r)||a.z.localeCompare(b.z));
+ const bar=st.cal?cal():`<div class="dayrow"><div class="days">${D.map(d=>`<button data-d="${d}" aria-pressed="${d===st.day}" class="${off(d)?'h':''}"><b>${md(d)}</b>${d===t?'今日':WD[wd(d)]}</button>`).join('')}</div><button class="cb" data-cal="1" aria-label="カレンダーで選ぶ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8V6.5M16 2.8V6.5"/></svg></button></div>`;
+ return bar+(L.length?[1,2,3,4].map(i=>{const A=L.filter(x=>H[x.h].t===i);return A.length?grp('d'+i,T[i],'展示数'+A.length,A.filter(x=>x.s).slice(0,2).map(x=>x.s).join('、'),A.map(x=>row(x,1,st.day)).join('')):''}).join(''):none('この日に開いている展覧会は見つかりませんでした。'))},
+house(){return[1,2,3,4].map(i=>{const K=Object.keys(H).filter(k=>H[k].t===i&&S.some(x=>x.h===k&&ok(x))).sort((a,b)=>used(b)-used(a)||best(a)-best(b));
+ return K.length?`<h3 class="gh">${T[i]}</h3>`+K.map(k=>{const L=S.filter(x=>x.h===k&&ok(x)).sort((a,b)=>a.a.localeCompare(b.a)),N=L.filter(x=>x.a<=today()),F=L.filter(x=>x.a>today());
+  return`<details class="pg" data-hr="h${k}"${oh['h'+k]?' open':''}><summary data-h="${k}"><h2>${site(k)}</h2></summary><div class="in2"><p class="dl">${way(k,'経路を調べる')}</p>${facts(k)}${N.length?`<h3>会期中</h3>${N.map(x=>row(x)).join('')}`:''}${F.length?`<h3>予定</h3>${F.map(x=>row(x)).join('')}`:''}</div></details>`}).join(''):''}).join('')||none('条件に合う館はありません。')},
+fav(){const L=S.filter(x=>st.fav.includes(x.f)&&ok(x)).sort((a,b)=>a.z.localeCompare(b.z)),t=today(),N=L.filter(x=>x.a<=t),F=L.filter(x=>x.a>t).sort((a,b)=>a.a.localeCompare(b.a));
+ return L.length?(N.length?`<h3>会期中</h3>${N.map(x=>row(x,1)).join('')}`:'')+(F.length?`<h3>これから</h3>${F.map(x=>row(x,1)).join('')}`:''):none(st.fav.length?'星をつけた展覧会に、会期中や予定のものはありません。':'展覧会の右にある星を押すと、ここに終わる順でまとまります。')}};
+const draw=()=>{for(const b of APP.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',b.dataset.v===st.v);
+ $('can').checked=st.can;
+ const sc=APP.querySelector('.days')?.scrollLeft;$('out').innerHTML=V[st.v]();const n=APP.querySelector('.days');if(n){if(sc!=null)n.scrollLeft=sc;else{const a=n.querySelector('[aria-pressed=true]');if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-2}}save()};
+$('out').addEventListener('toggle',e=>{const k=e.target.dataset?.hr;if(k)oh[k]=e.target.open},true);
+$('tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b){st.v=b.dataset.v;draw();const y=APP.querySelector('main').offsetTop-APP.querySelector('nav').offsetHeight-(parseFloat(getComputedStyle(document.body).paddingTop)||0);if(scrollY>y)scrollTo(0,y)}};
+$('can').onchange=e=>{st.can=e.target.checked;draw()};
+// 星はブラウザの控えに加えて、本人だけが読める保存先にも置く
+let col=null,going=false;
+const did=k=>{let a=5381,b=52711;for(const c of k){const n=c.codePointAt(0);a=(a*33^n)>>>0;b=(b*31^n)>>>0}return's'+a.toString(36)+b.toString(36)};
+const flush=async()=>{if(!col||going)return;going=true;
+ try{for(let k;(k=Object.keys(st.pend)[0])!==undefined;){const on=st.pend[k],d=col.doc(did('m:'+k));await(on?d.set({f:'m:'+k}):d.delete());if(st.pend[k]===on)delete st.pend[k];save()}}catch(e){}
+ going=false};
+const sync=async()=>{try{const[db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);if(!db||!user)return;
+ const id=await user.id();if(!id)return;const c=db.collection('data/users/'+id),q=await c.get();if(q.metadata?.fromCache)return;
+ if(!st.synced)for(const k of st.fav)st.pend[k]??=true;
+ const F=new Set(q.docs.map(d=>d.data().f).filter(k=>typeof k==='string'&&k.startsWith('m:')).map(k=>k.slice(2)));
+ for(const[k,on]of Object.entries(st.pend))on?F.add(k):F.delete(k);
+ st.fav=[...F];st.synced=true;col=c;save();
+ for(const b of APP.querySelectorAll('.st'))b.setAttribute('aria-pressed',F.has(b.dataset.f));if(st.v==='fav')draw();flush()}catch(e){}};
+$('out').onclick=e=>{const hh=e.target.closest('[data-h]');if(hh&&!(hh.tagName==='SUMMARY'&&hh.parentNode.open)){const k=hh.dataset.h;st.use[k]=(st.use[k]||0)+1;save()}
+ const d=e.target.closest('[data-d]'),f=e.target.closest('[data-f]'),ca=e.target.closest('[data-cal]'),mv=e.target.closest('[data-m]');
+ if(d){st.day=d.dataset.d;draw()}
+ if(ca){st.cal=!!ca.dataset.cal;cm=st.day.slice(0,7);draw()}
+ if(mv){cm=mv.dataset.m;draw()}
+ if(f){const k=f.dataset.f,on=!st.fav.includes(k);st.fav=on?[...st.fav,k]:st.fav.filter(z=>z!==k);st.pend[k]=on;save();flush();if(st.v==='fav'||(st.v==='day'&&st.cal))draw();else for(const b of APP.querySelectorAll('.st'))if(b.dataset.f===k)b.setAttribute('aria-pressed',on)}};
+// 夜20時を過ぎたら翌日から見せる
+const start=()=>jst().slice(11,13)>='20'?add(today(),1):today();
+st.day=start();draw();let dy=today();
+const tick=()=>{if(dy!==today()){dy=today();if(st.day<dy)st.day=dy;draw()}};
+setInterval(tick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+sync();
+
+// 切り替え用の窓口：見ているタブと日付を渡し合う
+(window.ARTS??={}).mu={get:()=>({v:st.v,day:st.day}),show(q){if(q){st.v=q.v;if(q.v==='day'&&q.day>=today()){st.day=q.day;cm=st.day.slice(0,7)}}draw();const n=APP.querySelector('.days'),a=n?.querySelector('[aria-pressed=true]');if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-2}};
+}
+})();</script>
+<script>(()=>{const KEY='arts1',pos={};let cur='ci';try{if(localStorage.getItem(KEY)==='mu')cur='mu'}catch(e){}
+const el=i=>document.getElementById(i),key=(i,q)=>i+q.v+(q.v==='day'?q.day:'');
+const go=(to,first)=>{const q=first?null:ARTS[cur].get();if(q)pos[key(cur,q)]=scrollY;el(cur).hidden=true;cur=to;const n=el(to);n.hidden=false;ARTS[to].show(q);
+ if(q){n.classList.add('in1');setTimeout(()=>n.classList.remove('in1'),260);scrollTo(0,pos[key(to,ARTS[to].get())]||0);n.querySelector('.sx').focus({preventScroll:true})}
+ try{localStorage.setItem(KEY,to)}catch(e){}};
+document.addEventListener('click',e=>{const b=e.target.closest('.sx');if(b)go(b.dataset.to)});go(cur,true)})();</script>
+<script>{const v='eefaa7f1a0';let at=0;const up=async()=>{if(document.hidden||Date.now()-at<6e4)return;at=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return;const n=(await r.text()).match(/const v='(\w{10})'/)?.[1];if(n&&n!==v&&sessionStorage.artsup!==n){sessionStorage.artsup=n;location.reload()}}catch(e){}};up();document.addEventListener('visibilitychange',up)}</script></body></html>
