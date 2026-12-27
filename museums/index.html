@@ -93,7 +93,7 @@ footer{padding:8px 0 40px;font-size:14px;color:var(--sub)}footer summary{min-hei
 <li>「2週間以内に終わるもの」は、今日から14日以内に会期が終わる展覧会に絞ります。</li>
 <li>館名を押すとGoogleマップの経路、展覧会名を押すと公式サイトが開きます。「館」では、館名が公式サイトへのリンクです。</li>
 <li>「館」は種類ごとに、よく使う館から並びます。</li>
-<li>「講義」は、東京藝術大学と東京大学の、一般の人も参加できる美術や人文系の講義です。12月28日に調べた分で、すべてではありません。満席や変更があるので、公式サイトで確かめてください。藝大「プロデュース概論」は第4回と第8回だけ日付がわかっていて、会場は上野以外になることがあります。</li>
+<li>「講義」は、東京藝術大学、東京大学、東京科学大学の、一般の人も参加できる講義です。藝大と東大は美術や人文系を中心に選んでいます。12月28日に調べた分で、すべてではありません。満席や変更があるので、公式サイトで確かめてください。藝大「プロデュース概論」は第4回と第8回だけ日付がわかっていて、会場は上野以外になることがあります。</li>
 <li>岩明均 原画展は、会期を1つの情報サイトでしか確認できていません。</li>
 </ul></details></div></footer>
 <script>
@@ -154,6 +154,7 @@ post:{n:'郵政博物館',t:2,w:[1],q:1,u:'https://www.postalmuseum.jp/',m:'郵�
 hanz:{n:'半蔵門ミュージアム',t:2,w:[1,2],u:'https://www.hanzomonmuseum.jp/',m:'半蔵門ミュージアム 千代田区一番町25'},
 geid:{n:'東京藝術大学',t:5,w:[],u:'https://www.geidai.ac.jp/',m:'東京藝術大学 上野キャンパス 台東区上野公園12-8'},
 utok:{n:'東京大学',t:5,w:[],u:'https://www.u-tokyo.ac.jp/',m:'東京大学 本郷キャンパス 文京区本郷7-3-1'},
+isct:{n:'東京科学大学',t:5,w:[],u:'https://www.isct.ac.jp/ja',m:'東京科学大学 大岡山キャンパス 目黒区大岡山2-12-1'},
 ming:{n:'日本民藝館',t:3,w:[1],c:['1218-0105'],hh:'10:00〜17:00（入館は16:30まで）',u:'https://mingeikan.or.jp/',m:'日本民藝館 目黒区駒場4-3-33'},
 hika:{n:'ヒカリエホール',t:4,w:[],c:['0101'],hh:'平日11:00〜20:00、土日祝10:00〜19:00（12/29〜1/3は土日祝と同じ、12/31は18:00まで）',u:'https://www.hikarie.jp/event/',m:'渋谷ヒカリエ 渋谷区渋谷2-21-1',z:'『おしゃれするのは誰のため？展』は入場無料。集英社ID（無料）の登録が必要'},
 d47m:{n:'d47 MUSEUM（ヒカリエ8F）',t:4,w:[],c:['0101-0102'],hh:'12:00〜20:00（入館は19:30まで、12/31は18:00まで）',u:'https://www.hikarie8.com/',m:'渋谷ヒカリエ 渋谷区渋谷2-21-1'},
@@ -222,6 +223,8 @@ const R=[
 ['prin','現代日本のパッケージ2026','1017','0117']];
 // おすすめには出さず、日付と館にだけ出す
 const M=[
+['isct','生命は世界をつくり、世界は生命をつくる','0115','0115','',0,{c:'19:00〜20:50',p:'科学大 大岡山 西9号館',m:'東京科学大学 大岡山キャンパス 西9号館 目黒区大岡山2-12-1',e:'要申込（1/14正午まで）・先着300名',u:'https://www.isct.ac.jp/ja/news/mdrp00sxf3zf',w:'畠山哲央、パウラ・プロンジンスキー'}],
+['isct','加速器シンポジウム 新しいビームの産業・社会利用','0122','0122','',0,{c:'13:30〜',p:'科学大 蔵前会館',m:'東京科学大学 蔵前会館 目黒区大岡山2-12-1',e:'文化財分析の話題あり・申込は公式で確認',u:'https://indico.pasj.jp/event/2/'}],
 ['utok','展覧会カタログ展の反響 美術館と社会を繋ぐ大学','0130','0130','',0,{c:'13:00〜14:00',p:'オンライン',e:'申込は公式で確認',u:'https://www.lect.art.c.u-tokyo.ac.jp/lecture9/',w:'今橋映子'}],
 ['utok','サイバー・フィジカルな木造建築','0118','0118','',0,{c:'18:00〜19:30',p:'東大 本郷 工学部11号館1階',m:'東京大学 工学部11号館 文京区本郷7-3-1',e:'予約不要・英語・学外の参加は要確認',u:'https://arch.t.u-tokyo.ac.jp/activity/mon-jan-18-brarchitectural-informatics-br-guest-lecture-33-brnils-opgenorth/',w:'Nils Opgenorth'}],
 ['utok','歴史の中の松尾大社 古文書の多角的分析から','0121','0121','',0,{c:'13:00〜16:30',p:'東大 本郷 ダイワユビキタス学術研究館3階',m:'東京大学 ダイワユビキタス学術研究館',e:'予約不要・先着125名',u:'https://www.u-tokyo.ac.jp/focus/ja/events/z0206_00031.html'}],
@@ -274,7 +277,7 @@ const open=(k,d)=>{const h=H[k];if((h.c||[]).some(c=>inR(d,c)))return 0;if((h.o|
  else if(w.includes(wd(d))){if(!HOL.has(d))return 0}
  else{let p=add(d,-1);while(HOL.has(p)&&!w.includes(wd(p)))p=add(p,-1);if(w.includes(wd(p))&&HOL.has(p)&&!off(d))return 0}
  return h.q&&d>='2026-12-28'&&d<=dt(h.qe||'0104')?2:1};
-const live=x=>x.z>today()||x.z===today()&&(!x.l||x.l.c.slice(6)>jst().slice(11,16)),soon=x=>gap(today(),x.z)<=14&&x.a<=add(today(),14);
+const live=x=>x.z>today()||x.z===today()&&(!x.l||(x.l.c.slice(6)||'18:00')>jst().slice(11,16)),soon=x=>gap(today(),x.z)<=14&&x.a<=add(today(),14);
 const ok=x=>live(x)&&(!st.can||soon(x));
 const on=(x,d)=>d>=x.a&&d<=x.z&&open(x.h,d)>0;
 const WD='日月火水木金土',rest=h=>{const a=h.w.map(i=>WD[i]).join('・');
@@ -288,7 +291,7 @@ const ttl=x=>`<a class="tk" data-h="${x.h}" href="${x.l?.u||H[x.h].u}" target="_
 const at5=x=>x.l.m?`<a class="way" data-h="${x.h}" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(x.l.m)}&travelmode=transit" target="_blank" rel="noopener" aria-label="${x.l.p}までの経路をGoogleマップで開く">${x.l.p}</a>`:x.l.p;
 const when=x=>{if(x.l)return lab(x.a)+' '+x.l.c.slice(0,5);const t=today(),n=gap(t,x.z);return x.a>t?`${lab(x.a)}から`:`${lab(x.z)}まで`+(n<=14?`　あと${n}日`:'')};
 const tm=x=>{const t=today(),n=gap(t,x.z);return x.a>t?`<time>${md(x.a)}〜</time><span class="soon">${md(x.z)}まで</span>`:`<time>〜${md(x.z)}</time>${n<=14?`<span class="soon">${n?`あと${n}日`:'最終日'}</span>`:''}`};
-const row=(x,h,d)=>{if(x.l)return`<div class="sh${d&&x.s?' hi':''}"><div class="tm"><time>${d?x.l.c.slice(0,5):md(x.a)}</time><span class="soon">${d?x.l.c.slice(6)+'まで':x.l.c.slice(0,5)}</span></div><div><b>${ttl(x)}</b><small>${at5(x)}<span class="dr">　${x.l.e}</span></small></div>${star(x)}</div>`;
+const row=(x,h,d)=>{if(x.l)return`<div class="sh${d&&x.s?' hi':''}"><div class="tm"><time>${d?x.l.c.slice(0,5):md(x.a)}</time><span class="soon">${d?x.l.c[6]?x.l.c.slice(6)+'まで':'':x.l.c.slice(0,5)}</span></div><div><b>${ttl(x)}</b><small>${at5(x)}<span class="dr">　${x.l.e}</span></small></div>${star(x)}</div>`;
  const g=[];if(d){if(d===x.z)g.push('最終日');else if(d===x.a)g.push('初日');if(open(x.h,d)===2)g.push('年末年始の開館は未確認');if(x.k||H[x.h].k)g.push('開催日は公式で確認')}
  return`<div class="sh${d&&x.s?' hi':''}"><div class="tm">${tm(x)}</div><div><b>${ttl(x)}</b>${h||g.length?`<small>${h?way(x.h):''}${g.length?`<span class="dr">${h?'　':''}${g.join('・')}</span>`:''}</small>`:''}</div>${star(x)}</div>`};
 const none=t=>`<p class="none">${t}</p>`;
@@ -350,4 +353,4 @@ const tick=()=>{if(dy!==today()){dy=today();if(st.day<dy)st.day=dy;draw()}};
 setInterval(tick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 sync();
 }
-</script><script>{const v='6fd1cc08f4';let at=0;const up=async()=>{if(document.hidden||Date.now()-at<6e4)return;at=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return;const n=(await r.text()).match(/const v='(\w{10})'/)?.[1];if(n&&n!==v&&sessionStorage.musup!==n){sessionStorage.musup=n;location.reload()}}catch(e){}};up();document.addEventListener('visibilitychange',up)}</script></body></html>
+</script><script>{const v='7739c11a76';let at=0;const up=async()=>{if(document.hidden||Date.now()-at<6e4)return;at=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return;const n=(await r.text()).match(/const v='(\w{10})'/)?.[1];if(n&&n!==v&&sessionStorage.musup!==n){sessionStorage.musup=n;location.reload()}}catch(e){}};up();document.addEventListener('visibilitychange',up)}</script></body></html>
