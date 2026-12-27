@@ -93,11 +93,12 @@ footer{padding:8px 0 40px;font-size:14px;color:var(--sub)}footer summary{min-hei
 <li>「2週間以内に終わるもの」は、今日から14日以内に会期が終わる展覧会に絞ります。</li>
 <li>館名を押すとGoogleマップの経路、展覧会名を押すと公式サイトが開きます。「館」では、館名が公式サイトへのリンクです。</li>
 <li>「館」は種類ごとに、よく使う館から並びます。</li>
+<li>「講義」は、東京藝術大学と東京大学の、一般の人も参加できる美術や人文系の講義です。12月28日に調べた分で、すべてではありません。満席や変更があるので、公式サイトで確かめてください。藝大「プロデュース概論」は第4回と第8回だけ日付がわかっていて、会場は上野以外になることがあります。</li>
 <li>岩明均 原画展は、会期を1つの情報サイトでしか確認できていません。</li>
 </ul></details></div></footer>
 <script>
 {
-// t: 1美術館 2博物館 3民藝館 4ギャラリー / w: 定休の曜日（0=日） / hr: 祝日の扱い（''=祝日は開館し翌平日休み, 'x'=祝日も休み, '-'=気にしない）
+// t: 1美術館 2博物館 3民藝館 4ギャラリー 5講義 / w: 定休の曜日（0=日） / hr: 祝日の扱い（''=祝日は開館し翌平日休み, 'x'=祝日も休み, '-'=気にしない）
 // c: 休館期間 / o: 定休日でも開く日 / q:1 年末年始の開館を確認できていない / hh: 確認できた開館時間 / m: 地図の検索語 / z: 補足
 const H={
 icc:{n:'NTT ICC',t:1,w:[1],q:1,u:'https://www.ntticc.or.jp/',m:'NTTインターコミュニケーション・センター 新宿区西新宿3-20-2'},
@@ -151,6 +152,8 @@ sann:{n:'皇居三の丸尚蔵館',t:2,w:[1],c:['1228-0103'],u:'https://shozokan
 eise:{n:'永青文庫',t:2,w:[1],hh:'10:00〜16:30',u:'https://www.eiseibunko.com/',m:'永青文庫 文京区目白台1-1-1'},
 post:{n:'郵政博物館',t:2,w:[1],q:1,u:'https://www.postalmuseum.jp/',m:'郵政博物館 墨田区押上1-1-2'},
 hanz:{n:'半蔵門ミュージアム',t:2,w:[1,2],u:'https://www.hanzomonmuseum.jp/',m:'半蔵門ミュージアム 千代田区一番町25'},
+geid:{n:'東京藝術大学',t:5,w:[],u:'https://www.geidai.ac.jp/',m:'東京藝術大学 上野キャンパス 台東区上野公園12-8'},
+utok:{n:'東京大学',t:5,w:[],u:'https://www.u-tokyo.ac.jp/',m:'東京大学 本郷キャンパス 文京区本郷7-3-1'},
 ming:{n:'日本民藝館',t:3,w:[1],c:['1218-0105'],hh:'10:00〜17:00（入館は16:30まで）',u:'https://mingeikan.or.jp/',m:'日本民藝館 目黒区駒場4-3-33'},
 hika:{n:'ヒカリエホール',t:4,w:[],c:['0101'],hh:'平日11:00〜20:00、土日祝10:00〜19:00（12/29〜1/3は土日祝と同じ、12/31は18:00まで）',u:'https://www.hikarie.jp/event/',m:'渋谷ヒカリエ 渋谷区渋谷2-21-1',z:'『おしゃれするのは誰のため？展』は入場無料。集英社ID（無料）の登録が必要'},
 d47m:{n:'d47 MUSEUM（ヒカリエ8F）',t:4,w:[],c:['0101-0102'],hh:'12:00〜20:00（入館は19:30まで、12/31は18:00まで）',u:'https://www.hikarie8.com/',m:'渋谷ヒカリエ 渋谷区渋谷2-21-1'},
@@ -184,6 +187,8 @@ const R=[
 ['ming','柳宗悦・蒐集物語','0106','0310','柳宗悦'],
 ['ggg','フランチェスカ・ゲルマンディとジャンルイジ・トッカフォンド','1209','0325','トッカフォンド'],
 ['parc','Queer Art Lessons クィアな生とアートの星座','1225','0201','Queer Art'],
+['utok','機械になること 芸術における無意識とAIのあわい','0118','0118','機械になること',0,{c:'17:00〜19:00',p:'東大 駒場 18号館4階',m:'東京大学 駒場Iキャンパス 目黒区駒場3-8-1',e:'申込は公式で確認',u:'https://sites.google.com/view/aiforalltokyo/events/lectures',w:'松井裕美'}],
+['geid','刑務所でのアート活動 韓国の事例から考える','0113','0113','刑務所とアート',0,{c:'18:30〜20:30',p:'藝大 千住 2階大会議室',m:'東京藝術大学 千住キャンパス 足立区千住1-25-1',e:'要申込・先着50名',u:'https://ga.geidai.ac.jp/2026/12/23/prisonarts_korea_20270113/',w:'吉野さつき、井原麗奈、李知映'}],
 ['shug','クララ・スピリアールト I’m Home','0108','0213','スピリアールト'],
 ['seta','銅版画家・駒井哲郎 掌上にひろがる星座のように','1128','0131','駒井哲郎'],
 ['stat','ニコライ・アストルップ 創造する庭','1121','0131','アストルップ'],
@@ -217,6 +222,13 @@ const R=[
 ['prin','現代日本のパッケージ2026','1017','0117']];
 // おすすめには出さず、日付と館にだけ出す
 const M=[
+['utok','展覧会カタログ展の反響 美術館と社会を繋ぐ大学','0130','0130','',0,{c:'13:00〜14:00',p:'オンライン',e:'申込は公式で確認',u:'https://www.lect.art.c.u-tokyo.ac.jp/lecture9/',w:'今橋映子'}],
+['utok','サイバー・フィジカルな木造建築','0118','0118','',0,{c:'18:00〜19:30',p:'東大 本郷 工学部11号館1階',m:'東京大学 工学部11号館 文京区本郷7-3-1',e:'予約不要・英語・学外の参加は要確認',u:'https://arch.t.u-tokyo.ac.jp/activity/mon-jan-18-brarchitectural-informatics-br-guest-lecture-33-brnils-opgenorth/',w:'Nils Opgenorth'}],
+['utok','歴史の中の松尾大社 古文書の多角的分析から','0121','0121','',0,{c:'13:00〜16:30',p:'東大 本郷 ダイワユビキタス学術研究館3階',m:'東京大学 ダイワユビキタス学術研究館',e:'予約不要・先着125名',u:'https://www.u-tokyo.ac.jp/focus/ja/events/z0206_00031.html'}],
+['geid','とびらプロジェクトフォーラム2027','0110','0110','',0,{c:'13:00〜16:00',p:'東京都美術館 講堂',m:'東京都美術館 台東区上野公園8-36',e:'要申込・先着220名',u:'https://www.tobikan.jp/learn/tobiraprogram.html'}],
+['geid','プロデュース概論 第4回 アニメーション','0123','0123','',0,{c:'14:00〜18:00',p:'藝大 上野／オンライン',m:'東京藝術大学 上野キャンパス 台東区上野公園12-8',e:'要申込・先着',u:'https://dock.geidai.ac.jp/news/introduction-to-producing-2026/'}],
+['geid','プロデュース概論 第8回 マーケティングリサーチ','0317','0317','',0,{c:'19:00〜21:00',p:'藝大 上野／オンライン',m:'東京藝術大学 上野キャンパス 台東区上野公園12-8',e:'要申込・先着',u:'https://dock.geidai.ac.jp/news/introduction-to-producing-2026/'}],
+
 ['topm','ふたたびくみたてる 日本の新進作家 vol.23','0930','0117'],['topm','APAアワード2027展','0227','0314'],['topm','北野謙 展','0306','0606'],
 ['arti','エトランゼたち 洋画家たちのヨーロッパ体験','1024','0131'],['sunt','法華経の美術 つくるとは、願うこと','1212','0207'],['sunt','切子 KIRIKO','0310','0516'],
 ['hach','畦地梅太郎展 山のまなざし、生きている版','0122','0322'],['fuch','郵便と／の美術','1212','0221'],['play','「こぐまちゃんとしろくまちゃん」展','1223','0223'],
@@ -240,9 +252,9 @@ const M=[
 ['eise','細川家四代展','0116','0411'],['post','Xmas＆未年 年賀状展','1205','0117'],
 ['toka','OPEN SITE 11','1121','0207'],['taro','田島美加 展','1205','0123'],['tomk','シュ・ニン 千年先の人たちへ','1219','0130'],['tomr','落合多武 クレプスキュラー','0116','0220'],['otaf','Guo-Liang Tan Time Is The Weather','0116','0220'],['scai','ボスコ・ソディ 緑青','0128','0424'],
 ['node','ヨシロットン展 彼方との交信','1030','0111'],['city','星の王子さま 大切なものを探しに空の旅へ','1113','0214'],['cmt','高橋和希原画展 YU-GI-OH! ART WORKS','1212','0221'],['cube','mofgmona no zakka 沖縄の器','1217','1229'],['cube','数学美術館 SPIRA SUURA 個展','0103','0111'],['cube','現代美術作家小品展 New Year Collection 2027','0115','0117'],['cube','UN MAKE WAR','0121','0131'],['bgal','住吉明子 花束とスターライト','1226','0111'],['bgal','微熱と、静寂。7人のリアリズム','0116','0131'],['muji','『small MUJI』展 日用品のたのしみ方','0118','0509']];
-const T=['','美術館','博物館','民藝館','ギャラリー'];
+const T=['','美術館','博物館','民藝館','ギャラリー','講義'];
 const dt=m=>(+m.slice(0,2)>=8?'2026-':'2027-')+m.slice(0,2)+'-'+m.slice(2);
-const S=[...R,...M].map((e,i)=>({h:e[0],t:e[1],a:dt(e[2]),z:dt(e[3]),s:e[4]||'',k:e[5]||0,r:i<R.length?i:-1,f:e[0]+'|'+e[1]}));
+const S=[...R,...M].map((e,i)=>({h:e[0],t:e[1],a:dt(e[2]),z:dt(e[3]),s:e[4]||'',k:e[5]||0,l:e[6]||null,r:i<R.length?i:-1,f:e[0]+'|'+e[1]}));
 const $=i=>document.getElementById(i),KEY='museums1';
 let st={v:'pick',day:'',can:false,cal:false,fav:[],use:{},pend:{},synced:false};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -262,7 +274,7 @@ const open=(k,d)=>{const h=H[k];if((h.c||[]).some(c=>inR(d,c)))return 0;if((h.o|
  else if(w.includes(wd(d))){if(!HOL.has(d))return 0}
  else{let p=add(d,-1);while(HOL.has(p)&&!w.includes(wd(p)))p=add(p,-1);if(w.includes(wd(p))&&HOL.has(p)&&!off(d))return 0}
  return h.q&&d>='2026-12-28'&&d<=dt(h.qe||'0104')?2:1};
-const live=x=>x.z>=today(),soon=x=>gap(today(),x.z)<=14&&x.a<=add(today(),14);
+const live=x=>x.z>today()||x.z===today()&&(!x.l||x.l.c.slice(6)>jst().slice(11,16)),soon=x=>gap(today(),x.z)<=14&&x.a<=add(today(),14);
 const ok=x=>live(x)&&(!st.can||soon(x));
 const on=(x,d)=>d>=x.a&&d<=x.z&&open(x.h,d)>0;
 const WD='日月火水木金土',rest=h=>{const a=h.w.map(i=>WD[i]).join('・');
@@ -271,10 +283,13 @@ const cl=h=>(h.c||[]).filter(c=>dt(c.split('-').pop())>=today()).map(c=>c.split(
 const star=x=>`<button class="st" data-f="${x.f}" aria-pressed="${st.fav.includes(x.f)}" aria-label="${x.t}に星をつける"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg></button>`;
 const way=(k,t)=>`<a class="way" data-h="${k}" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(H[k].m+' 東京都')}&travelmode=transit" target="_blank" rel="noopener" aria-label="${H[k].n}までの経路をGoogleマップで開く">${t||H[k].n}</a>`;
 const site=k=>`<a class="way" data-h="${k}" href="${H[k].u}" target="_blank" rel="noopener" aria-label="${H[k].n}のサイトを開く">${H[k].n}</a>`;
-const ttl=x=>`<a class="tk" data-h="${x.h}" href="${H[x.h].u}" target="_blank" rel="noopener" aria-label="${x.t}、公式サイトを開く">${x.t}</a>`;
-const when=x=>{const t=today(),n=gap(t,x.z);return x.a>t?`${lab(x.a)}から`:`${lab(x.z)}まで`+(n<=14?`　あと${n}日`:'')};
+const ttl=x=>`<a class="tk" data-h="${x.h}" href="${x.l?.u||H[x.h].u}" target="_blank" rel="noopener" aria-label="${x.t}、公式サイトを開く">${x.t}</a>`;
+// 講義の会場（経路つき。オンラインだけの回は文字のみ）
+const at5=x=>x.l.m?`<a class="way" data-h="${x.h}" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(x.l.m)}&travelmode=transit" target="_blank" rel="noopener" aria-label="${x.l.p}までの経路をGoogleマップで開く">${x.l.p}</a>`:x.l.p;
+const when=x=>{if(x.l)return lab(x.a)+' '+x.l.c.slice(0,5);const t=today(),n=gap(t,x.z);return x.a>t?`${lab(x.a)}から`:`${lab(x.z)}まで`+(n<=14?`　あと${n}日`:'')};
 const tm=x=>{const t=today(),n=gap(t,x.z);return x.a>t?`<time>${md(x.a)}〜</time><span class="soon">${md(x.z)}まで</span>`:`<time>〜${md(x.z)}</time>${n<=14?`<span class="soon">${n?`あと${n}日`:'最終日'}</span>`:''}`};
-const row=(x,h,d)=>{const g=[];if(d){if(d===x.z)g.push('最終日');else if(d===x.a)g.push('初日');if(open(x.h,d)===2)g.push('年末年始の開館は未確認');if(x.k||H[x.h].k)g.push('開催日は公式で確認')}
+const row=(x,h,d)=>{if(x.l)return`<div class="sh${d&&x.s?' hi':''}"><div class="tm"><time>${d?x.l.c.slice(0,5):md(x.a)}</time><span class="soon">${d?x.l.c.slice(6)+'まで':x.l.c.slice(0,5)}</span></div><div><b>${ttl(x)}</b><small>${at5(x)}<span class="dr">　${x.l.e}</span></small></div>${star(x)}</div>`;
+ const g=[];if(d){if(d===x.z)g.push('最終日');else if(d===x.a)g.push('初日');if(open(x.h,d)===2)g.push('年末年始の開館は未確認');if(x.k||H[x.h].k)g.push('開催日は公式で確認')}
  return`<div class="sh${d&&x.s?' hi':''}"><div class="tm">${tm(x)}</div><div><b>${ttl(x)}</b>${h||g.length?`<small>${h?way(x.h):''}${g.length?`<span class="dr">${h?'　':''}${g.join('・')}</span>`:''}</small>`:''}</div>${star(x)}</div>`};
 const none=t=>`<p class="none">${t}</p>`;
 const facts=k=>{const h=H[k],c=cl(h);return`<ul class="pl">${h.hh?`<li><span>開館</span><div>${h.hh}</div></li>`:''}<li><span>休み</span><div>${rest(h)}</div></li>${c?`<li><span>休館期間</span><div>${c}</div></li>`:''}${h.q&&today()<='2027-01-04'?'<li><span>年末年始</span><div>未確認</div></li>':''}${h.z?`<li><span>補足</span><div>${h.z}</div></li>`:''}</ul>`};
@@ -293,16 +308,16 @@ const cal=()=>{const t=today(),z=LAST>add(t,60)?LAST:add(t,60);if(!cm)cm=st.day.
   g+=`<button data-d="${d}"${i===i0?` style="grid-column:${wd(d)+1}"`:''} class="${d===t?'now1 ':''}${F.has(d)?'fv':''}" aria-pressed="${d===st.day}" aria-label="${lab(d)}${F.has(d)?' 星をつけた展覧会の'+F.get(d):''}"${d<t||d>z?' disabled':''}>${i}</button>`}
  return`<div class="cal"><div class="ch1"><button class="mv" data-m="${pv}" aria-label="前の月"${pv<t.slice(0,7)?' disabled':''}>‹</button><b>${y}年${m}月</b><button class="mv" data-m="${nx}" aria-label="次の月"${nx>z.slice(0,7)?' disabled':''}>›</button><button class="cb" data-cal="" aria-label="横並びに戻す"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="5.5" height="10" rx="1.5"/><rect x="9.25" y="7" width="5.5" height="10" rx="1.5"/><rect x="16" y="7" width="5.5" height="10" rx="1.5"/></svg></button></div><div class="cg">${g}</div></div>`};
 const V={
-pick(){const L=S.filter(x=>x.r>=0&&ok(x));return L.length?L.map(x=>`<details class="pg pk" data-hr="p${x.r}"${oh['p'+x.r]?' open':''}><summary><h2>${x.t}</h2><p class="at">${way(x.h)}　${when(x)}</p></summary><div class="in2"><div class="dt"><div><p class="at">${lab(x.a)}〜${lab(x.z)}</p>${facts(x.h)}<p class="dl"><a class="way" data-h="${x.h}" href="${H[x.h].u}" target="_blank" rel="noopener">公式サイト</a></p></div>${star(x)}</div></div></details>`).join(''):none('条件に合う展覧会はありません。')},
+pick(){const L=S.filter(x=>x.r>=0&&ok(x));return L.length?L.map(x=>x.l?`<details class="pg pk" data-hr="p${x.r}"${oh['p'+x.r]?' open':''}><summary><h2>${x.t}</h2><p class="at">${at5(x)}　${when(x)}</p></summary><div class="in2"><div class="dt"><div><ul class="pl"><li><span>種類</span><div>${H[x.h].n}の講義</div></li><li><span>時間</span><div>${x.l.c}</div></li>${x.l.w?`<li><span>登壇</span><div>${x.l.w}</div></li>`:''}<li><span>参加</span><div>${x.l.e}</div></li></ul><p class="dl"><a class="way" data-h="${x.h}" href="${x.l.u}" target="_blank" rel="noopener">公式サイト</a></p></div>${star(x)}</div></div></details>`:`<details class="pg pk" data-hr="p${x.r}"${oh['p'+x.r]?' open':''}><summary><h2>${x.t}</h2><p class="at">${way(x.h)}　${when(x)}</p></summary><div class="in2"><div class="dt"><div><p class="at">${lab(x.a)}〜${lab(x.z)}</p>${facts(x.h)}<p class="dl"><a class="way" data-h="${x.h}" href="${H[x.h].u}" target="_blank" rel="noopener">公式サイト</a></p></div>${star(x)}</div></div></details>`).join(''):none('条件に合う展覧会はありません。')},
 day(){const t=today();if(!st.day||st.day<t)st.day=t;const D=[];for(let i=0;i<60;i++)D.push(add(t,i));if(!D.includes(st.day))D.push(st.day);
  const L=S.filter(x=>ok(x)&&on(x,st.day)).sort((a,b)=>(a.r<0?999:a.r)-(b.r<0?999:b.r)||a.z.localeCompare(b.z));
  const bar=st.cal?cal():`<div class="dayrow"><div class="days">${D.map(d=>`<button data-d="${d}" aria-pressed="${d===st.day}" class="${off(d)?'h':''}"><b>${md(d)}</b>${d===t?'今日':WD[wd(d)]}</button>`).join('')}</div><button class="cb" data-cal="1" aria-label="カレンダーで選ぶ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8V6.5M16 2.8V6.5"/></svg></button></div>`;
- return bar+(L.length?[1,2,3,4].map(i=>{const A=L.filter(x=>H[x.h].t===i);return A.length?grp('d'+i,T[i],'展示数'+A.length,A.filter(x=>x.s).slice(0,2).map(x=>x.s).join('、'),A.map(x=>row(x,1,st.day)).join('')):''}).join(''):none('この日に開いている展覧会は見つかりませんでした。'))},
-house(){return[1,2,3,4].map(i=>{const K=Object.keys(H).filter(k=>H[k].t===i&&S.some(x=>x.h===k&&ok(x))).sort((a,b)=>used(b)-used(a)||best(a)-best(b));
+ return bar+(L.length?[5,1,2,3,4].map(i=>{const A=L.filter(x=>H[x.h].t===i);if(i===5)A.sort((a,b)=>a.l.c.localeCompare(b.l.c));return A.length?grp('d'+i,T[i],(i===5?'講義数':'展示数')+A.length,A.filter(x=>x.s).slice(0,2).map(x=>x.s).join('、'),A.map(x=>row(x,1,st.day)).join('')):''}).join(''):none('この日に開いている展覧会は見つかりませんでした。'))},
+house(){return[1,2,3,4,5].map(i=>{const K=Object.keys(H).filter(k=>H[k].t===i&&S.some(x=>x.h===k&&ok(x))).sort((a,b)=>used(b)-used(a)||best(a)-best(b));
  return K.length?`<h3 class="gh">${T[i]}</h3>`+K.map(k=>{const L=S.filter(x=>x.h===k&&ok(x)).sort((a,b)=>a.a.localeCompare(b.a)),N=L.filter(x=>x.a<=today()),F=L.filter(x=>x.a>today());
-  return`<details class="pg" data-hr="h${k}"${oh['h'+k]?' open':''}><summary data-h="${k}"><h2>${site(k)}</h2></summary><div class="in2"><p class="dl">${way(k,'経路を調べる')}</p>${facts(k)}${N.length?`<h3>会期中</h3>${N.map(x=>row(x)).join('')}`:''}${F.length?`<h3>予定</h3>${F.map(x=>row(x)).join('')}`:''}</div></details>`}).join(''):''}).join('')||none('条件に合う館はありません。')},
+  return`<details class="pg" data-hr="h${k}"${oh['h'+k]?' open':''}><summary data-h="${k}"><h2>${site(k)}</h2></summary><div class="in2">${i===5?'':`<p class="dl">${way(k,'経路を調べる')}</p>${facts(k)}`}${N.length?`<h3>会期中</h3>${N.map(x=>row(x)).join('')}`:''}${F.length?`<h3>予定</h3>${F.map(x=>row(x)).join('')}`:''}</div></details>`}).join(''):''}).join('')||none('条件に合う館はありません。')},
 fav(){const L=S.filter(x=>st.fav.includes(x.f)&&ok(x)).sort((a,b)=>a.z.localeCompare(b.z)),t=today(),N=L.filter(x=>x.a<=t),F=L.filter(x=>x.a>t).sort((a,b)=>a.a.localeCompare(b.a));
- return L.length?(N.length?`<h3>会期中</h3>${N.map(x=>row(x,1)).join('')}`:'')+(F.length?`<h3>これから</h3>${F.map(x=>row(x,1)).join('')}`:''):none(st.fav.length?'星をつけた展覧会に、会期中や予定のものはありません。':'展覧会の右にある星を押すと、ここに終わる順でまとまります。')}};
+ return L.length?(N.length?`<h3>会期中</h3>${N.map(x=>row(x,1)).join('')}`:'')+(F.length?`<h3>これから</h3>${F.map(x=>row(x,1)).join('')}`:''):none(st.fav.length?'星をつけたものに、会期中や予定のものはありません。':'展覧会の右にある星を押すと、ここに終わる順でまとまります。')}};
 const draw=()=>{for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.v===st.v);
  $('can').checked=st.can;
  const sc=document.querySelector('.days')?.scrollLeft;$('out').innerHTML=V[st.v]();const n=document.querySelector('.days');if(n){if(sc!=null)n.scrollLeft=sc;else{const a=n.querySelector('[aria-pressed=true]');if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-2}}save()};
@@ -335,4 +350,4 @@ const tick=()=>{if(dy!==today()){dy=today();if(st.day<dy)st.day=dy;draw()}};
 setInterval(tick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 sync();
 }
-</script><script>{const v='fd2112c94f';let at=0;const up=async()=>{if(document.hidden||Date.now()-at<6e4)return;at=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return;const n=(await r.text()).match(/const v='(\w{10})'/)?.[1];if(n&&n!==v&&sessionStorage.musup!==n){sessionStorage.musup=n;location.reload()}}catch(e){}};up();document.addEventListener('visibilitychange',up)}</script></body></html>
+</script><script>{const v='6fd1cc08f4';let at=0;const up=async()=>{if(document.hidden||Date.now()-at<6e4)return;at=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return;const n=(await r.text()).match(/const v='(\w{10})'/)?.[1];if(n&&n!==v&&sessionStorage.musup!==n){sessionStorage.musup=n;location.reload()}}catch(e){}};up();document.addEventListener('visibilitychange',up)}</script></body></html>
