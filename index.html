@@ -67,7 +67,7 @@ main{padding-top:4px;padding-bottom:32px}
 .rest{display:flex;align-items:center;gap:8px;width:100%;height:38px;padding:0;border:0;background:none;color:var(--sub);font:13px/1 -apple-system,system-ui,"Hiragino Sans",sans-serif;text-align:left;cursor:pointer}
 .rest::after{content:"";width:6px;height:6px;border:solid var(--sub);border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}.op .rest::after{transform:translateY(2px) rotate(225deg)}
 .sh{position:relative;touch-action:pan-y;transition:transform .18s ease-out}.sh a{-webkit-user-drag:none}.sh.drag{transition:none;user-select:none;-webkit-user-select:none}
-.sw::after{content:"除外";position:absolute;inset:0 -100vw 0 calc(100% + 8px);display:flex;align-items:center;padding-left:18px;border-radius:8px 0 0 8px;background:#3a3a3d;color:var(--ink);font-size:14px;font-weight:600}.sw.go::after{background:#b55437;color:#fff4e4}
+.sw::after{content:"除外";position:absolute;inset:0 -100vw 0 calc(100% + 8px);display:flex;align-items:center;padding-left:18px;border-radius:8px 0 0 8px;background:#3a3a3d;color:var(--ink);font-size:14px;font-weight:600}.sw.rt::after{inset:0 calc(100% + 8px) 0 -100vw;justify-content:flex-end;padding:0 18px 0 0;border-radius:0 8px 8px 0}.sw.go::after{background:#b55437;color:#fff4e4}
 .ts{position:fixed;z-index:9;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);max-width:460px;margin:auto;display:flex;align-items:center;gap:8px;padding:2px 4px 2px 16px;border-radius:12px;background:#323235;box-shadow:0 4px 18px #000a;font-size:14px}.ts span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ts button,.xl button{flex:none;min-height:44px;padding:0 12px;border:0;background:none;color:#e58a6b;font-weight:600;font-size:14px;cursor:pointer}
 .xl{margin-top:14px}.xl div{display:flex;align-items:center;font-size:14px;border-bottom:1px solid var(--line)}.xl div span{flex:1}
@@ -94,7 +94,7 @@ footer{padding:8px 0 40px;font-size:14px;color:var(--sub)}footer summary{min-hei
 <li>「休日と夜の回だけ」は、土日祝、12/28〜1/3、平日17:00以降の回に絞ります。</li>
 <li>「映画館」は、このアプリでよく使う館から順に並びます。館を開いた回数、経路とチケットを押した回数、星の数を合わせて数えます。</li>
 <li>作品名をタップすると、チケットの購入ページが開きます。「映画館」の館名は公式サイトへのリンクです。詳細は、館名の右側を押すと開きます。「窓口」とある回はネット販売がなく、当日に劇場で買います。</li>
-<li>作品を左にスワイプすると、その作品のすべての回を「おすすめ」「日付」「映画館」から外します。戻すときは、星のタブの下にある「除外した作品」から。</li>
+<li>作品を横にスワイプすると、その作品のすべての回を「おすすめ」「日付」「映画館」から外します。戻すときは、星のタブの下にある「除外した作品」から。</li>
 <li>「日付」の今日の欄は、いまの時刻に合わせて1分ごとに更新し、始まった回を消します。</li>
 <li>2026年12月24〜25日に確認した情報です。変更や満席があるので、出かける前に各館のサイトで確かめてください。</li>
 <li>シネマヴェーラ渋谷は12/31まで、目黒シネマは12/30まで、神保町シアターは1/15までの時刻を載せています。それ以降は未取得です。</li>
@@ -449,16 +449,21 @@ const redraw=()=>{const o=[...document.querySelectorAll('#out details[open]')].m
 let tm=0;const back=t=>{st.ex=st.ex.filter(z=>z!==t);$('ts').hidden=true;redraw()};
 const drop=t=>{if(!st.ex.includes(t))st.ex.push(t);redraw();$('ts').innerHTML=`<span>除外：${esc(t)}</span><button data-b="${esc(t)}">元に戻す</button>`;$('ts').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('ts').hidden=true,6000)};
 $('ts').onclick=e=>{const b=e.target.closest('[data-b]');if(b)back(b.dataset.b)};
-// 左スワイプで除外（星の一覧では使わない）
+// 横スワイプで除外（左右どちらでも。星の一覧では使わない）。iPhoneでは縦スクロールに取られないよう、指はtouch、マウスはpointerで受ける
 let sw=null,ate=0;const ou=$('out');
-ou.addEventListener('pointerdown',e=>{const r=e.target.closest('.sh');sw=r&&st.v!=='fav'&&e.isPrimary&&!e.button?{r,x:e.clientX,y:e.clientY,id:e.pointerId,on:false,dx:0}:null});
-ou.addEventListener('pointermove',e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
- if(!sw.on){if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)||dx>10){sw=null;return}if(dx>-10)return;sw.on=true;try{ou.setPointerCapture(e.pointerId)}catch(_){}sw.r.classList.add('drag','sw')}
- sw.dx=Math.min(0,dx+10);sw.r.style.transform=`translateX(${sw.dx}px)`;sw.r.classList.toggle('go',sw.dx<-84)});
-const end=e=>{if(!sw||e.pointerId!==sw.id)return;const{r,on,dx}=sw;sw=null;if(!on)return;ate=Date.now();r.classList.remove('drag');
- if(e.type==='pointerup'&&dx<-84){r.style.transform='translateX(-110%)';setTimeout(()=>drop(r.dataset.t),170)}
- else{r.style.transform='';setTimeout(()=>r.classList.remove('sw','go'),180)}};
-ou.addEventListener('pointerup',end);ou.addEventListener('pointercancel',end);
+const s0=(t,x,y)=>{const r=t.closest?.('.sh');sw=r&&st.v!=='fav'?{r,x,y,on:false,dx:0,t:Date.now()}:null};
+const s1=(x,y)=>{if(!sw)return false;const dx=x-sw.x,dy=y-sw.y;
+ if(!sw.on){if(Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)){sw=null;return false}if(Math.abs(dx)<7||Math.abs(dx)<=Math.abs(dy))return false;sw.on=true;sw.r.classList.add('drag','sw')}
+ sw.dx=dx;sw.r.style.transform=`translateX(${dx}px)`;sw.r.classList.toggle('rt',dx>0);sw.r.classList.toggle('go',Math.abs(dx)>48);return true};
+const s2=done=>{if(!sw)return;const{r,on,dx,t}=sw;sw=null;if(!on)return;ate=Date.now();r.classList.remove('drag');const a=Math.abs(dx);
+ if(done&&(a>48||a>24&&a/(Date.now()-t+1)>.15)){r.classList.add('go');r.style.transform=`translateX(${dx<0?-110:110}%)`;setTimeout(()=>drop(r.dataset.t),170)}
+ else{r.style.transform='';setTimeout(()=>r.classList.remove('sw','go','rt'),180)}};
+ou.addEventListener('touchstart',e=>{if(e.touches.length>1)return s2(false);const p=e.touches[0];s0(e.target,p.clientX,p.clientY)},{passive:true});
+ou.addEventListener('touchmove',e=>{const p=e.touches[0];if(s1(p.clientX,p.clientY)&&e.cancelable)e.preventDefault()},{passive:false});
+ou.addEventListener('touchend',()=>s2(true));ou.addEventListener('touchcancel',()=>s2(false));
+ou.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.button)s0(e.target,e.clientX,e.clientY)});
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')s1(e.clientX,e.clientY)});
+addEventListener('pointerup',e=>{if(e.pointerType==='mouse')s2(true)});
 ou.addEventListener('click',e=>{if(Date.now()-ate<350){e.preventDefault();e.stopPropagation()}},true);
 ou.addEventListener('dragstart',e=>{if(e.target.closest('.sh'))e.preventDefault()});
 $('tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b){st.v=b.dataset.v;draw();const y=document.querySelector('main').offsetTop-document.querySelector('nav').offsetHeight-(parseFloat(getComputedStyle(document.body).paddingTop)||0);if(scrollY>y)scrollTo(0,y)}};
@@ -507,4 +512,4 @@ setInterval(tick,5000);document.addEventListener('visibilitychange',()=>{if(!doc
 sync();
 (async()=>{try{const a=await window.claude?.use?.('sample');if(a&&(await a.limits()).webSearch){ask=a;if(st.v==='day')draw()}}catch(e){}})();
 }
-</script></body></html>
+</script><script>{const v='5353fed50e';let at=0;const up=async()=>{if(document.hidden||Date.now()-at<6e4)return;at=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return;const n=(await r.text()).match(/const v='(\w{10})'/)?.[1];if(n&&n!==v&&sessionStorage.cineup!==n){sessionStorage.cineup=n;location.reload()}}catch(e){}};up();document.addEventListener('visibilitychange',up)}</script></body></html>
