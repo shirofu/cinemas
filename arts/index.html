@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex">
 <title>Arts</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
-<link rel="icon" href="apple-touch-icon.png?v=6">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=7">
+<link rel="icon" href="apple-touch-icon.png?v=7">
 <meta name="apple-mobile-web-app-title" content="Arts">
 <style>:root{color-scheme:dark;--bg:#0d0d0e;--ink:#f1f0ec;--sub:#a8a6a2;--line:#2b2b2d;--acc:#ddd6c4;--seat:#5a5752}
 *{box-sizing:border-box;min-width:0}
@@ -813,4 +813,4 @@ const go=(to,first)=>{const q=first?null:ARTS[cur].get();if(q)pos[key(cur,q)]=sc
  if(q){n.classList.add('in1');setTimeout(()=>n.classList.remove('in1'),260);scrollTo(0,pos[key(to,ARTS[to].get())]||0);n.querySelector('.sx').focus({preventScroll:true})}
  try{localStorage.setItem(KEY,to)}catch(e){}};
 document.addEventListener('click',e=>{const b=e.target.closest('.sx');if(b)go(b.dataset.to)});go(cur,true)})();</script>
-<script>{const v='73f50fde03';let at=0;const up=async()=>{if(document.hidden||Date.now()-at<6e4)return;at=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return;const n=(await r.text()).match(/const v='(\w{10})'/)?.[1];if(n&&n!==v&&sessionStorage.artsup!==n){sessionStorage.artsup=n;location.reload()}}catch(e){}};up();document.addEventListener('visibilitychange',up)}</script></body></html>
+<script>{const v='aa4b6e7b30';let at=0;const up=async()=>{if(document.hidden||Date.now()-at<6e4)return;at=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return;const n=(await r.text()).match(/const v='(\w{10})'/)?.[1];if(n&&n!==v&&sessionStorage.artsup!==n){sessionStorage.artsup=n;location.reload()}}catch(e){}};up();document.addEventListener('visibilitychange',up)}</script></body></html>
