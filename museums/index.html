@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex">
 <title>Museums</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
@@ -20,15 +20,15 @@ button,input{font:inherit;color:inherit}a{color:var(--acc)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 :root{--st:env(safe-area-inset-top,0px)}
 body{padding-top:var(--st);padding-bottom:env(safe-area-inset-bottom,0px)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:var(--st);background:var(--bg);z-index:6}
-</style><script>{/* 上の余白：iPhoneが safe-area を 0 と返すことがあるので、実測して足りなければ機種の高さから補う */
+#cap{position:fixed;inset:0 0 auto;height:var(--st);background:var(--bg);z-index:6}
+</style><script>{/* iOS 26以降は、ステータスバーの下までページを広げると上端にぼかしがかかる。
+新しく追加した分は設定(default)でバーの下から始まるので、不透明な帯(#cap, 11px以上)を上端に固定してぼかしを出さない。
+古い設定のまま追加済みの分(safe-areaが0でない)は、ぼかしの届かない高さまで下げる */
 const R=document.documentElement,sa=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
-const fit=()=>{const p=document.createElement('div');p.style.cssText='position:fixed;top:0;visibility:hidden;height:env(safe-area-inset-top,0px)';R.append(p);let t=p.offsetHeight;p.remove();
-const H=Math.max(screen.width,screen.height);
-if(sa&&t<20&&innerHeight>innerWidth&&innerHeight>=screen.height-5&&/iPhone/.test(navigator.userAgent))t=H>=852&&H!==896&&H!==926?62:H>=812?50:20;
-R.style.setProperty('--st',t?t+(sa?6:0)+'px':'0px')};
+const fit=()=>{const p=document.createElement('div');p.style.cssText='position:fixed;top:0;visibility:hidden;height:env(safe-area-inset-top,0px)';R.append(p);const t=p.offsetHeight;p.remove();
+R.style.setProperty('--st',(!sa?t:t>=20?t+36:12)+'px')};
 fit();for(const e of['resize','pageshow','orientationchange','load'])addEventListener(e,fit);document.addEventListener('visibilitychange',fit);for(const n of[100,400,1200])setTimeout(fit,n)}</script>
-</head><body>
+</head><body><div id="cap"></div>
 <style>
 header{padding:0}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.hd{display:flex;align-items:center;justify-content:flex-end;gap:12px}.hd label{display:flex;align-items:center;gap:6px;min-height:34px;font-size:13px;color:var(--sub);cursor:pointer}.hd input{width:16px;height:16px;margin:0;accent-color:var(--acc)}h1{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;color:#a39d90;font-size:17px;font-weight:700;line-height:1.3}
 </style>
@@ -335,4 +335,4 @@ const tick=()=>{if(dy!==today()){dy=today();if(st.day<dy)st.day=dy;draw()}};
 setInterval(tick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 sync();
 }
-</script><script>{const v='deb8838c32';let at=0;const up=async()=>{if(document.hidden||Date.now()-at<6e4)return;at=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return;const n=(await r.text()).match(/const v='(\w{10})'/)?.[1];if(n&&n!==v&&sessionStorage.musup!==n){sessionStorage.musup=n;location.reload()}}catch(e){}};up();document.addEventListener('visibilitychange',up)}</script></body></html>
+</script><script>{const v='fd2112c94f';let at=0;const up=async()=>{if(document.hidden||Date.now()-at<6e4)return;at=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return;const n=(await r.text()).match(/const v='(\w{10})'/)?.[1];if(n&&n!==v&&sessionStorage.musup!==n){sessionStorage.musup=n;location.reload()}}catch(e){}};up();document.addEventListener('visibilitychange',up)}</script></body></html>
