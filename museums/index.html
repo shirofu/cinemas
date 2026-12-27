@@ -87,18 +87,19 @@ footer{padding:8px 0 40px;font-size:14px;color:var(--sub)}footer summary{min-hei
 <div id="out"></div></main>
 <footer><div class="in"><details><summary>掲載範囲と注意</summary><ul>
 <li>2026年12月27日に調べた情報です。会期や休館日は変わるので、出かける前に公式サイトで確かめてください。</li>
-<li>都内の主な展覧会を選んで載せています。すべてではありません。ギャラリーは一部です。</li>
+<li>都内と神奈川の主な展覧会を選んで載せています。すべてではありません。ギャラリーは一部です。</li>
 <li>「日付」は、その日が会期中で、休館日に当たらない展覧会です。展示替えや臨時休館は反映しきれていないことがあります。</li>
 <li>定休日の曜日は、各館のふだんの休みをもとにしています。年末年始の休みを確認できなかった館は「未確認」と出ます。開館時間は、確認できた館だけ載せています。</li>
 <li>「2週間以内に終わるもの」は、今日から14日以内に会期が終わる展覧会に絞ります。</li>
 <li>館名を押すとGoogleマップの経路、展覧会名を押すと公式サイトが開きます。「館」では、館名が公式サイトへのリンクです。</li>
 <li>「館」は種類ごとに、よく使う館から並びます。</li>
 <li>「講義」は、東京藝術大学、東京大学、東京科学大学の、一般の人も参加できる講義です。藝大と東大は美術や人文系を中心に選んでいます。12月28日に調べた分で、すべてではありません。満席や変更があるので、公式サイトで確かめてください。藝大「プロデュース概論」は第4回と第8回だけ日付がわかっていて、会場は上野以外になることがあります。</li>
+<li>神奈川は2026年12月28日に調べた分です。岡本太郎美術館（川崎）と平塚市美術館は、改修のため長期休館中で載せていません。箱根の岡田、ガラスの森、成川と、湯河原、葉山の山口蓬春記念館は、休館日を確認できていません。この5館と藤沢、金沢文庫は、館名と展覧会名が紹介ページへのリンクです。</li>
 <li>岩明均 原画展は、会期を1つの情報サイトでしか確認できていません。</li>
 </ul></details></div></footer>
 <script>
 {
-// t: 1美術館 2博物館 3民藝館 4ギャラリー 5講義 / w: 定休の曜日（0=日） / hr: 祝日の扱い（''=祝日は開館し翌平日休み, 'x'=祝日も休み, '-'=気にしない）
+// t: 1美術館 2博物館 3民藝館 4ギャラリー 5講義 6神奈川 / w: 定休の曜日（0=日） / hr: 祝日の扱い（''=祝日は開館し翌平日休み, 'x'=祝日も休み, '-'=気にしない, 'o'=祝日は開館し振替なし）
 // c: 休館期間 / o: 定休日でも開く日 / q:1 年末年始の開館を確認できていない / hh: 確認できた開館時間 / m: 地図の検索語 / z: 補足
 const H={
 icc:{n:'NTT ICC',t:1,w:[1],q:1,u:'https://www.ntticc.or.jp/',m:'NTTインターコミュニケーション・センター 新宿区西新宿3-20-2'},
@@ -155,6 +156,28 @@ hanz:{n:'半蔵門ミュージアム',t:2,w:[1,2],u:'https://www.hanzomonmuseum.
 geid:{n:'東京藝術大学',t:5,w:[],u:'https://www.geidai.ac.jp/',m:'東京藝術大学 上野キャンパス 台東区上野公園12-8'},
 utok:{n:'東京大学',t:5,w:[],u:'https://www.u-tokyo.ac.jp/',m:'東京大学 本郷キャンパス 文京区本郷7-3-1'},
 isct:{n:'東京科学大学',t:5,w:[],u:'https://www.isct.ac.jp/ja',m:'東京科学大学 大岡山キャンパス 目黒区大岡山2-12-1'},
+kama:{n:'神奈川県立近代美術館 鎌倉別館',t:6,w:[1],hr:'o',c:['1228-0104'],hh:'9:30〜17:00',u:'https://www.moma.pref.kanagawa.jp/annex/',m:'神奈川県立近代美術館 鎌倉別館'},
+haym:{n:'神奈川県立近代美術館 葉山',t:6,w:[1],hr:'o',c:['1228-0104'],hh:'9:30〜17:00',u:'https://www.moma.pref.kanagawa.jp/hayama/',m:'神奈川県立近代美術館 葉山'},
+fjko:{n:'藤子・F・不二雄ミュージアム（川崎）',t:6,w:[2],hr:'o',c:['1230-0103'],hh:'10:00〜18:00',z:'日時指定の予約制。火曜の臨時開館や臨時休館あり',u:'https://fujiko-museum.com/',m:'川崎市藤子・F・不二雄ミュージアム'},
+kwkt:{n:'川喜多映画記念館（鎌倉）',t:6,w:[1],c:['1228-0104'],u:'https://kamakura-kawakita.org/',m:'鎌倉市川喜多映画記念館'},
+yoko:{n:'横浜美術館',t:6,w:[4],hr:'o',c:['1229-0103'],hh:'10:00〜18:00',u:'https://yokohama.art.museum/',m:'横浜美術館'},
+azam:{n:'横浜市民ギャラリーあざみ野',t:6,w:[],rl:'会期中は1日だけ',c:['0125'],hh:'11:00〜18:00',u:'https://artazamino.jp/',m:'横浜市民ギャラリーあざみ野'},
+pola:{n:'ポーラ美術館（箱根）',t:6,w:[],u:'https://www.polamuseum.or.jp/',m:'ポーラ美術館'},
+chok:{n:'彫刻の森美術館（箱根）',t:6,w:[],hh:'9:00〜17:00',u:'https://www.hakone-oam.or.jp/',m:'彫刻の森美術館'},
+yksk:{n:'横須賀美術館',t:6,w:[],rl:'月1回、月曜',c:['1229-0104','0201','0301','0405'],hh:'10:00〜18:00',u:'https://www.yokosuka-moa.jp/',m:'横須賀美術館'},
+kbun:{n:'神奈川近代文学館（横浜）',t:6,w:[1],hr:'o',c:['1228-0104'],hh:'9:30〜17:00',u:'https://www.kanabun.or.jp/',m:'神奈川近代文学館'},
+kiyo:{n:'鏑木清方記念美術館（鎌倉）',t:6,w:[1],c:['1228-0104'],hh:'9:00〜17:00',u:'https://www.kamakura-arts.or.jp/kaburaki/',m:'鎌倉市鏑木清方記念美術館'},
+ukiy:{n:'川崎浮世絵ギャラリー',t:6,w:[1],hh:'11:00〜18:30',u:'https://ukiyo-e.gallery/',m:'川崎浮世絵ギャラリー'},
+kasu:{n:'カスヤの森現代美術館（横須賀）',t:6,w:[1,2,3],hr:'-',c:['1221-0106'],hh:'10:00〜17:30',u:'https://www.museum-haus-kasuya.com/',m:'カスヤの森現代美術館'},
+hosh:{n:'山口蓬春記念館（葉山）',t:6,w:[1],q:1,nr:1,u:'https://www.artagenda.jp/museum/index?region=14',i:1,m:'山口蓬春記念館'},
+fuji:{n:'藤沢市アートスペース',t:6,w:[1],hh:'10:00〜19:00',u:'https://abc0120.net/2026/12/22/236586/',i:1,m:'藤沢市アートスペース'},
+sogo:{n:'そごう美術館（横浜）',t:6,w:[],c:['0101'],u:'https://sogo-museum.jp/',m:'そごう美術館'},
+kbnk:{n:'金沢文庫（横浜）',t:6,w:[1],c:['1228-0104','0212','0224'],hh:'9:00〜16:30',u:'https://artnavi.yokohama/art-spot/637/',i:1,m:'神奈川県立金沢文庫'},
+kenp:{n:'神奈川県立歴史博物館（横浜）',t:6,w:[1],u:'https://ch.kanagawa-museum.jp/',m:'神奈川県立歴史博物館'},
+okad:{n:'岡田美術館（箱根）',t:6,w:[],q:1,nr:1,u:'https://mismo-hakone.jp/archives/14133',i:1,m:'岡田美術館 箱根'},
+glas:{n:'箱根ガラスの森美術館',t:6,w:[],q:1,nr:1,u:'https://mismo-hakone.jp/archives/14133',i:1,m:'箱根ガラスの森美術館'},
+naru:{n:'成川美術館（箱根）',t:6,w:[],q:1,nr:1,u:'https://mismo-hakone.jp/archives/14133',i:1,m:'箱根・芦ノ湖 成川美術館'},
+yuga:{n:'町立湯河原美術館',t:6,w:[],q:1,nr:1,u:'https://mismo-hakone.jp/archives/14133',i:1,m:'町立湯河原美術館'},
 ming:{n:'日本民藝館',t:3,w:[1],c:['1218-0105'],hh:'10:00〜17:00（入館は16:30まで）',u:'https://mingeikan.or.jp/',m:'日本民藝館 目黒区駒場4-3-33'},
 hika:{n:'ヒカリエホール',t:4,w:[],c:['0101'],hh:'平日11:00〜20:00、土日祝10:00〜19:00（12/29〜1/3は土日祝と同じ、12/31は18:00まで）',u:'https://www.hikarie.jp/event/',m:'渋谷ヒカリエ 渋谷区渋谷2-21-1',z:'『おしゃれするのは誰のため？展』は入場無料。集英社ID（無料）の登録が必要'},
 d47m:{n:'d47 MUSEUM（ヒカリエ8F）',t:4,w:[],c:['0101-0102'],hh:'12:00〜20:00（入館は19:30まで、12/31は18:00まで）',u:'https://www.hikarie8.com/',m:'渋谷ヒカリエ 渋谷区渋谷2-21-1'},
@@ -188,9 +211,14 @@ const R=[
 ['ming','柳宗悦・蒐集物語','0106','0310','柳宗悦'],
 ['ggg','フランチェスカ・ゲルマンディとジャンルイジ・トッカフォンド','1209','0325','トッカフォンド'],
 ['parc','Queer Art Lessons クィアな生とアートの星座','1225','0201','Queer Art'],
+['kama','ポーランド・ポスター2 渡辺千尋旧蔵品から','1017','0131','ポーランド・ポスター'],
+['fjko','ドラえも〜ん！ 願いをかなえるひみつ道具展 前期','20260701','0117','ひみつ道具展'],
+['kwkt','ドキュメンタリーが映す社会','1219','0328','ドキュメンタリー'],
 ['utok','機械になること 芸術における無意識とAIのあわい','0118','0118','機械になること',0,{c:'17:00〜19:00',p:'東大 駒場 18号館4階',m:'東京大学 駒場Iキャンパス 目黒区駒場3-8-1',e:'申込は公式で確認',u:'https://sites.google.com/view/aiforalltokyo/events/lectures',w:'松井裕美'}],
 ['geid','刑務所でのアート活動 韓国の事例から考える','0113','0113','刑務所とアート',0,{c:'18:30〜20:30',p:'藝大 千住 2階大会議室',m:'東京藝術大学 千住キャンパス 足立区千住1-25-1',e:'要申込・先着50名',u:'https://ga.geidai.ac.jp/2026/12/23/prisonarts_korea_20270113/',w:'吉野さつき、井原麗奈、李知映'}],
 ['shug','クララ・スピリアールト I’m Home','0108','0213','スピリアールト'],
+['azam','細倉真弓 浮遊する貌','0123','0221','細倉真弓'],
+['haym','松本陽子 宵の明星を見た日','1128','0228','松本陽子'],
 ['seta','銅版画家・駒井哲郎 掌上にひろがる星座のように','1128','0131','駒井哲郎'],
 ['stat','ニコライ・アストルップ 創造する庭','1121','0131','アストルップ'],
 ['topm','恵比寿映像祭2027 あそびのルール','0205','0221','恵比寿映像祭'],
@@ -201,6 +229,8 @@ const R=[
 ['itab','コッライーニの本づくり','1121','0111','コッライーニ'],
 ['d21','方丈記に学ぶ 生きるを編み直す小さな建築','0828','0111','方丈記'],
 ['koya','須田悦弘 展','1104','0116','須田悦弘'],
+['haym','須田悦弘','0313','0613','須田悦弘 葉山'],
+['yoko','海をこえてゆく彼女 コレクション展','0801','0211','海をこえてゆく彼女'],
 ['shot','舟越直木 見えないものに形をあたえる','1205','0207','舟越直木'],
 ['mot','ハンス・ハーケ インフォメーション・フロー','0206','0516','ハーケ'],
 ['mot','スペクトロシンセシスⅤ ならば、発明せよ','0206','0516'],
@@ -208,6 +238,9 @@ const R=[
 ['d47m','47 FASHION 2027 47都道府県の装い展','1204','0228','47 FASHION'],
 ['taba','アマゾン先住民 生活の知恵 ブリコラージュと神話の世界','0130','0404','アマゾン先住民'],
 ['oper','カイ・フランク展 時代を超えるフィンランド・デザイン','0116','0322','カイ・フランク'],
+['chok','カナガワ ポトガラヒー 出張浅田撮影局 箱根編','0116','0322','浅田政志'],
+['pola','あたらしい目 モネと21世紀のアート','20260617','0407','モネ'],
+['yksk','トーベとムーミン展','0313','0509','ムーミン'],
 ['mori','森万里子：燦燦','1031','0328','森万里子'],
 ['d21','時間展','0205','0523','時間展'],
 ['stat','生誕140年 染織家 山鹿清華','0220','0411','山鹿清華'],
@@ -223,6 +256,23 @@ const R=[
 ['prin','現代日本のパッケージ2026','1017','0117']];
 // おすすめには出さず、日付と館にだけ出す
 const M=[
+['fjko','ドラえも〜ん！ 願いをかなえるひみつ道具展 後期','0123','0620'],
+['azam','写真とあそぶ、写真であそぶ カメラ・写真コレクション展','0123','0221'],
+['kama','深川遙想 伊東深水と関根正二','0213','0523'],
+['haym','マルク・シャガール『ラ・フォンテーヌ寓話集』','1128','0228'],['haym','田中岑 色の軌跡','0313','0613'],
+['yoko','第9回横浜トリエンナーレ クジラのねむる場所、竜宮からのたより','0423','20270912','',1],
+['pola','セザンヌ・レジェンド','20260617','0407'],['pola','リフレクション アートは世界を映しだす','0427','20271125'],
+['chok','髙橋匡太 atmos','1128','0111'],
+['yksk','特集：丸山純子 呼吸する庭','0905','0117'],['yksk','谷内六郎展 月のひかり、星のきらめき','0905','0117'],['yksk','谷内六郎展 雨の日の夢','0123','0509'],['yksk','ジブリパーク展','0211','0514'],
+['kbun','生誕100年 辻邦生展 Part1','1212','0131'],['kbun','生誕100年 辻邦生展 Part2','0206','0322'],
+['kiyo','冬景色 押絵羽子板とともに','1204','0111'],['kiyo','画家・清方誕生！ 師・年方のもとで','0120','0228'],['kiyo','華やぐ木版画の世界','0306','0411'],
+['ukiy','美人画の変遷','0105','0207'],['kasu','丸山雅秋・湯川雅紀','1205','0228'],
+['hosh','山口蓬春と春子 大正15年から始まる二人の物語','1121','0124'],['hosh','吉祥の蓬春コレクション（仮）','0130','0328'],
+['fuji','Artists in FAS 2026','0109','0314'],['sogo','武豊 デビュー40年','1218','0131'],['sogo','再興第111回 院展','0210','0307'],
+['kbnk','湛睿 国宝を繋いだ称名寺長老','1120','0117'],['kbnk','禅籍の精華 両足院の学問','0122','0322'],['kenp','昭和100年 神奈川けんぱく60年のあゆみ','0123','0322'],
+['okad','幕末・明治の画家たち','1213','0606'],['glas','描かれたヴェネチアン・グラス','20260718','0111'],['glas','全国ガラス教育機関合同作品展','0123','0221'],
+['naru','関口雄揮展 箱根百景','1112','0317'],['naru','山本丘人セレクション展','1112','0317'],['naru','収蔵名作展 日本画の煌めき','1112','0317'],
+['yuga','響きあう地平 安藤榮作×中津川浩章','1216','0118'],['yuga','光と影のきらめき／湯河原旬彩','0123','0329'],
 ['isct','生命は世界をつくり、世界は生命をつくる','0115','0115','',0,{c:'19:00〜20:50',p:'科学大 大岡山 西9号館',m:'東京科学大学 大岡山キャンパス 西9号館 目黒区大岡山2-12-1',e:'要申込（1/14正午まで）・先着300名',u:'https://www.isct.ac.jp/ja/news/mdrp00sxf3zf',w:'畠山哲央、パウラ・プロンジンスキー'}],
 ['isct','加速器シンポジウム 新しいビームの産業・社会利用','0122','0122','',0,{c:'13:30〜',p:'科学大 蔵前会館',m:'東京科学大学 蔵前会館 目黒区大岡山2-12-1',e:'文化財分析の話題あり・申込は公式で確認',u:'https://indico.pasj.jp/event/2/'}],
 ['utok','展覧会カタログ展の反響 美術館と社会を繋ぐ大学','0130','0130','',0,{c:'13:00〜14:00',p:'オンライン',e:'申込は公式で確認',u:'https://www.lect.art.c.u-tokyo.ac.jp/lecture9/',w:'今橋映子'}],
@@ -255,8 +305,8 @@ const M=[
 ['eise','細川家四代展','0116','0411'],['post','Xmas＆未年 年賀状展','1205','0117'],
 ['toka','OPEN SITE 11','1121','0207'],['taro','田島美加 展','1205','0123'],['tomk','シュ・ニン 千年先の人たちへ','1219','0130'],['tomr','落合多武 クレプスキュラー','0116','0220'],['otaf','Guo-Liang Tan Time Is The Weather','0116','0220'],['scai','ボスコ・ソディ 緑青','0128','0424'],
 ['node','ヨシロットン展 彼方との交信','1030','0111'],['city','星の王子さま 大切なものを探しに空の旅へ','1113','0214'],['cmt','高橋和希原画展 YU-GI-OH! ART WORKS','1212','0221'],['cube','mofgmona no zakka 沖縄の器','1217','1229'],['cube','数学美術館 SPIRA SUURA 個展','0103','0111'],['cube','現代美術作家小品展 New Year Collection 2027','0115','0117'],['cube','UN MAKE WAR','0121','0131'],['bgal','住吉明子 花束とスターライト','1226','0111'],['bgal','微熱と、静寂。7人のリアリズム','0116','0131'],['muji','『small MUJI』展 日用品のたのしみ方','0118','0509']];
-const T=['','美術館','博物館','民藝館','ギャラリー','講義'];
-const dt=m=>(+m.slice(0,2)>=8?'2026-':'2027-')+m.slice(0,2)+'-'+m.slice(2);
+const T=['','美術館','博物館','民藝館','ギャラリー','講義','神奈川'];
+const dt=m=>m.length===8?m.slice(0,4)+'-'+m.slice(4,6)+'-'+m.slice(6):(+m.slice(0,2)>=8?'2026-':'2027-')+m.slice(0,2)+'-'+m.slice(2);
 const S=[...R,...M].map((e,i)=>({h:e[0],t:e[1],a:dt(e[2]),z:dt(e[3]),s:e[4]||'',k:e[5]||0,l:e[6]||null,r:i<R.length?i:-1,f:e[0]+'|'+e[1]}));
 const $=i=>document.getElementById(i),KEY='museums1';
 let st={v:'pick',day:'',can:false,cal:false,fav:[],use:{},pend:{},synced:false};
@@ -273,6 +323,7 @@ const inR=(d,c)=>{const[a,z]=c.split('-');return d>=dt(a)&&d<=dt(z||a)};
 const open=(k,d)=>{const h=H[k];if((h.c||[]).some(c=>inR(d,c)))return 0;if((h.o||[]).some(c=>dt(c)===d))return 1;
  const w=h.w,hr=h.hr||'';
  if(hr==='x'){if(HOL.has(d)||w.includes(wd(d)))return 0}
+ else if(hr==='o'){if(w.includes(wd(d))&&!HOL.has(d))return 0}
  else if(hr==='-'){if(w.includes(wd(d)))return 0}
  else if(w.includes(wd(d))){if(!HOL.has(d))return 0}
  else{let p=add(d,-1);while(HOL.has(p)&&!w.includes(wd(p)))p=add(p,-1);if(w.includes(wd(p))&&HOL.has(p)&&!off(d))return 0}
@@ -281,10 +332,10 @@ const live=x=>x.z>today()||x.z===today()&&(!x.l||(x.l.c.slice(6)||'18:00')>jst()
 const ok=x=>live(x)&&(!st.can||soon(x));
 const on=(x,d)=>d>=x.a&&d<=x.z&&open(x.h,d)>0;
 const WD='日月火水木金土',rest=h=>{const a=h.w.map(i=>WD[i]).join('・');
- return h.nr?'未確認':h.k&&!h.w.length?'公式サイトで確認':!a?'会期中無休':h.hr==='x'?a+'曜、祝日':h.hr==='-'?a+'曜':a+'曜（祝日は開館、翌平日休み）'};
+ return h.rl?h.rl:h.nr?'未確認':h.hr==='o'?a+'曜（祝日は開館）':h.k&&!h.w.length?'公式サイトで確認':!a?'会期中無休':h.hr==='x'?a+'曜、祝日':h.hr==='-'?a+'曜':a+'曜（祝日は開館、翌平日休み）'};
 const cl=h=>(h.c||[]).filter(c=>dt(c.split('-').pop())>=today()).map(c=>c.split('-').map(q=>md(dt(q))).join('〜')).join('、');
 const star=x=>`<button class="st" data-f="${x.f}" aria-pressed="${st.fav.includes(x.f)}" aria-label="${x.t}に星をつける"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg></button>`;
-const way=(k,t)=>`<a class="way" data-h="${k}" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(H[k].m+' 東京都')}&travelmode=transit" target="_blank" rel="noopener" aria-label="${H[k].n}までの経路をGoogleマップで開く">${t||H[k].n}</a>`;
+const way=(k,t)=>`<a class="way" data-h="${k}" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(H[k].m+(H[k].t===6?' 神奈川県':' 東京都'))}&travelmode=transit" target="_blank" rel="noopener" aria-label="${H[k].n}までの経路をGoogleマップで開く">${t||H[k].n}</a>`;
 const site=k=>`<a class="way" data-h="${k}" href="${H[k].u}" target="_blank" rel="noopener" aria-label="${H[k].n}のサイトを開く">${H[k].n}</a>`;
 const ttl=x=>`<a class="tk" data-h="${x.h}" href="${x.l?.u||H[x.h].u}" target="_blank" rel="noopener" aria-label="${x.t}、公式サイトを開く">${x.t}</a>`;
 // 講義の会場（経路つき。オンラインだけの回は文字のみ）
@@ -315,8 +366,8 @@ pick(){const L=S.filter(x=>x.r>=0&&ok(x));return L.length?L.map(x=>x.l?`<details
 day(){const t=today();if(!st.day||st.day<t)st.day=t;const D=[];for(let i=0;i<60;i++)D.push(add(t,i));if(!D.includes(st.day))D.push(st.day);
  const L=S.filter(x=>ok(x)&&on(x,st.day)).sort((a,b)=>(a.r<0?999:a.r)-(b.r<0?999:b.r)||a.z.localeCompare(b.z));
  const bar=st.cal?cal():`<div class="dayrow"><div class="days">${D.map(d=>`<button data-d="${d}" aria-pressed="${d===st.day}" class="${off(d)?'h':''}"><b>${md(d)}</b>${d===t?'今日':WD[wd(d)]}</button>`).join('')}</div><button class="cb" data-cal="1" aria-label="カレンダーで選ぶ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8V6.5M16 2.8V6.5"/></svg></button></div>`;
- return bar+(L.length?[5,1,2,3,4].map(i=>{const A=L.filter(x=>H[x.h].t===i);if(i===5)A.sort((a,b)=>a.l.c.localeCompare(b.l.c));return A.length?grp('d'+i,T[i],(i===5?'講義数':'展示数')+A.length,A.filter(x=>x.s).slice(0,2).map(x=>x.s).join('、'),A.map(x=>row(x,1,st.day)).join('')):''}).join(''):none('この日に開いている展覧会は見つかりませんでした。'))},
-house(){return[1,2,3,4,5].map(i=>{const K=Object.keys(H).filter(k=>H[k].t===i&&S.some(x=>x.h===k&&ok(x))).sort((a,b)=>used(b)-used(a)||best(a)-best(b));
+ return bar+(L.length?[5,1,2,3,4,6].map(i=>{const A=L.filter(x=>H[x.h].t===i);if(i===5)A.sort((a,b)=>a.l.c.localeCompare(b.l.c));return A.length?grp('d'+i,T[i],(i===5?'講義数':'展示数')+A.length,A.filter(x=>x.s).slice(0,2).map(x=>x.s).join('、'),A.map(x=>row(x,1,st.day)).join('')):''}).join(''):none('この日に開いている展覧会は見つかりませんでした。'))},
+house(){return[1,2,3,4,6,5].map(i=>{const K=Object.keys(H).filter(k=>H[k].t===i&&S.some(x=>x.h===k&&ok(x))).sort((a,b)=>used(b)-used(a)||best(a)-best(b));
  return K.length?`<h3 class="gh">${T[i]}</h3>`+K.map(k=>{const L=S.filter(x=>x.h===k&&ok(x)).sort((a,b)=>a.a.localeCompare(b.a)),N=L.filter(x=>x.a<=today()),F=L.filter(x=>x.a>today());
   return`<details class="pg" data-hr="h${k}"${oh['h'+k]?' open':''}><summary data-h="${k}"><h2>${site(k)}</h2></summary><div class="in2">${i===5?'':`<p class="dl">${way(k,'経路を調べる')}</p>${facts(k)}`}${N.length?`<h3>会期中</h3>${N.map(x=>row(x)).join('')}`:''}${F.length?`<h3>予定</h3>${F.map(x=>row(x)).join('')}`:''}</div></details>`}).join(''):''}).join('')||none('条件に合う館はありません。')},
 fav(){const L=S.filter(x=>st.fav.includes(x.f)&&ok(x)).sort((a,b)=>a.z.localeCompare(b.z)),t=today(),N=L.filter(x=>x.a<=t),F=L.filter(x=>x.a>t).sort((a,b)=>a.a.localeCompare(b.a));
@@ -353,4 +404,4 @@ const tick=()=>{if(dy!==today()){dy=today();if(st.day<dy)st.day=dy;draw()}};
 setInterval(tick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 sync();
 }
-</script><script>{const v='7739c11a76';let at=0;const up=async()=>{if(document.hidden||Date.now()-at<6e4)return;at=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return;const n=(await r.text()).match(/const v='(\w{10})'/)?.[1];if(n&&n!==v&&sessionStorage.musup!==n){sessionStorage.musup=n;location.reload()}}catch(e){}};up();document.addEventListener('visibilitychange',up)}</script></body></html>
+</script><script>{const v='5dce735073';let at=0;const up=async()=>{if(document.hidden||Date.now()-at<6e4)return;at=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return;const n=(await r.text()).match(/const v='(\w{10})'/)?.[1];if(n&&n!==v&&sessionStorage.musup!==n){sessionStorage.musup=n;location.reload()}}catch(e){}};up();document.addEventListener('visibilitychange',up)}</script></body></html>
