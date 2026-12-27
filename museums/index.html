@@ -147,8 +147,8 @@ hanz:{n:'半蔵門ミュージアム',t:2,w:[1,2],u:'https://www.hanzomonmuseum.
 ming:{n:'日本民藝館',t:3,w:[1],c:['1218-0105'],hh:'10:00〜17:00（入館は16:30まで）',u:'https://mingeikan.or.jp/',m:'日本民藝館 目黒区駒場4-3-33'},
 hika:{n:'ヒカリエホール',t:4,w:[],c:['0101'],hh:'平日11:00〜20:00、土日祝10:00〜19:00（12/29〜1/3は土日祝と同じ、12/31は18:00まで）',u:'https://www.hikarie.jp/event/',m:'渋谷ヒカリエ 渋谷区渋谷2-21-1',z:'『おしゃれするのは誰のため？展』は入場無料。集英社ID（無料）の登録が必要'},
 d47m:{n:'d47 MUSEUM（ヒカリエ8F）',t:4,w:[],c:['0101-0102'],hh:'12:00〜20:00（入館は19:30まで、12/31は18:00まで）',u:'https://www.hikarie8.com/',m:'渋谷ヒカリエ 渋谷区渋谷2-21-1'},
-cube:{n:'8/CUBE（ヒカリエ8F）',t:4,w:[],q:1,u:'https://www.hikarie8.com/',m:'渋谷ヒカリエ 渋谷区渋谷2-21-1'},
-bgal:{n:'Bunkamura Gallery 8/（ヒカリエ8F）',t:4,w:[],q:1,u:'https://www.bunkamura.co.jp/gallery8/',m:'渋谷ヒカリエ 渋谷区渋谷2-21-1'},
+cube:{n:'8/CUBE（ヒカリエ8F）',t:4,w:[],q:1,nr:1,u:'https://www.hikarie8.com/',m:'渋谷ヒカリエ 渋谷区渋谷2-21-1'},
+bgal:{n:'Bunkamura Gallery 8/（ヒカリエ8F）',t:4,w:[],q:1,nr:1,u:'https://www.bunkamura.co.jp/gallery8/',m:'渋谷ヒカリエ 渋谷区渋谷2-21-1'},
 ggg:{n:'ギンザ・グラフィック・ギャラリー',t:4,w:[0],hr:'x',c:['1226-0105'],hh:'11:00〜19:00',u:'https://www.dnpfcp.jp/gallery/ggg/',m:'ギンザ・グラフィック・ギャラリー 中央区銀座7-7-2'},
 parc:{n:'PARCO MUSEUM TOKYO',t:4,w:[],q:1,u:'https://art.parco.jp/',m:'PARCO MUSEUM TOKYO 渋谷区宇田川町15-1 渋谷PARCO'},
 gall:{n:'Space Galleria 池袋',t:4,w:[],u:'https://www.animate.co.jp/shop/ikebukuro/',m:'アニメイト池袋本店 豊島区東池袋1-20-7'},
@@ -259,7 +259,7 @@ const live=x=>x.z>=today(),soon=x=>gap(today(),x.z)<=14&&x.a<=add(today(),14);
 const ok=x=>live(x)&&(!st.can||soon(x));
 const on=(x,d)=>d>=x.a&&d<=x.z&&open(x.h,d)>0;
 const WD='日月火水木金土',rest=h=>{const a=h.w.map(i=>WD[i]).join('・');
- return h.k&&!h.w.length?'公式サイトで確認':!a?'会期中無休':h.hr==='x'?a+'曜、祝日':h.hr==='-'?a+'曜':a+'曜（祝日は開館、翌平日休み）'};
+ return h.nr?'未確認':h.k&&!h.w.length?'公式サイトで確認':!a?'会期中無休':h.hr==='x'?a+'曜、祝日':h.hr==='-'?a+'曜':a+'曜（祝日は開館、翌平日休み）'};
 const cl=h=>(h.c||[]).filter(c=>dt(c.split('-').pop())>=today()).map(c=>c.split('-').map(q=>md(dt(q))).join('〜')).join('、');
 const star=x=>`<button class="st" data-f="${x.f}" aria-pressed="${st.fav.includes(x.f)}" aria-label="${x.t}に星をつける"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg></button>`;
 const way=(k,t)=>`<a class="way" data-h="${k}" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(H[k].m+' 東京都')}&travelmode=transit" target="_blank" rel="noopener" aria-label="${H[k].n}までの経路をGoogleマップで開く">${t||H[k].n}</a>`;
