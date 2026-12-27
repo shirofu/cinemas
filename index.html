@@ -57,9 +57,20 @@ main{padding-top:4px;padding-bottom:32px}
 .pg[open]>summary::after{transform:rotate(225deg);margin-top:-2px}
 .days,.tm,h3,.now,.pl span,.at{font-family:-apple-system,system-ui,"Hiragino Sans",sans-serif;font-variant-numeric:tabular-nums}
 #out:has(.pg[open]) .pg:not([open]){opacity:.5}
-.sh.hi{background:#ddd6c414;border-radius:6px;margin-inline:-8px;padding-inline:8px}.hr mark{background:#ddd6c41c;color:#cfc9ba;border-radius:4px;padding:2px 6px}
+.sh.hi{background:#ddd6c414;border-radius:6px;margin-inline:-8px;padding-inline:8px}
 .pk h2{font-size:14px;letter-spacing:.05em}.pk .at{font-size:13px;letter-spacing:.03em;margin-top:2px}
-.flat{padding:9px 0}.hr>summary{display:flex;align-items:baseline;gap:10px;padding-block:11px}.tabs button,.hr>summary,.hr h2{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif}.hr h2{font-size:14px;min-width:48px;white-space:nowrap}.hr>summary span{color:var(--sub);font-size:13px}.hr em{flex:1;font-style:normal;font-size:11px;color:var(--sub);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hr>summary span{flex:none}.hr .in2{padding-bottom:6px}.dr{font-size:12px}
+.flat{padding:9px 0}.tabs button,.g h2{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif}
+.dr{font-size:12px;display:inline-block}
+.g{display:grid;grid-template-columns:44px minmax(0,1fr);border-bottom:1px solid var(--line);padding:7px 0 3px;scroll-margin-top:calc(var(--st,0px) + 56px)}
+.g>h2{font-size:14px;line-height:36px;color:var(--sub);white-space:nowrap}.g .sh{grid-template-columns:48px minmax(0,1fr) 44px}
+.g:not(.op) .sh.hi{background:none;margin:0;padding-inline:0}
+.rest{display:flex;align-items:center;gap:8px;width:100%;height:38px;padding:0;border:0;background:none;color:var(--sub);font:13px/1 -apple-system,system-ui,"Hiragino Sans",sans-serif;text-align:left;cursor:pointer}
+.rest::after{content:"";width:6px;height:6px;border:solid var(--sub);border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}.op .rest::after{transform:translateY(2px) rotate(225deg)}
+.sh{position:relative;touch-action:pan-y;transition:transform .18s ease-out}.sh a{-webkit-user-drag:none}.sh.drag{transition:none;user-select:none;-webkit-user-select:none}
+.sw::after{content:"除外";position:absolute;inset:0 -100vw 0 calc(100% + 8px);display:flex;align-items:center;padding-left:18px;border-radius:8px 0 0 8px;background:#3a3a3d;color:var(--ink);font-size:14px;font-weight:600}.sw.go::after{background:#b55437;color:#fff4e4}
+.ts{position:fixed;z-index:9;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);max-width:460px;margin:auto;display:flex;align-items:center;gap:8px;padding:2px 4px 2px 16px;border-radius:12px;background:#323235;box-shadow:0 4px 18px #000a;font-size:14px}.ts span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ts button,.xl button{flex:none;min-height:44px;padding:0 12px;border:0;background:none;color:#e58a6b;font-weight:600;font-size:14px;cursor:pointer}
+.xl{margin-top:14px}.xl div{display:flex;align-items:center;font-size:14px;border-bottom:1px solid var(--line)}.xl div span{flex:1}
 .in2{padding-bottom:8px}
 h2{font-size:15px;line-height:1.3;font-weight:700}h3{font-size:14px;margin-top:6px;line-height:1.4}
 .at{color:var(--sub);font-size:14px;line-height:1.35}
@@ -78,10 +89,12 @@ h2{font-size:15px;line-height:1.3;font-weight:700}h3{font-size:14px;margin-top:6
 footer{padding:8px 0 40px;font-size:14px;color:var(--sub)}footer summary{min-height:44px;display:flex;align-items:center;cursor:pointer}footer ul{padding-left:1.2em;margin:0}
 </style>
 <div id="out"></div></main>
+<div class="ts" id="ts" role="status" hidden></div>
 <footer><div class="in"><details><summary>掲載範囲と注意</summary><ul>
 <li>「休日と夜の回だけ」は、土日祝、12/28〜1/3、平日17:00以降の回に絞ります。</li>
 <li>「映画館」は、このアプリでよく使う館から順に並びます。館を開いた回数、経路とチケットを押した回数、星の数を合わせて数えます。</li>
 <li>作品名をタップすると、チケットの購入ページが開きます。「映画館」の館名は公式サイトへのリンクです。詳細は、館名の右側を押すと開きます。「窓口」とある回はネット販売がなく、当日に劇場で買います。</li>
+<li>作品を左にスワイプすると、その作品のすべての回を「おすすめ」「日付」「映画館」から外します。戻すときは、星のタブの下にある「除外した作品」から。</li>
 <li>「日付」の今日の欄は、いまの時刻に合わせて1分ごとに更新し、始まった回を消します。</li>
 <li>2026年12月24〜25日に確認した情報です。変更や満席があるので、出かける前に各館のサイトで確かめてください。</li>
 <li>シネマヴェーラ渋谷は12/31まで、目黒シネマは12/30まで、神保町シアターは1/15までの時刻を載せています。それ以降は未取得です。</li>
@@ -345,7 +358,7 @@ S.sort((x,y)=>(x.d+x.c).localeCompare(y.d+y.c));
 for(const x of S){x.r=P.findIndex(p=>p.h===x.h&&p.m&&p.m.test(x.t));x.f=x.h+'|'+x.t}
 
 const $=i=>document.getElementById(i),KEY='meigaza1';
-let st={v:'pick',day:'',can:false,ny:true,fav:[],use:{},pend:{},synced:false};
+let st={v:'pick',day:'',can:false,ny:true,fav:[],ex:[],use:{},pend:{},synced:false};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const jst=()=>new Date(Date.now()+324e5).toISOString();
@@ -354,6 +367,7 @@ const hol=d=>[0,6].includes(wd(d))||d==='2027-01-11'||(d>='2026-12-28'&&d<='2027
 const lab=d=>`${+d.slice(5,7)}/${+d.slice(8)}（${'日月火水木金土'[wd(d)]}）`;
 const fut=x=>{const n=jst();return x.d+'T'+x.c>n.slice(0,16)};
 const ok=x=>fut(x)&&(!st.can||hol(x.d)||x.c>='17:00');
+const vis=x=>ok(x)&&!st.ex.includes(x.t); // 除外は作品名単位
 const star=x=>`<button class="st" data-f="${x.f}" aria-pressed="${st.fav.includes(x.f)}" aria-label="${x.t}に星をつける"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg></button>`;
 const today=()=>jst().slice(0,10);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -383,7 +397,7 @@ const info=x=>{if(st.v!=='pick'||x.r<0||P[x.r].k)return x.x;
  const[d,...o]=x.x.split(' '),n=d.split(/[・＝]/).pop(),kj=/^[一-龠]/.test(d);
  return d&&!/^\d/.test(d)&&!/[一-龠]・/.test(d)&&P[x.r].t.includes(kj?d.slice(0,2):n)?o.join(' '):x.x};
 const sub=(x,h)=>{const i=info(x),a=[h?way(x.h):'',i&&h?`<span class="dr">${i}</span>`:i].filter(Boolean).join('　');return a?`<small>${a}</small>`:''};
-const row=(x,h)=>`<div class="sh${st.v==='day'&&x.r>=0&&P[x.r].s?' hi':''}"><div class="tm"><time>${x.c}</time>${left(x)}</div><div><b>${ttl(x)}</b>${sub(x,h)}${chg(x)}</div>${star(x)}</div>`;
+const row=(x,h)=>`<div data-t="${esc(x.t)}" class="sh${st.v==='day'&&x.r>=0&&P[x.r].s?' hi':''}"><div class="tm"><time>${x.c}</time>${left(x)}</div><div><b>${ttl(x)}</b>${sub(x,h)}${chg(x)}</div>${star(x)}</div>`;
 const by=(L,h)=>{let d='';return L.map(x=>(x.d!==d?`<h3>${lab(d=x.d)}</h3>`:'')+row(x,h)).join('')};
 const cut=(L,n)=>L.length<=n+2?by(L):by(L.slice(0,n))+`<details class="more"><summary>残り${L.length-n}回を表示</summary>${by(L.slice(n))}</details>`;
 const none=t=>`<p class="none">${t}</p>`;
@@ -402,10 +416,11 @@ const plan=(k,h)=>{const R=P.flatMap((p,r)=>{if(p.h!==k||p.d)return[];const D=S.
  return R.length?`<h3>予定</h3><ul class="pl">${R.map(q=>`<li><span>${q[0]}</span><div>${q[1].split('／').map(t=>`<div>${t}</div>`).join('')}</div></li>`).join('')}</ul>`:h.z?`<p class="at">${h.z}</p>`:''};
 // 1時間ごとに折りたたむ。最初はすべて閉じておく
 const oh={};
-// 短い名前sがある特集（おすすめ上位）だけ、順位の高い順に見出しへ出す
-const top=A=>[...new Set(A.map(x=>x.r).filter(i=>i>=0&&P[i].s))].sort((a,b)=>a-b).map(i=>P[i].s).join('、');
+// 注目（短い名前sがある特集）は最初から出し、残りは「ほかN本」に畳む。開くと時刻順に全部並ぶ
+const hot=x=>x.r>=0&&!!P[x.r].s;
 const hours=L=>{const G={};for(const x of L)(G['h'+x.c.slice(0,2)]??=[]).push(x);
- return Object.entries(G).map(([k,A])=>{const id=st.day+k;return`<details class="pg hr" data-hr="${id}"${oh[id]?' open':''}><summary><h2>${+k.slice(1)}時</h2><span>上映数${A.length}${A.some(x=>chg(x))?'　変更あり':''}</span>${top(A)?`<em><mark>${top(A)}</mark></em>`:''}</summary><div class="in2">${A.map(x=>row(x,1)).join('')}</div></details>`}).join('')};
+ return Object.entries(G).map(([k,A])=>{const id=st.day+k,T=A.filter(hot),R=A.filter(x=>!hot(x)),o=oh[id]&&R.length;
+ return`<div class="g${o?' op':''}"><h2>${+k.slice(1)}時</h2><div>${(o?A:T).map(x=>row(x,1)).join('')}${R.length?`<button class="rest" data-o="${id}" aria-expanded="${!!o}">${o?'閉じる':(T.length?'ほか':'')+R.length+'本'+(R.some(x=>chg(x))?'　変更あり':'')}</button>`:''}</div></div>`}).join('')};
 // カレンダー表示。cm は表示中の月（YYYY-MM）
 let cm='';
 const cal=D=>{const M=[...new Set(D.map(d=>d.slice(0,7)))];if(!M.includes(cm))cm=st.day.slice(0,7);
@@ -416,19 +431,36 @@ const cal=D=>{const M=[...new Set(D.map(d=>d.slice(0,7)))];if(!M.includes(cm))cm
   g+=`<button data-d="${d}"${i===i0?` style="grid-column:${wd(d)+1}"`:''} class="${d===today()?'now1 ':''}${F.has(d)?'fv':''}" aria-pressed="${d===st.day}" aria-label="${lab(d)}${F.has(d)?' 星をつけた作品あり':''}"${D.includes(d)?'':' disabled'}>${i}</button>`}
  return`<div class="cal"><div class="ch1"><button class="mv" data-m="${M[k-1]||''}" aria-label="前の月"${k?'':' disabled'}>‹</button><b>${y}年${m}月</b><button class="mv" data-m="${M[k+1]||''}" aria-label="次の月"${k<M.length-1?'':' disabled'}>›</button><button class="cb" data-cal="" aria-label="横並びに戻す"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="5.5" height="10" rx="1.5"/><rect x="9.25" y="7" width="5.5" height="10" rx="1.5"/><rect x="16" y="7" width="5.5" height="10" rx="1.5"/></svg></button></div><div class="cg">${g}</div></div>`};
 const V={
-pick(){return P.map((p,r)=>{const all=S.filter(x=>x.r===r&&fut(x)),L=all.filter(ok);
+pick(){return P.map((p,r)=>{const all=S.filter(x=>x.r===r&&fut(x)&&!st.ex.includes(x.t)),L=all.filter(ok);
  if(p.d?ky(dt(p.d))<jst().slice(0,10):!all.length)return'';
  if(p.d)return`<div class="pg pk flat"><h2>${p.t}</h2><p class="at">${way(p.h)}　${p.e}</p></div>`;
  return`<details class="pg pk"><summary><h2>${p.t}</h2><p class="at">${way(p.h)}　${L.length?lab(L[0].d)+' '+L[0].c:'条件に合う回なし'}</p></summary><div class="in2">${L.length?cut(L,4):''}</div></details>`}).join('')},
 day(){const D=[...new Set(S.filter(ok).map(x=>x.d))];if(!D.length)return none('上映予定がありません。');if(!D.includes(st.day))st.day=D[0];
- const L=S.filter(x=>x.d===st.day&&ok(x));
- return(st.cal?cal(D):`<div class="dayrow"><div class="days">${D.map(d=>`<button data-d="${d}" aria-pressed="${d===st.day}" class="${hol(d)?'h':''}"><b>${+d.slice(5,7)}/${+d.slice(8)}</b>${d===today()?'今日':'日月火水木金土'[wd(d)]}</button>`).join('')}</div><button class="cb" data-cal="1" aria-label="カレンダーで選ぶ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8V6.5M16 2.8V6.5"/></svg></button></div>`)+bar(L)+hours(L)},
-house(){return order().map(([k,h])=>{const L=S.filter(x=>x.h===k&&ok(x));return`<details class="pg"><summary data-h="${k}"><h2>${site(k)}</h2></summary><div class="in2"><p class="dl">${way(k,'経路を調べる')}</p>${L.length?`<h3>上映時刻</h3>${cut(L,4)}`:''}${plan(k,h)}</div></details>`}).join('')},
-fav(){const L=S.filter(x=>st.fav.includes(x.f)&&ok(x));return L.length?by(L,1):none(st.fav.length?'星をつけた作品に、これからの回はありません。':'作品の右にある星を押すと、ここに上映日時がまとまります。')}};
+ const L=S.filter(x=>x.d===st.day&&vis(x));
+ return(st.cal?cal(D):`<div class="dayrow"><div class="days">${D.map(d=>`<button data-d="${d}" aria-pressed="${d===st.day}" class="${hol(d)?'h':''}"><b>${+d.slice(5,7)}/${+d.slice(8)}</b>${d===today()?'今日':'日月火水木金土'[wd(d)]}</button>`).join('')}</div><button class="cb" data-cal="1" aria-label="カレンダーで選ぶ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8V6.5M16 2.8V6.5"/></svg></button></div>`)+bar(L)+(L.length?hours(L):none('この日の作品はすべて除外しています。'))},
+house(){return order().map(([k,h])=>{const L=S.filter(x=>x.h===k&&vis(x));return`<details class="pg"><summary data-h="${k}"><h2>${site(k)}</h2></summary><div class="in2"><p class="dl">${way(k,'経路を調べる')}</p>${L.length?`<h3>上映時刻</h3>${cut(L,4)}`:''}${plan(k,h)}</div></details>`}).join('')},
+fav(){const L=S.filter(x=>st.fav.includes(x.f)&&ok(x)),X=st.ex.filter(t=>S.some(x=>x.t===t&&fut(x)));return(L.length?by(L,1):none(st.fav.length?'星をつけた作品に、これからの回はありません。':'作品の右にある星を押すと、ここに上映日時がまとまります。'))+(X.length?`<details class="more xl"><summary>除外した作品 ${X.length}</summary>${X.map(t=>`<div><span>${esc(t)}</span><button data-b="${esc(t)}">戻す</button></div>`).join('')}</details>`:'')}};
 const draw=()=>{for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.v===st.v);
  $('can').checked=st.can;
  const sc=document.querySelector('.days')?.scrollLeft;$('out').innerHTML=V[st.v]();const n=document.querySelector('.days');if(n){if(sc!=null)n.scrollLeft=sc;else{const a=n.querySelector('[aria-pressed=true]');if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-2}}save()};
-$('out').addEventListener('toggle',e=>{const k=e.target.dataset?.hr;if(k)oh[k]=e.target.open},true);
+// 開いている欄を保ったまま描き直す
+const dk=d=>(d.closest('.pg')?.querySelector('h2')?.textContent||'')+(d.matches('.more')?'+':'');
+const redraw=()=>{const o=[...document.querySelectorAll('#out details[open]')].map(dk);draw();for(const d of document.querySelectorAll('#out details'))if(o.includes(dk(d)))d.open=true};
+let tm=0;const back=t=>{st.ex=st.ex.filter(z=>z!==t);$('ts').hidden=true;redraw()};
+const drop=t=>{if(!st.ex.includes(t))st.ex.push(t);redraw();$('ts').innerHTML=`<span>除外：${esc(t)}</span><button data-b="${esc(t)}">元に戻す</button>`;$('ts').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('ts').hidden=true,6000)};
+$('ts').onclick=e=>{const b=e.target.closest('[data-b]');if(b)back(b.dataset.b)};
+// 左スワイプで除外（星の一覧では使わない）
+let sw=null,ate=0;const ou=$('out');
+ou.addEventListener('pointerdown',e=>{const r=e.target.closest('.sh');sw=r&&st.v!=='fav'&&e.isPrimary&&!e.button?{r,x:e.clientX,y:e.clientY,id:e.pointerId,on:false,dx:0}:null});
+ou.addEventListener('pointermove',e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
+ if(!sw.on){if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)||dx>10){sw=null;return}if(dx>-10)return;sw.on=true;try{ou.setPointerCapture(e.pointerId)}catch(_){}sw.r.classList.add('drag','sw')}
+ sw.dx=Math.min(0,dx+10);sw.r.style.transform=`translateX(${sw.dx}px)`;sw.r.classList.toggle('go',sw.dx<-84)});
+const end=e=>{if(!sw||e.pointerId!==sw.id)return;const{r,on,dx}=sw;sw=null;if(!on)return;ate=Date.now();r.classList.remove('drag');
+ if(e.type==='pointerup'&&dx<-84){r.style.transform='translateX(-110%)';setTimeout(()=>drop(r.dataset.t),170)}
+ else{r.style.transform='';setTimeout(()=>r.classList.remove('sw','go'),180)}};
+ou.addEventListener('pointerup',end);ou.addEventListener('pointercancel',end);
+ou.addEventListener('click',e=>{if(Date.now()-ate<350){e.preventDefault();e.stopPropagation()}},true);
+ou.addEventListener('dragstart',e=>{if(e.target.closest('.sh'))e.preventDefault()});
 $('tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b){st.v=b.dataset.v;draw();const y=document.querySelector('main').offsetTop-document.querySelector('nav').offsetHeight-(parseFloat(getComputedStyle(document.body).paddingTop)||0);if(scrollY>y)scrollTo(0,y)}};
 $('can').onchange=e=>{st.can=e.target.checked;draw()};
 // 星はブラウザの控えに加えて、本人だけが読める保存先にも置く
@@ -460,13 +492,16 @@ ${T.map((x,i)=>`${i}. ${H[x.h].n} ${x.c} ${x.t}`).join('\n')}`,{webSearch:true,c
 $('out').onclick=e=>{const hh=e.target.closest('[data-h]');if(hh&&!(hh.tagName==='SUMMARY'&&hh.parentNode.open)){const k=hh.dataset.h;st.use[k]=(st.use[k]||0)+1;save()}
  if(e.target.closest('#chk'))return check();const d=e.target.closest('[data-d]'),f=e.target.closest('[data-f]');
  if(d){st.day=d.dataset.d;draw()}
+ const o=e.target.closest('[data-o]'),bk=e.target.closest('[data-b]');
+ if(o){const k=o.dataset.o;oh[k]=!oh[k];draw();const n=document.querySelector(`[data-o="${k}"]`);n?.focus({preventScroll:true});if(!oh[k]&&n?.closest('.g').getBoundingClientRect().top<60)n.closest('.g').scrollIntoView()}
+ if(bk)return back(bk.dataset.b);
  const ca=e.target.closest('[data-cal]'),mv=e.target.closest('[data-m]');
  if(ca){st.cal=!!ca.dataset.cal;cm=st.day.slice(0,7);draw()}
  if(mv){cm=mv.dataset.m;draw()}
  if(f){const k=f.dataset.f,on=!st.fav.includes(k);st.fav=on?[...st.fav,k]:st.fav.filter(z=>z!==k);st.pend[k]=on;save();flush();if(st.v==='fav'||(st.v==='day'&&st.cal))draw();else for(const b of document.querySelectorAll('.st'))if(b.dataset.f===k)b.setAttribute('aria-pressed',on)}};
 st.day=today();draw();
 let mn=jst().slice(0,16),dy=today();
-const tick=()=>{const m=jst().slice(0,16);if(m===mn)return;mn=m;if(dy!==today()){if(st.day===dy)st.day=today();dy=today();res=''}
+const tick=()=>{const m=jst().slice(0,16);if(m===mn||sw?.on)return;mn=m;if(dy!==today()){if(st.day===dy)st.day=today();dy=today();res=''}
  if(st.v==='day'||!document.querySelector('#out details[open]'))draw()};
 setInterval(tick,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 sync();
