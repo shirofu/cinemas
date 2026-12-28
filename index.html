@@ -90,7 +90,7 @@ h2{font-size:15px;line-height:1.3;font-weight:700}h3{font-size:14px;margin-top:6
 .more>summary{min-height:36px;display:flex;align-items:center;color:var(--acc);font-size:15px;cursor:pointer}
 .now{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;font-size:14px;color:var(--sub);min-height:44px}
 .now button{min-height:44px;border:1px solid var(--line);border-radius:6px;background:none;padding:0 14px;color:var(--ink);cursor:pointer}.now button:disabled{color:var(--sub)}
-.sh small.ch{color:var(--acc);font-weight:700}.tm{line-height:1.35}.tm .soon{display:block;color:var(--sub);font-size:11px;white-space:nowrap}.res{font-size:14px;color:var(--sub);padding-bottom:8px}
+.sh small.ch{color:var(--acc);font-weight:700}.tm{line-height:1.35}.tm .soon,.tm .en{display:block;color:var(--sub);font-size:11px;white-space:nowrap;line-height:1.25}.res{font-size:14px;color:var(--sub);padding-bottom:8px}
 .way{color:inherit;text-decoration:underline;text-decoration-color:#5c5a57;text-underline-offset:3px;padding-block:6px}.dl .way{color:var(--acc);text-decoration-color:currentColor}
 .tk{color:inherit;text-decoration:none;padding-block:5px}.sh i{font-style:normal;font-size:11px;font-weight:400;color:var(--sub);margin-left:7px;white-space:nowrap}
 .pl{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.3}.pl li{display:grid;grid-template-columns:98px minmax(0,1fr);gap:8px;padding:1.5px 0}.pl span{color:var(--sub);font-size:14px}
@@ -105,6 +105,7 @@ footer{padding:8px 0 40px;font-size:14px;color:var(--sub)}footer summary{min-hei
 <li>作品名をタップすると、チケットの購入ページが開きます。「映画館」の館名は公式サイトへのリンクです。詳細は、館名の右側を押すと開きます。「窓口」とある回はネット販売がなく、当日に劇場で買います。</li>
 <li>作品を横にスワイプすると、その作品のすべての回を「おすすめ」「日付」「映画館」から外します。戻すときは、星のタブの下にある「除外した作品」から。</li>
 <li>「日付」の今日の欄は、いまの時刻に合わせて1分ごとに更新し、始まった回を消します。</li>
+<li>時刻の下の「〜」は終映時刻です。「頃」は、上映時間から計算した目安で、予告編やトークの分だけ延びることがあります。目黒シネマとシネマヴェーラ渋谷は映画ランドの表示です。ラピュタ阿佐ヶ谷の1月分は、上映時間が未発表のため出していません。</li>
 <li>2026年12月24〜25日に確認した情報です。変更や満席があるので、出かける前に各館のサイトで確かめてください。</li>
 <li>シネマヴェーラ渋谷は12/31まで、目黒シネマは12/30まで、神保町シアターは1/15までの時刻を載せています。それ以降は未取得です。</li>
 <li>シネマリスとイメージフォーラムは1/1まで、Bunkamuraは1/7まで（1/2以降は『静かな友人』だけ）、ユーロスペースは12/31までの全作品と1/8までの映画批評月間とカウリスマキ特集を載せています。</li>
@@ -282,7 +283,7 @@ q('1226',`10:40 ${LO};13:35 ${DM};15:55 ${OU};18:20 ${WH};${Z('A')}`);
 q('1227',`10:40 ${FN};13:10 ${WH};15:50 ${DM};18:20 ${LO};${Z('B')}`);
 q('1228',`10:40 ${WH};13:25 ${FN};15:30 ${LO};18:35 ${OU};${Z('C')}`);
 q('1229',`10:35 ${ST};18:45 ${DM};${Z('A')}`);
-q('1230',`10:40 ${LO};13:20 ${WH};16:15 ${FN};18:45 ${DM};${Z('B')}`);
+q('1230',`10:40 ${LO};13:20 ${WH};16:15 ${FN};18:45 ${DM};${Z('A')}`);
 q('1231',`10:35 ${ST}`);q('0101',`13:00 ${LO};15:35 ${WH};18:20 ${LO};${Z('C')}`);
 const e=(d,x)=>add('euro',d,x),D='@マルグリット・デュラス',IS='インディア・ソング'+D+' 1975',DE='破壊しに、と彼女は言う'+D+' 1969',NA='陰画の手＋ナタリー・グランジェ'+D+' 1978／1972',CE='セザレ＋子どもたち'+D+' 1978／1984',AU='オーレリア・シュタイネル'+D+' 1979',MB='マーク・ブラウンとの七つの散歩@ピエール・クルトン、ヴァンサン・バレ 2025',LV='風のままに、ローラン@アントン・バレクジョンほか 2025',SE='シークレット・エージェント@クレーベル・メンドンサ・フィーリョ',NN='キセキの第九@臼井賢一郎',AK2='アニカの伝言@イバン・フンド',RU='さよなら、私のロシア@ジャンナ・アガラコワ';
 e('1225',`10:00 ${NN};10:25 ${SE};12:20 魂のきせき@小林茂;13:30 ${SE};14:20 京都ALS患者嘱託殺人事件@二村真弘;16:20 ${SE};16:35 ${AK2};18:30 ${IS};19:25 ${SE};20:50 ${RU}`);
@@ -406,7 +407,28 @@ const info=x=>{if(st.v!=='pick'||x.r<0||P[x.r].k)return x.x;
  const[d,...o]=x.x.split(' '),n=d.split(/[・＝]/).pop(),kj=/^[一-龠]/.test(d);
  return d&&!/^\d/.test(d)&&!/[一-龠]・/.test(d)&&P[x.r].t.includes(kj?d.slice(0,2):n)?o.join(' '):x.x};
 const sub=(x,h)=>{const i=info(x),a=[h?way(x.h):'',i&&h?`<span class="dr">${i}</span>`:i].filter(Boolean).join('　');return a?`<small>${a}</small>`:''};
-const row=(x,h)=>`<div data-t="${esc(x.t)}" class="sh${st.v==='day'&&x.r>=0&&P[x.r].s?' hi':''}"><div class="tm"><time>${x.c}</time>${left(x)}</div><div><b>${ttl(x)}</b>${sub(x,h)}${chg(x)}</div>${star(x)}</div>`;
+// 終映時刻（分）
+/*RT*/const RT={shim:`私の血に流れる血~113|小津ダイアリー~143|さとこはいつも~144|オデュッセイア~177|ナギダイアリー~115|もしもの愛~169|愛し合ってるかい？ 忌野清志郎が教えてくれた~129|何食わぬ顔 long version~100|親密さ~267|バックダンサーズ！~120|マドンナのスーザンを探して~108|悪は存在しない~110|寝ても覚めても~124|偶然と想像~125|友子の場合~66|That'sカンニング！~100|ハッピーアワー~349|ラストソング~124|赤い砂漠~122|女ともだち~109|東京物語~140|情事~149|愛と殺意~108|秋刀魚の味~118|敗北者たち~119|麥秋~129|彼岸花~123|生れてはみたけれど~96|父ありき~97|長屋紳士録~77|非常線の女~105|風の中の牝雞~88|晩春~113|晩春@0114~110|お早よう~99|オデュッセイア@0109~175|オデュッセイア@0110~175|オデュッセイア@0111~175|オデュッセイア@0112~175|オデュッセイア@0113~175|オデュッセイア@0114~175|オデュッセイア@0115~175`,
+upli:`BYE BYE LOVE 探偵はBARにいる~128|インサイド・ガザ 封鎖の内側から~72|OMAHA オマハ~84|グラッツィア 大統領 最後の散歩~133|アマデウス 4K~161|ムクドリと人生とレモンパスタ~122|妖怪、化物をひろう~108|シークレット・エージェント~161|ラスト・ソング・フォー・ユー 邂逅の浜辺~107|キミノオト~98|ファーザー マザー シスター ブラザー~111|KIZUNA~106|Y2K~92|静かな友人~147|ママがもうこの世界にいなくても~125|このごにおよんで愛など~129|トンネル 暗闇の中の太陽~126|アット・ザ・ベンチ~86|日本前衛派の開拓者~105|男ともだち~132|フェイスレス 4K~100|南極料理人 4K~126|Feel／Unfeel~118|ワンダンス~127|雷電~108|ちっぽけな僕の、おおきな世界~132|薔薇の鎖~84`,
+wase:`愛染かつら 総集編~90|朧夜の女~111m|東京の女＋恋も忘れて~130|鶴八鶴次郎~88m|残菊物語 デジタル修復版~145|乱れ雲 4K~110|西陣の姉妹~110m|噂の女~85|かぶりつき人生~95|秋津温泉~115|女は二度生まれる~99m|スリ 2K~76m|ラルジャン 2K~85|白夜 4K~85|バルタザールどこへ行く 4K~100|少女ムシェット 4K~82m|ドラッグストア・カウボーイ~100m|マイ・プライベート・アイダホ~105|BULLY ブリー 4K~112m|KIDS／キッズ~90`,
+jimb:`学生ロマンス 若き日~103m|学生ロマンス 若き日＋和製喧嘩友達~118m|ニッポン無責任時代~86m|喜劇 駅前女将~89m|喜劇 冠婚葬祭入門~87m|男はつらいよ 寅次郎忘れな草~99m|クレージーの怪盗ジバコ~110m|喜劇 大誘拐~90m|瀬戸はよいとこ 花嫁観光船~93m|男はつらいよ 口笛を吹く寅次郎~105m|銀河鉄道の夜~107m|紫式部 源氏物語~110m`,
+lapu:`東京ド真ン中~90|事件~138|忍びの者~104m`,
+lice:`エル・スール~100|シークレット・サンシャイン 4K~147|ミツバチのささやき~104|オアシス 4K~138|済州島四・三事件 ハラン~124|もしもの愛~169|済州島 声たち~93|ディスクロージャー・デイ~150|ギャング 4K~155|わたしたち~99|イ・チャンドン アイロニーの芸術~104|ペパーミント・キャンディー 4K~135|KING~207|ストレンジ・リトル・キャット~77|ニュー・シネマ・パラダイス~128|ガール・アンド・スパイダー~103|鑑定士と顔のない依頼人~136|煙突の中の雀~122|セブン 4K~131|レズビアン・スペース・プリンセス~92|ポエトリー アグネスの詩 4K~144|グリーンフィッシュ 4K~116|バーニング 劇場版4K~153|バーニング 劇場版 4K~153|ギャング 4K@1231~150`,
+shin:`フリクリ 全6話~165|天国と地獄~150|必殺仕置人 第1・11・26話~140|刑務所の中~100|トワイライト・ウォリアーズ 決戦！ 九龍城砦~130|タンポポ 4K~120|利休~140|アマデウス 4K~165|ミッション 4K~130|ジュディ・シル 贖罪のシンガーソングライター~95|ミスト 4K~130|ノロイ~115|初笑い！クレヨンしんちゃん 2本~220|クレヨンしんちゃん 雲黒斎の野望~100|ソロモンの偽証 後篇のみ~145|ソロモンの偽証 前篇＋後篇~285|ミート・ザ・フィーブルズ~100|マルキ~85|55 FIFTY FIVE／番号で呼ばれた少年~105|黒い十人の女~110|悪魔の手毬唄~150|シラート~120|ストップ・メイキング・センス 4K~95|ストップ・メイキング・センス 4K@1230~100|アメリカン・ユートピア~115|アメリカン・ユートピア@1230~120|サンキュー、チャック~115|東京ゴッドファーザーズ~100|悪魔のいけにえ 4K~90|マスター 先生が来る！~185|済州島四・三事件 ハラン~125|若鶏のヴィネガー煮込み~110|刑事ラヴァルダン~100|嘘の心~115|「エロ事師たち」より 人類学入門 4K~135|にっぽん昆虫記 4K~130|クライム・オブ・パッション~110|ヌーヴェルヴァーグ~110|勝手にしやがれ 4K~95|気狂いピエロ 2K~115|Z風暴~100|S風暴~100|L風暴~105|P風暴~100|P風暴@0131~95|G風暴~100|G風暴@0131~95|風暴全史 オールナイト~560`,
+imag:`走馬灯~115|ヴェルクマイスター・ハーモニー 4K~150|コール＆レスポンス~245|コール＆レスポンス@18:55~240|ファミリー・ネスト 4K~110|倫敦から来た男~145|倫敦から来た男@18:20~150|アウトサイダー 4K~130|芹沢洋一郎大回顧展 プログラムA~75|芹沢洋一郎大回顧展 プログラムC~75|サタンタンゴ 4K~470|ダムネーション／天罰 4K~125`,
+morc:`ヒンド・ラジャブの声~95|時の支配者 4K~85|メモリィズ~100|ワンダーワールド・フィルムフェス2026~90|ポーラX~140|さとこはいつも~145|ボーイ・ミーツ・ガール~110|恋する地球人~105|Love Letter 4K~120|ZOO~120|ガンダーラ 4K~90|ファンタスティック・プラネット~75|汚れた血~125|ポンヌフの恋人~130|カンダハール~90|落下の王国 4K~125|ツィゴイネルワイゼン~150|ギャング 4K~150m`,
+euro:`シークレット・エージェント~170|シークレット・エージェント@10:00~165|キセキの第九~125|アニカの伝言~100|風のままに、ローラン~120|オーレリア・シュタイネル~87|さよなら、私のロシア~100|破壊しに、と彼女は言う~100|マーク・ブラウンとの七つの散歩~104|陰画の手＋ナタリー・グランジェ~104|セザレ＋子どもたち~105|インディア・ソング~125|ル・アーヴルの靴みがき~93m|希望のかなた~98m|過去のない男~97m|街のあかり~79m|コントラクト・キラー~80m|レニングラード・カウボーイズ、モーゼに会う~94m|枯れ葉~81m|レニングラード・カウボーイズ・ゴー・アメリカ~79m|ラヴィ・ド・ボエーム~103m|愛しのタチアナ~62m`,
+bunk:`あ、春 4K~115|静かな友人~160|ジュインはリンゴが嫌い~135|落下の王国 4K~135`,
+megu:`パリところどころ~95|キャロル~120|A GHOST STORY~90|アワーミュージック~80|ゴダール・ソシアリスム~100|愛の世紀~100|映画史特別編 選ばれた瞬間~85|センチメンタル・バリュー~135|鯨が消えた入り江~130|ラストエンペラー~165|シェルタリング・スカイ~140|はなればなれに~95|女は女である~85|女と男のいる舗道~85|新ドイツ零年~60`,
+nfaj:`男はつらいよ 寅次郎相合い傘~91m|釣りバカ日誌~93m|君も出世ができる~100m|ああ爆弾~95m|野良犬~122m|白昼堂々~99m|姿三四郎~91m|人生案内~94m|喜劇 出たとこ勝負~91m|馬鹿まるだし~87m|瀬戸はよいとこ 花嫁観光船~92m|喜劇 家族同盟~89m|日本の悲劇~116m|おふくろ~98m|米~118m|荷車の歌~144m|中村麟子選集~65m|時枝俊江選集~88m|上流に向かって~61m|群衆~102m|牧師の未亡人~94m|ダグラスの海賊~120m|瀧の白糸 デジタル復元版~122m|狂った一頁 デジタル復元・染色版~79m|蛟龍を描く人 ほか~89m|街の蝶~96m|黄金の世界へ~87m|悩める花／毒流~132m|男になったら／世界はどのようになりそう？~67m|空中のブラウン／最大のはったり~150m|愚なる妻 ほか~150m|善良なる悪人／火の森~122m|ローレル＆ハーディ作品集~70m|会計係クレムケ~66m|チャップリン作品集~99m|日和見主義者~97m|野球成金~80m|フライング・エース~65m|仇敵めがけて~74m|知られぬ人~68m|サロメ~72m|魔女~106m|キートンの西部成金 ほか~82m`,
+vera:`彼女をめぐる4人~82|黒い吸血鬼~90|無頼の谷~89|熱い夜の疼き~105|恐怖省~86|M~110|外套と短剣~106|マンハント~102|死滅の谷~98|真人間~94|さまよえる絵~67|扉の陰の秘密~99|リリオム~117|月世界の女~169|飾窓の女~95|激怒~92|アメリカン・ゲリラ・イン・フィリピン~105|地獄への逆襲~93|スピオーネ~150|怪人マブゼ博士~120`};
+/*RTend*/
+for(const h in RT)RT[h]=Object.fromEntries(RT[h].split('|').map(z=>z.split('~')));
+// 館の発表がまだない日は、同じ作品の長さから計算して「頃」を付ける
+const EST={morc:'2027-01-08',euro:'2027-01-01',bunk:'2026-12-31'};
+const end=x=>{const q=RT[x.h],v=q&&(q[x.t+'@'+x.k]||q[x.t+'@'+x.c]||q[x.t]);if(!v)return'';const m=+x.c.slice(0,2)*60+ +x.c.slice(3)+parseInt(v),t=String(Math.floor(m/60)%24).padStart(m<1440?2:1,0)+':'+String(m%60).padStart(2,0);
+ return`<span class="en">${m>=1440?'翌':v.endsWith('m')||EST[x.h]<=x.d?'':'〜'}${t}${m<1440&&(v.endsWith('m')||EST[x.h]<=x.d)?'頃':''}</span>`};
+const row=(x,h)=>`<div data-t="${esc(x.t)}" class="sh${st.v==='day'&&x.r>=0&&P[x.r].s?' hi':''}"><div class="tm"><time>${x.c}</time>${end(x)}${left(x)}</div><div><b>${ttl(x)}</b>${sub(x,h)}${chg(x)}</div>${star(x)}</div>`;
 const by=(L,h)=>{let d='';return L.map(x=>(x.d!==d?`<h3>${lab(d=x.d)}</h3>`:'')+row(x,h)).join('')};
 const cut=(L,n)=>L.length<=n+2?by(L):by(L.slice(0,n))+`<details class="more"><summary>残り${L.length-n}回を表示</summary>${by(L.slice(n))}</details>`;
 const none=t=>`<p class="none">${t}</p>`;
@@ -539,4 +561,4 @@ setInterval(tick,5000);document.addEventListener('visibilitychange',()=>{if(!doc
 sync();
 (async()=>{try{const a=await window.claude?.use?.('sample');if(a&&(await a.limits()).webSearch){ask=a;if(st.v==='day')draw()}}catch(e){}})();
 }
-</script><script>{const v='b6db83e91a';let at=0;const up=async()=>{if(document.hidden||Date.now()-at<6e4)return;at=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return;const n=(await r.text()).match(/const v='(\w{10})'/)?.[1];if(n&&n!==v&&sessionStorage.cineup!==n){sessionStorage.cineup=n;location.reload()}}catch(e){}};up();document.addEventListener('visibilitychange',up)}</script></body></html>
+</script><script>{const v='3b88e301b5';let at=0;const up=async()=>{if(document.hidden||Date.now()-at<6e4)return;at=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return;const n=(await r.text()).match(/const v='(\w{10})'/)?.[1];if(n&&n!==v&&sessionStorage.cineup!==n){sessionStorage.cineup=n;location.reload()}}catch(e){}};up();document.addEventListener('visibilitychange',up)}</script></body></html>
