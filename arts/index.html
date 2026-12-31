@@ -44,7 +44,7 @@ main{padding-top:4px;padding-bottom:32px}
 .pg[open]>summary::after{transform:rotate(225deg);margin-top:-2px}
 .days,.tm,h3,.now,.pl span,.at{font-family:-apple-system,system-ui,"Hiragino Sans",sans-serif;font-variant-numeric:tabular-nums}
 .out:has(.pg[open]) .pg:not([open]){opacity:.5}
-#ci .tw{border-bottom:0}#ci .tw+.tf{border-top:1px solid var(--line)}#ci .tw>summary{padding-left:76px}#ci .tw .tn:not(.vh){position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:13px;color:var(--sub)}
+#ci .tw{border-bottom:0}#ci .tw+.tf{border-top:1px solid var(--line)}
 #ci .sh.hi{background:#ddd6c414;border-radius:6px;margin-inline:-8px;padding-inline:8px}
 .pk h2{font-size:14px;letter-spacing:.05em}.pk .at{font-size:13px;letter-spacing:.03em;margin-top:2px}
 #ci .flat{padding:9px 0}#ci .tabs button,#ci .g h2{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif}
@@ -110,7 +110,7 @@ fit();for(const e of['resize','pageshow','orientationchange','load'])addEventLis
 <footer><div class="in"><details><summary>掲載範囲と注意</summary><ul>
 <li>「休日と夜の回だけ」は、土日祝、12/28〜1/3、平日17:00以降の回に絞ります。</li>
 <li>「映画館」は、街ごとにまとめ、このアプリでよく使う館のある街から順に並びます。館を開いた回数、経路とチケットを押した回数、星の数を合わせて数えます。</li>
-<li>作品名をタップすると、チケットの購入ページが開きます。「映画館」の館名は公式サイトへのリンクです。詳細は、館名の右側を押すと開きます。「窓口」とある回はネット販売がなく、当日に劇場で買います。</li>
+<li>作品名をタップすると、チケットの購入ページが開きます。「映画館」の館名をタップすると、Googleマップで経路が開きます。詳細は、館名の右側を押すと開きます。公式サイトへのリンクは詳細の中にあります。「窓口」とある回はネット販売がなく、当日に劇場で買います。</li>
 <li>作品を横にスワイプすると、その作品のすべての回を「おすすめ」「日付」「映画館」から外します。戻すときは、星のタブの下にある「除外した作品」から。</li>
 <li>「日付」の今日の欄は、いまの時刻に合わせて1分ごとに更新し、始まった回を消します。</li>
 <li>時刻の下の「〜」は終映時刻です。「頃」は、上映時間から計算した目安で、予告編やトークの分だけ延びることがあります。目黒シネマとシネマヴェーラ渋谷は映画ランドの表示です。ラピュタ阿佐ヶ谷の1月分は、上映時間が未発表のため出していません。</li>
@@ -468,7 +468,7 @@ const order=()=>{const E=Object.entries(H).filter(e=>e[0]!=='bunk'&&e[0]!=='ifjt
  E.splice(E.findIndex(e=>e[0]==='shim')+1,0,['ifjt',H.ifjt]);E.splice(E[2][0]==='ifjt'?3:2,0,['bunk',H.bunk]);
  // 街でまとめる。街の順は、その街でいちばん上に来る館の順
  const T=[...new Set(E.map(e=>e[1].a))];return T.flatMap(t=>E.filter(e=>e[1].a===t))};
-const site=h=>`<a class="way" data-h="${h}" href="${H[h].u}" target="_blank" rel="noopener" aria-label="${H[h].n}のサイトを開く">${H[h].n}</a>`;
+const site=(h,t)=>`<a class="way" data-h="${h}" href="${H[h].u}" target="_blank" rel="noopener" aria-label="${H[h].n}のサイトを開く">${t||H[h].n}</a>`;
 const md2=d=>+d.slice(5,7)+'/'+ +d.slice(8);
 const plan=(k,h)=>{const R=P.flatMap((p,r)=>{if(p.h!==k||p.d)return[];const D=S.filter(x=>x.r===r&&fut(x)).map(x=>x.d);if(!D.length)return[];const a=md2(D[0]),z=md2(D[D.length-1]);return[[p.e||(a===z?a:a+'〜'+z),p.t,D[0]]]});
  for(const[w,t]of h.per||[]){const[a,z]=w.split('〜').map(q=>{const m=q.match(/(\d+)\/(\d+)/);return m?(m[1]==='12'?'2026-':'2027-')+m[1].padStart(2,0)+'-'+m[2].padStart(2,0):''});if(z&&z<today())continue;R.push([w,t,a||'2027-02-01'])}
@@ -498,7 +498,7 @@ pick(){return P.map((p,r)=>{const all=S.filter(x=>x.r===r&&fut(x)&&!st.ex.includ
 day(){const D=[...new Set(S.filter(ok).map(x=>x.d))];if(!D.length)return none('上映予定がありません。');if(!D.includes(st.day))st.day=D[0];
  const L=S.filter(x=>x.d===st.day&&vis(x));
  return(st.cal?cal(D):`<div class="dayrow"><div class="days">${D.map(d=>`<button data-d="${d}" aria-pressed="${d===st.day}" class="${hol(d)?'h':''}"><b>${+d.slice(5,7)}/${+d.slice(8)}</b>${d===today()?'今日':'日月火水木金土'[wd(d)]}</button>`).join('')}</div><button class="cb" data-cal="1" aria-label="カレンダーで選ぶ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8V6.5M16 2.8V6.5"/></svg></button></div>`)+bar(L)+(L.length?hours(L):none('この日の作品はすべて除外しています。'))},
-house(){return order().map(([k,h],i,E)=>{const f=E[i-1]?.[1].a!==h.a;const L=S.filter(x=>x.h===k&&vis(x));return`<details class="pg tw${f?' tf':''}"><summary data-h="${k}"><span class="tn${f?'':' vh'}">${h.a}</span><h2>${site(k)}</h2></summary><div class="in2"><p class="dl">${way(k,'経路を調べる')}</p>${L.length?`<h3>上映時刻</h3>${cut(L,4)}`:''}${plan(k,h)}</div></details>`}).join('')},
+house(){return order().map(([k,h],i,E)=>{const f=E[i-1]?.[1].a!==h.a;const L=S.filter(x=>x.h===k&&vis(x));return`<details class="pg tw${f?' tf':''}"><summary data-h="${k}"><h2>${way(k)}</h2></summary><div class="in2"><p class="dl">${site(k,'公式サイト')}</p>${L.length?`<h3>上映時刻</h3>${cut(L,4)}`:''}${plan(k,h)}</div></details>`}).join('')},
 fav(){const L=S.filter(x=>st.fav.includes(x.f)&&ok(x)),X=st.ex.filter(t=>S.some(x=>x.t===t&&fut(x)));return(L.length?by(L,1):none(st.fav.length?'星をつけた作品に、これからの回はありません。':'作品の右にある星を押すと、ここに上映日時がまとまります。'))+(X.length?`<details class="more xl"><summary>除外した作品 ${X.length}</summary>${X.map(t=>`<div><span>${esc(t)}</span><button data-b="${esc(t)}">戻す</button></div>`).join('')}</details>`:'')}};
 const draw=()=>{for(const b of APP.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',b.dataset.v===st.v);
  $('can').checked=st.can;
@@ -911,4 +911,4 @@ const go=(to,first)=>{const q=first?null:ARTS[cur].get();if(q)pos[key(cur,q)]=sc
  if(q){n.classList.add('in1');setTimeout(()=>n.classList.remove('in1'),260);scrollTo(0,pos[key(to,ARTS[to].get())]||0);n.querySelector('.sx').focus({preventScroll:true})}
  try{localStorage.setItem(KEY,to)}catch(e){}};
 document.addEventListener('click',e=>{const b=e.target.closest('.sx');if(b)go(b.dataset.to)});go(cur,true)})();</script>
-<script>{const v='3451dca438';let at=0;const up=async()=>{if(document.hidden||Date.now()-at<6e4)return;at=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return;const n=(await r.text()).match(/const v='(\w{10})'/)?.[1];if(n&&n!==v&&sessionStorage.artsup!==n){sessionStorage.artsup=n;location.reload()}}catch(e){}};up();document.addEventListener('visibilitychange',up)}</script></body></html>
+<script>{const v='8d7b0fbf1a';let at=0;const up=async()=>{if(document.hidden||Date.now()-at<6e4)return;at=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return;const n=(await r.text()).match(/const v='(\w{10})'/)?.[1];if(n&&n!==v&&sessionStorage.artsup!==n){sessionStorage.artsup=n;location.reload()}}catch(e){}};up();document.addEventListener('visibilitychange',up)}</script></body></html>
