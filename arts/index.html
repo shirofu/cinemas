@@ -86,7 +86,9 @@ footer{padding:8px 0 40px;font-size:14px;color:var(--sub)}footer summary{min-hei
 .tabs{gap:6px}.sx{margin-left:auto;display:flex;align-items:center;gap:4px;padding:0 11px 0 9px!important;background:none!important;box-shadow:inset 0 0 0 1.5px currentColor!important}
 .tabs .ic{width:52px;padding:0}.tabs .ic svg,.tabs .sx svg{fill:none!important;stroke-linecap:round;stroke-linejoin:round}.tabs .ic svg{width:21px;height:21px}
 .tabs .sx{gap:6px;padding:0 13px 0 11px!important}.tabs .sx svg{width:21px;height:21px;margin:0}.tabs .sx .ar{width:13px;height:13px;stroke-width:2.4}
-#ci .tabs .sx{color:#8cc9b4}#mu .tabs .sx{color:#ee9474}
+#ci .tabs .sx,#mu .tabs .sx{color:#7fe0c8}
+#ci .ts button,#mu .ts button{color:#7fe0c8}
+#ci .tabs [data-v][aria-pressed=true],#mu .tabs [data-v][aria-pressed=true]{color:#0a3a2f;background:linear-gradient(#7fe0c8,#56cbaf)}
 @media(max-width:374px){.tabs{gap:5px}.tabs button{padding-inline:10px;font-size:13px}.tabs .ic{width:47px;padding:0}.tabs .sx{padding:0 9px 0 8px!important}}
 :root{--st:env(safe-area-inset-top,0px)}
 body{padding-top:var(--st);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -906,4 +908,4 @@ const go=(to,first)=>{const q=first?null:ARTS[cur].get();if(q)pos[key(cur,q)]=sc
  if(q){n.classList.add('in1');setTimeout(()=>n.classList.remove('in1'),260);scrollTo(0,pos[key(to,ARTS[to].get())]||0);n.querySelector('.sx').focus({preventScroll:true})}
  try{localStorage.setItem(KEY,to)}catch(e){}};
 document.addEventListener('click',e=>{const b=e.target.closest('.sx');if(b)go(b.dataset.to)});go(cur,true)})();</script>
-<script>{const v='1956a3c9b0';let at=0;const up=async()=>{if(document.hidden||Date.now()-at<6e4)return;at=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return;const n=(await r.text()).match(/const v='(\w{10})'/)?.[1];if(n&&n!==v&&sessionStorage.artsup!==n){sessionStorage.artsup=n;location.reload()}}catch(e){}};up();document.addEventListener('visibilitychange',up)}</script></body></html>
+<script>{const v='edce3dcdca';let at=0;const up=async()=>{if(document.hidden||Date.now()-at<6e4)return;at=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return;const n=(await r.text()).match(/const v='(\w{10})'/)?.[1];if(n&&n!==v&&sessionStorage.artsup!==n){sessionStorage.artsup=n;location.reload()}}catch(e){}};up();document.addEventListener('visibilitychange',up)}</script></body></html>
